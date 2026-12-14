@@ -135,6 +135,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes gpsPulse {
+      0% { transform: scale(0.85); opacity: 0.95; }
+      70% { transform: scale(2.3); opacity: 0; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+
     .route-animated {
       stroke-dasharray: 8 4;
       animation: routeGlowFlow 1.5s linear infinite;
@@ -144,6 +150,12 @@
       transform-box: fill-box;
       transform-origin: center;
       animation: pulseRing 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .gps-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gpsPulse 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
 
     .panel-animate {
@@ -438,6 +450,115 @@
     .btn-mini-amber {
       background: #f59e0b;
       color: #0b0f14;
+    }
+
+    .btn-mini-cyan {
+      background: #06b6d4;
+      color: #042f2e;
+    }
+
+    .btn-mini-cyan.is-live {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-mini-slate {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gps-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gps-select {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+      max-width: 155px;
+    }
+
+    .gps-hud {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #cffafe;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gps-hud.is-error {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .gps-hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .sos-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sos-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      padding: 11px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    html:not(.dark) .sos-btn {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 12px;
     }
 
     /* ==========================================================================
@@ -1321,8 +1442,22 @@
       <div class="telemetry-box">
         <div class="telemetry-header">
           <span>Live Loop Telemetry (Tap Node for Places)</span>
-          <span class="mono">8D / 7N</span>
+          <span class="mono" id="gps-mode-tag">8D / 7N</span>
         </div>
+
+        <!-- Real-Time GPS, Demo Drive & Manual Pin Controls -->
+        <div class="gps-controls-bar">
+          <button type="button" id="btn-live-gps" class="btn-mini btn-mini-cyan" onclick="toggleLiveGPS()">
+            <span>📍 Track Live GPS</span>
+          </button>
+          <button type="button" id="btn-demo-drive" class="btn-mini btn-mini-slate" onclick="toggleDemoDrive()">
+            <span>▶ Demo Drive</span>
+          </button>
+          <select id="manual-pin-select" class="gps-select" onchange="setManualPin(this.value)" aria-label="Pin Current Spot">
+            <option value="">📌 Pin Current Spot...</option>
+          </select>
+        </div>
+
         <svg viewBox="0 0 360 220" class="telemetry-svg" role="img" aria-label="Interactive Route Loop Map">
           <polygon points="82,5 250,5 220,82 252,162 234,182 162,216 126,188 102,122 86,56" fill="rgba(254, 252, 232, 0.12)" stroke="rgba(255,255,255,0.22)" stroke-width="1.3" />
           <text x="12" y="110" font-size="8.5" font-weight="800" fill="#38bdf8" opacity="0.8">ARABIAN SEA</text>
@@ -1332,7 +1467,21 @@
           <polyline points="178,22 162,80 165,108 192,158 234,172 186,198 142,190 132,170 122,148 156,150 152,132 164,116 165,108 162,80 178,22" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linejoin="round" class="route-animated" />
 
           <g id="hero-svg-pins"></g>
+          <g id="hero-gps-marker"></g>
         </svg>
+
+        <!-- Real-Time Telemetry HUD -->
+        <div id="gps-hud" class="gps-hud">
+          <div class="gps-hud-row">
+            <strong id="gps-status-text">📡 GPS Standby — Tap "Track Live GPS" or "Demo Drive"</strong>
+            <span id="gps-speed-badge" class="mono" style="font-weight: 800; color: #38bdf8;">0 km/h</span>
+          </div>
+          <div class="gps-hud-row" style="color: #94a3b8; font-size: 10.5px;">
+            <span id="gps-nearest-text">Nearest Stop: Ready</span>
+            <span id="gps-coords-text" class="mono">--.----, --.----</span>
+          </div>
+        </div>
+
         <div class="telemetry-footer">
           <span id="hero-pin-title" style="font-weight: 800; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Munnar (9 Places)</span>
           <div class="telemetry-actions">
@@ -1371,7 +1520,7 @@
         </button>
         <button type="button" class="tab-btn" id="tab-btn-checklist" onclick="switchTab('checklist')">
           <span>✅</span>
-          <span>Checklist</span>
+          <span>Checklist &amp; SOS</span>
         </button>
       </div>
     </div>
@@ -1584,6 +1733,20 @@
 
     <!-- ==================== TAB 5: CHECKLIST & DRIVER ROTATION ==================== -->
     <section id="panel-checklist" class="tab-panel hidden panel-animate section-stack">
+      <!-- One-Tap Emergency & Breakdown SOS Bar -->
+      <div class="card">
+        <div class="filter-header">
+          <span class="filter-eyebrow">🚨 Highway &amp; Ghat Emergency SOS (One-Tap Dial)</span>
+          <span class="filter-status">24×7 Toll-Free</span>
+        </div>
+        <div class="sos-grid">
+          <a href="tel:1033" class="sos-btn"><span>🛣️ NHAI Highway</span><span class="mono" style="font-size: 14px;">1033</span></a>
+          <a href="tel:112" class="sos-btn"><span>🚓 National SOS</span><span class="mono" style="font-size: 14px;">112</span></a>
+          <a href="tel:108" class="sos-btn"><span>🚑 Ambulance</span><span class="mono" style="font-size: 14px;">108</span></a>
+          <a href="tel:18002097400" class="sos-btn"><span>🚗 Ford RSA 24×7</span><span class="mono" style="font-size: 12px;">1800-209-7400</span></a>
+        </div>
+      </div>
+
       <div class="card">
         <div class="filter-header">
           <div>
@@ -1609,6 +1772,17 @@
 
       <!-- 3-Hour Driver Shift Rotation Schedule -->
       <div class="card">
+        <div class="timer-box">
+          <div>
+            <div class="filter-eyebrow" style="color: var(--accent-amber);">⏱️ Live 3-Hour Driver Shift Countdown</div>
+            <div id="shift-timer-display" class="mono" style="font-size: 22px; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;">03:00:00</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="btn-shift-timer" class="btn-primary" onclick="toggleShiftTimer()">▶ Start Stint</button>
+            <button type="button" class="pill-btn" onclick="resetShiftTimer()">Reset 3h</button>
+          </div>
+        </div>
+
         <h3 style="font-size: 16px; font-weight: 800;">3-Hour Highway Driver Shift Rotation Schedule</h3>
         <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Enter 2 or 3 driver names to auto-assign Day 1 (2:00 AM–6:15 PM) and Day 8 (5:00 AM–8:00 PM) highway stints.</p>
 
@@ -1639,163 +1813,43 @@
 
   <script>
     /* ==========================================================================
-       COMPLETE TRIP DATA (8 DAYS, 9 LOCATIONS, 28 PLACES, STAYS, FOOD, CHECKLIST)
+       SVG PINS & GPS CALIBRATION ANCHORS
        ========================================================================== */
-    const tripDays = [
-      {
-        day: 1,
-        date: "Thu, Dec 24, 2026",
-        title: "Hyderabad → Madurai",
-        meta: "~1,000 km • ~16 hrs • Start 2:00 AM • Check-in 6:15 PM",
-        badge: "Outward NH44 Sprint",
-        origin: "Shamshabad ORR, Hyderabad, Telangana",
-        destination: "Mattuthavani, Madurai, Tamil Nadu",
-        waypoints: ["Kurnool, Andhra Pradesh", "Anantapur, Andhra Pradesh", "Chikkaballapur, Karnataka", "NICE Ring Road, Bengaluru, Karnataka", "Krishnagiri, Tamil Nadu", "Dindigul, Tamil Nadu"],
-        stops: [
-          { time: "2:00 AM", name: "Departure: Hyderabad ORR / Shamshabad", desc: "Start onto NH44 south. Rotate drivers every 3 hours.", badges: ["2:00 AM Sharp", "3-Hr Shift"], query: "Shamshabad ORR Junction Hyderabad" },
-          { time: "4:45 AM", name: "Kurnool Tea & Washroom Break", desc: "Quick stretch and hot tea at Kanchi Cafe or Lepakshi on NH44.", badges: ["Tea & Washroom"], query: "Kanchi Cafe NH44 Kurnool" },
-          { time: "7:00 AM", name: "Anantapur / Penukonda Breakfast", desc: "Sit-down South Indian breakfast at Paakashaala, Blue Moon, or A2B.", badges: ["Breakfast"], query: "Paakashaala Anantapur NH44" },
-          { time: "9:30 AM", name: "Chikkaballapur Coffee & Diesel Top-Up", desc: "Refuel and grab coffee at BigBay India or Nandi Upachar before taking Bengaluru NICE Road bypass at 10:15 AM.", badges: ["Diesel + NICE Rd 10:15 AM"], query: "Nandi Upachar Chikkaballapur" },
-          { time: "12:45 PM", name: "Krishnagiri / Thoppur Lunch", desc: "Highway lunch break at Saravana Bhavan Classic or Aaryas.", badges: ["Lunch"], query: "Hotel Saravana Bhavan Classic Krishnagiri" },
-          { time: "4:15 PM", name: "Dindigul Bypass Evening Snacks", desc: "Refreshment stop at Dindigul Thalappakatti before the final 65 km.", badges: ["Snacks"], query: "Dindigul Thalappakatti Bypass Dindigul" },
-          { time: "6:15 PM", name: "Madurai Bypass Hotel Check-In (Night 1)", desc: "Check into Hotel Temple City (Mattuthavani), Hotel Sangam, or Poppys Hotel.", badges: ["Night 1 Stay"], query: "Hotel Temple City Mattuthavani Madurai" },
-          { time: "7:45 PM", name: "Dinner: Konar Mess & Famous Jigarthanda", desc: "Kari Dosa & Mutton Chukka at Konar Mess (Simmakkal) and chilled Famous Jigarthanda at Vilakkuthoon.", badges: ["Must-Try Food"], query: "Konar Mess Simmakkal Madurai" }
-        ]
-      },
-      {
-        day: 2,
-        date: "Fri, Dec 25, 2026 (Christmas Day)",
-        title: "Madurai → Rameswaram & Dhanushkodi",
-        meta: "~220 km incl. Dhanushkodi • Temple 5:15 AM • Check-in 12:30 PM",
-        badge: "Temples & Sea Bridge",
-        origin: "Mattuthavani, Madurai, Tamil Nadu",
-        destination: "Sri Arulmigu Ramanathaswamy Temple, Rameswaram, Tamil Nadu",
-        waypoints: ["Meenakshi Amman Temple, Madurai, Tamil Nadu", "Pamban Bridge, Rameswaram, Tamil Nadu", "Dr. A.P.J. Abdul Kalam Memorial, Rameswaram, Tamil Nadu", "Arichal Munai, Dhanushkodi, Tamil Nadu"],
-        stops: [
-          { time: "5:15 AM – 7:30 AM", name: "Meenakshi Amman Temple", desc: "Park at Town Hall Road multi-level parking; use ₹100 Special Entry. No phones or leather inside; modest traditional dress required.", badges: ["₹100 Special Entry", "No Phones/Leather"], query: "Meenakshi Amman Temple Town Hall Road Parking Madurai" },
-          { time: "8:30 AM", name: "Madurai Breakfast & Check-Out", desc: "Depart east on NH87 (~176 km / ~3 hrs) toward Rameswaram Island.", badges: ["8:30 AM Exit"], query: "Mattuthavani Madurai" },
-          { time: "11:15 AM", name: "Pamban Road Bridge", desc: "Cross the iconic 2.3 km sea bridge onto Rameswaram Island.", badges: ["Photo Stop"], query: "Pamban Bridge View Point Rameswaram" },
-          { time: "11:45 AM", name: "Dr. A.P.J. Abdul Kalam Memorial (Pei Karumbu)", desc: "Visit the national memorial honoring the former President's ISRO/DRDO legacy.", badges: ["Free Entry"], query: "Dr APJ Abdul Kalam Memorial Pei Karumbu Rameswaram" },
-          { time: "12:30 PM", name: "Rameswaram Check-In (Night 2) & Lunch", desc: "Check into Hotel Tamil Nadu (TTDC), Amman Residency, or Daiwik Hotels. Lunch at Hotel Guru or Meen Kuzhambu & fried Vanjaram near Agni Theertham.", badges: ["Night 2 Stay"], query: "Hotel Tamil Nadu TTDC Rameswaram" },
-          { time: "3:00 PM – 5:15 PM", name: "Dhanushkodi & Arichal Munai", desc: "Drive the sand-spit highway between the Bay of Bengal & Indian Ocean to India's southeastern tip before the 5:30 PM checkpost closure.", badges: ["Clear Before 5:30 PM"], query: "Arichal Munai Dhanushkodi Rameswaram" },
-          { time: "6:00 PM", name: "Agni Theertham, 22 Wells & Ramanathaswamy Temple", desc: "Holy sea dip at Agni Theertham, 22 sacred wells bath (₹25 token), and main Jyotirlinga darshan. Dry traditional dress required inside sanctum.", badges: ["Dry Traditional Dress", "₹25 Wells Token"], query: "Sri Arulmigu Ramanathaswamy Temple Rameswaram" }
-        ]
-      },
-      {
-        day: 3,
-        date: "Sat, Dec 26, 2026",
-        title: "Rameswaram → Thiruvananthapuram & Kovalam",
-        meta: "~380 km • ~7 hrs • Check-out 7:45 AM • Check-in 3:15 PM",
-        badge: "Coastal Run & Sunset",
-        origin: "Rameswaram, Tamil Nadu",
-        destination: "Kovalam Lighthouse Beach, Thiruvananthapuram, Kerala",
-        waypoints: ["Thoothukudi, Tamil Nadu", "Tirunelveli, Tamil Nadu", "Nagercoil, Tamil Nadu", "Sree Padmanabhaswamy Temple, Thiruvananthapuram, Kerala"],
-        stops: [
-          { time: "5:00 AM / 7:45 AM", name: "Optional Spatika Linga Darshan & Check-Out", desc: "Optional 5:00 AM Spatika Linga darshan, breakfast, and 7:45 AM departure southwest.", badges: ["7:45 AM Check-Out"], query: "Sri Arulmigu Ramanathaswamy Temple Rameswaram" },
-          { time: "10:30 AM", name: "Tuticorin / Tirunelveli Tea & Fuel Break", desc: "Mid-morning refreshment and EcoSport diesel check.", badges: ["Tea & Fuel"], query: "Tuticorin Bypass NH38" },
-          { time: "1:00 PM", name: "Lunch: Hotel Aryaas (Tirunelveli / Nagercoil)", desc: "South Indian lunch stop before entering Kerala.", badges: ["Lunch"], query: "Hotel Aryaas Tirunelveli" },
-          { time: "3:15 PM", name: "Trivandrum Hotel Check-In (Night 3)", desc: "Check into KTDC Grand Chaithram, Ariya Nivaas, or Ginger Trivandrum and change into temple attire.", badges: ["Night 3 Stay"], query: "KTDC Grand Chaithram Thiruvananthapuram" },
-          { time: "4:45 PM", name: "Sree Padmanabhaswamy Temple", desc: "Strict dress code: men must wear mundu without a shirt; women must wear saree/mundu; no electronics allowed.", badges: ["Strict Dress Code", "No Electronics"], query: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
-          { time: "6:15 PM", name: "Kovalam Lighthouse Beach Sunset", desc: "Drive 20 mins south for Arabian Sea sunset beside Vizhinjam Lighthouse.", badges: ["Sunset"], query: "Kovalam Lighthouse Beach Kerala" },
-          { time: "8:00 PM", name: "Dinner: Mothers Veg Plaza / Paragon / Zam Zam", desc: "Traditional banana-leaf Kerala Sadya at Mothers Veg Plaza or Malabar Biryani & Pazham Pori at Paragon / Zam Zam.", badges: ["Kerala Sadya"], query: "Mothers Veg Plaza Thiruvananthapuram" }
-        ]
-      },
-      {
-        day: 4,
-        date: "Sun, Dec 27, 2026",
-        title: "Trivandrum → Jatayu → Varkala → Alleppey",
-        meta: "~180 km • Depart 8:15 AM • Shikara Cruise 4:45 PM",
-        badge: "Cliffs & Backwaters",
-        origin: "Thampanoor, Thiruvananthapuram, Kerala",
-        destination: "Punnamada Finishing Point, Alappuzha, Kerala",
-        waypoints: ["Jatayu Earth's Center, Chadayamangalam, Kerala", "Varkala Cliff, Varkala, Kerala", "Kappil Beach, Varkala, Kerala"],
-        stops: [
-          { time: "8:15 AM", name: "Breakfast & Depart Trivandrum", desc: "Head ~50 km north toward Chadayamangalam.", badges: ["8:15 AM Exit"], query: "Thampanoor Thiruvananthapuram" },
-          { time: "9:45 AM – 11:45 AM", name: "Jatayu Earth's Center & Cable Car", desc: "Cable car opens at 10:00 AM; ride up to the world's largest bird sculpture and hilltop viewpoints (~₹600/head).", badges: ["Opens 10:00 AM"], query: "Jatayu Earths Center Chadayamangalam Kerala" },
-          { time: "12:30 PM – 2:30 PM", name: "Varkala North Cliff, Papanasam Beach & Lunch", desc: "Stroll the red laterite cliff promenade and enjoy fresh grilled seafood at Darjeeling Cafe or Abba Restaurant.", badges: ["Cliff Seafood Lunch"], query: "Varkala North Cliff Helipad Parking Kerala" },
-          { time: "2:45 PM", name: "Kappil Beach Sandbar Photo Stop", desc: "Quick photo stop where NH66 runs between the Arabian Sea and Edava-Nadayara Lake.", badges: ["Photo Stop"], query: "Kappil Beach Varkala Kerala" },
-          { time: "4:30 PM", name: "Alleppey Check-In (Night 4)", desc: "Check into Venice Iva Residency (Thathampally) or Trium Resorts (Punnamada).", badges: ["Night 4 Stay"], query: "Trium Resorts Punnamada Alappuzha" },
-          { time: "4:45 PM – 7:15 PM", name: "3-Hour Private Motorized Shikara Cruise", desc: "Depart Punnamada Finishing Point through Kainakary & Pulinkunnoo village canals out to Vembanad Lake sunset (~₹2,400 charter for 5).", badges: ["~₹2,400 Total Boat", "Sunset Cruise"], query: "Punnamada Finishing Point Jetty Alappuzha" },
-          { time: "7:30 PM", name: "Alappuzha Beach Pier & Halais Restaurant", desc: "Evening pier walk followed by Karimeen Pollichathu, Appam & Duck Roast at Halais Restaurant.", badges: ["Karimeen Pollichathu"], query: "Halais Restaurant Alappuzha" }
-        ]
-      },
-      {
-        day: 5,
-        date: "Mon, Dec 28, 2026",
-        title: "Alleppey → Thekkady / Kumily",
-        meta: "~140 km • ~4 hrs • Depart 8:00 AM • Safari 3:30 PM",
-        badge: "Wildlife & Spice Hills",
-        origin: "Alappuzha, Kerala",
-        destination: "Kumily, Thekkady, Kerala",
-        waypoints: ["Kottayam, Kerala", "Mundakayam, Kerala"],
-        stops: [
-          { time: "8:00 AM", name: "Depart Alleppey via Kottayam & KK Road", desc: "Morning ghat climb into the Western Ghats.", badges: ["8:00 AM Climb"], query: "Alappuzha Beach Kerala" },
-          { time: "10:00 AM", name: "Hotel Brothers Tea Break (Mundakayam)", desc: "Mid-ghat tea and washroom stop on KK Road.", badges: ["Tea Break"], query: "Hotel Brothers Mundakayam Kerala" },
-          { time: "12:15 PM", name: "Kumily / Thekkady Check-In (Night 5)", desc: "Check into Spice Resto Homestay, Periyar House (KTDC), or Mackal Residency.", badges: ["Night 5 Stay"], query: "Periyar House KTDC Thekkady" },
-          { time: "12:45 PM", name: "Lunch: Grandma's Cafe / Spice Garden", desc: "Black-pepper specialties and cardamom tea in Kumily.", badges: ["Lunch"], query: "Grandmas Cafe Thekkady Kumily" },
-          { time: "2:30 PM – 5:00 PM", name: "Periyar Lake Boat Safari (3:30 PM Slot)", desc: "Report at Anavachal parking 1 hr early (2:30 PM) for the 3:30 PM wildlife boat cruise on Periyar Lake (~₹500/head).", badges: ["Report 1 Hr Early @ 2:30 PM"], query: "Anavachal Forest Parking Thekkady" },
-          { time: "5:00 PM", name: "Cardamom & Pepper Spice Plantation Tour", desc: "Guided estate walk through cardamom, pepper, vanilla, and clove plantations.", badges: ["Spice Tour"], query: "Abraham Spice Garden Thekkady" },
-          { time: "6:00 PM", name: "Kathakali / Kalaripayattu Cultural Show", desc: "1-hour live traditional dance or martial arts performance in Kumily.", badges: ["6:00 PM Show"], query: "Kadathanadan Kalari Centre Thekkady" }
-        ]
-      },
-      {
-        day: 6,
-        date: "Tue, Dec 29, 2026",
-        title: "Thekkady → Munnar Full Circuit → Suryanelli Campstay",
-        meta: "~175 km • Start 6:30 AM • Top Station Cutoff 4:30 PM • Camp 6:30 PM",
-        badge: "High-Range & Camp",
-        origin: "Kumily, Thekkady, Kerala",
-        destination: "Suryanelli, Munnar, Kerala",
-        waypoints: ["Lockhart Gap Viewpoint, Munnar, Kerala", "KDHP Tea Museum, Munnar, Kerala", "Eravikulam National Park, Munnar, Kerala", "Mattupetty Dam, Munnar, Kerala", "Echo Point, Munnar, Kerala", "Kundala Dam, Munnar, Kerala", "Top Station, Munnar, Kerala"],
-        stops: [
-          { time: "6:30 AM", name: "Depart Kumily Early", desc: "Leave early to beat holiday ghat traffic on the climb to Munnar.", badges: ["6:30 AM Sharp"], query: "Kumily Bus Stand Kerala" },
-          { time: "7:30 AM", name: "NH85 Gap Road & Lockhart Gap Viewpoint", desc: "Sweeping valley views over misty cardamom and tea estates.", badges: ["Valley Viewpoint"], query: "Lockhart Gap View Point Munnar" },
-          { time: "9:30 AM", name: "KDHP (Tata) Tea Museum, Nullatanni", desc: "Century-old tea machinery, 30-min documentary & outlet (open Tuesdays; ~₹75–₹150/adult).", badges: ["Open Tuesday"], query: "KDHP Tea Museum Munnar" },
-          { time: "10:45 AM", name: "Eravikulam National Park (Rajamala)", desc: "Park EcoSport at 5th Mile and take forest shuttle to spot Nilgiri Tahr (online slot 8:00 AM–12:00 PM; ~₹200/adult).", badges: ["Online Slot", "Park @ 5th Mile"], query: "Eravikulam National Park 5th Mile Munnar" },
-          { time: "1:00 PM", name: "Munnar Town Lunch: Rapsy Restaurant / Saravana Bhavan", desc: "Malabar Parotta & Stew at Rapsy Restaurant or South Indian meals at Saravana Bhavan.", badges: ["Lunch"], query: "Rapsy Restaurant Munnar" },
-          { time: "2:15 PM – 3:45 PM", name: "Mattupetty Dam → Echo Point → Kundala Lake", desc: "Mattupetty Dam (2:15 PM), Echo Point (2:50 PM), and Asia's first arch dam at Kundala Lake (3:25 PM).", badges: ["3 High-Range Stops"], query: "Mattupetty Dam Munnar" },
-          { time: "4:05 PM – 4:30 PM", name: "Top Station Viewpoint", desc: "Panoramic Western Ghats cliff overlook. Hard 4:30 PM cutoff to clear narrow forest roads before dark fog.", badges: ["Hard 4:30 PM Cutoff"], query: "Top Station Munnar" },
-          { time: "5:35 PM", name: "Munnar Town Market Shopping", desc: "Quick stop for fresh estate tea, homemade chocolates, and spices.", badges: ["Tea & Chocolates"], query: "Munnar Town Market Kerala" },
-          { time: "6:30 PM", name: "Suryanelli Base Camp Check-In (Night 6)", desc: "Park EcoSport in gated camp lot; alpine tents, campfire & hot dinner before 4:00 AM wake-up.", badges: ["Night 6 Camp", "Alert Host 6:30 PM"], query: "Suryanelli Base Camp Munnar" }
-        ]
-      },
-      {
-        day: 7,
-        date: "Wed, Dec 30, 2026",
-        title: "Kolukkumalai Sunrise → Marayoor & Chinnar → Coimbatore",
-        meta: "~175 km • 4:00 AM Wake-Up • Adiyogi 7:00 PM Laser Show",
-        badge: "Cloud Sunrise & Adiyogi",
-        origin: "Suryanelli, Munnar, Kerala",
-        destination: "Isha Yoga Center, Coimbatore, Tamil Nadu",
-        waypoints: ["Marayoor Sandalwood Forest, Kerala", "Chinnar Wildlife Sanctuary, Kerala", "Pollachi, Tamil Nadu", "Saibaba Colony, Coimbatore, Tamil Nadu"],
-        stops: [
-          { time: "4:00 AM – 8:30 AM", name: "Kolukkumalai Sunrise 4×4 Mahindra Jeep Safari", desc: "4:00 AM wake-up; 4:30 AM departure in dedicated 6-seater 4×4 jeep for 5 adults. Jaguar Rock / Bose Peak sunrise (~6:20 AM) & Organic Tea Estate views. Pack 5°C–9°C winter layers.", badges: ["4×4 Jeep Included", "5°C–9°C Cold Gear"], query: "Kolukkumalai Tea Estate Suryanelli" },
-          { time: "8:30 AM – 10:00 AM", name: "Camp Breakfast & Check-Out", desc: "Hot breakfast at camp and 10:00 AM departure north via SH17.", badges: ["10:00 AM Exit"], query: "Suryanelli Kerala" },
-          { time: "11:15 AM – 12:30 PM", name: "Marayoor Sandalwood Forest & Chinnar Wildlife Sanctuary", desc: "Transit 6 AM–6 PM checkpost window; spot elephants, spotted deer & grizzled giant squirrels.", badges: ["6 AM–6 PM Window"], query: "Chinnar Wildlife Sanctuary Check Post Kerala" },
-          { time: "1:30 PM", name: "Lunch: Annapoorna (Pollachi Road)", desc: "South Indian vegetarian lunch on the Tamil Nadu plains.", badges: ["Lunch"], query: "Sree Annapoorna Pollachi" },
-          { time: "3:15 PM", name: "Coimbatore Hotel Check-In (Night 7)", desc: "Check into Ananyas Nest (Saibaba Colony) or IKON by Annapoorna (RS Puram).", badges: ["Night 7 Stay"], query: "Ananyas Nest Saibaba Colony Coimbatore" },
-          { time: "5:30 PM – 7:20 PM", name: "Isha Yoga Center: Adiyogi, Dhyanalinga & 3D Laser Show", desc: "112-ft Adiyogi bust, Dhyanalinga meditation, and free 7:00 PM Divya Darshanam 3D Laser Show.", badges: ["Free 7:00 PM Laser Show"], query: "Adiyogi Isha Yoga Center Coimbatore" },
-          { time: "8:30 PM", name: "Dinner: Sree Annapoorna / Haribhavanam & Settle Bill", desc: "Ghee Roast & Filter Coffee or Pallipalayam Chicken. Settle hotel bill tonight for 5:00 AM exit.", badges: ["Settle Bill Night Prior"], query: "Sree Annapoorna Sree Gowrishankar RS Puram Coimbatore" }
-        ]
-      },
-      {
-        day: 8,
-        date: "Thu, Dec 31, 2026 (New Year's Eve)",
-        title: "Coimbatore → Hyderabad Homecoming",
-        meta: "~920 km • ~15 hrs • Start 5:00 AM • Home ~7:30–8:00 PM",
-        badge: "Homecoming Run",
-        origin: "Saibaba Colony, Coimbatore, Tamil Nadu",
-        destination: "Shamshabad ORR, Hyderabad, Telangana",
-        waypoints: ["Salem, Tamil Nadu", "Dharmapuri, Tamil Nadu", "NICE Ring Road, Bengaluru, Karnataka", "Anantapur, Andhra Pradesh", "Kurnool, Andhra Pradesh"],
-        stops: [
-          { time: "5:00 AM", name: "Check-Out Coimbatore & NH544/NH44 Run", desc: "Depart at 5:00 AM via Salem, rotating drivers every 3 hours.", badges: ["5:00 AM Sharp"], query: "Coimbatore Bypass NH544" },
-          { time: "7:30 AM", name: "Dharmapuri / Krishnagiri Breakfast", desc: "Breakfast and coffee break before entering Karnataka.", badges: ["Breakfast"], query: "Hotel Saravana Bhavan Dharmapuri" },
-          { time: "9:30 AM", name: "Bengaluru NICE Road Bypass", desc: "Clear the Bengaluru ring bypass well before midday traffic.", badges: ["Bypass Milestone"], query: "NICE Ring Road Electronic City Bengaluru" },
-          { time: "12:30 PM", name: "Anantapur Highway Lunch & Diesel", desc: "Midday lunch and final fuel stop on NH44.", badges: ["Lunch & Diesel"], query: "Blue Moon Highway Restaurant Anantapur" },
-          { time: "4:00 PM", name: "Kurnool Early Dinner at Kritunga", desc: "Spicy Rayalaseema early dinner so you drive straight into Hyderabad.", badges: ["Early Dinner"], query: "Kritunga Restaurant Kurnool" },
-          { time: "7:30 PM – 8:00 PM", name: "Reach Hyderabad ORR / Home", desc: "Arrive ahead of New Year's Eve city traffic, completing the ~3,450 km circuit.", badges: ["Trip Complete!"], query: "Shamshabad ORR Hyderabad" }
-        ]
-      }
+    const svgPins = [
+      { id: "hyd", label: "Hyderabad (D1/D8)", locFilter: "All Locations", x: 178, y: 22, lat: 17.2403, lon: 78.4294, color: "#f59e0b", align: "start", dx: 8, query: "Shamshabad ORR Junction Hyderabad" },
+      { id: "kurnool", label: "Kurnool (NH44)", locFilter: "All Locations", x: 168, y: 52, lat: 15.8281, lon: 78.0373, color: "#94a3b8", align: "end", dx: -7, query: "Kurnool NH44", hiddenOnMap: true },
+      { id: "anantapur", label: "Anantapur (NH44)", locFilter: "All Locations", x: 162, y: 80, lat: 14.6819, lon: 77.6006, color: "#94a3b8", align: "end", dx: -7, query: "Anantapur NH44", hiddenOnMap: true },
+      { id: "blr", label: "Bengaluru Bypass", locFilter: "All Locations", x: 165, y: 108, lat: 12.8452, lon: 77.6602, color: "#94a3b8", align: "end", dx: -7, query: "NICE Ring Road Bengaluru", hiddenOnMap: true },
+      { id: "mdu", label: "Madurai (N1)", locFilter: "Madurai", x: 192, y: 158, lat: 9.9252, lon: 78.1198, color: "#10b981", align: "start", dx: 8, query: "Meenakshi Amman Temple Madurai" },
+      { id: "ram", label: "Rameswaram (N2)", locFilter: "Rameswaram", x: 234, y: 172, lat: 9.2876, lon: 79.3129, color: "#38bdf8", align: "start", dx: 8, query: "Arichal Munai Dhanushkodi Rameswaram" },
+      { id: "tvm", label: "Trivandrum (N3)", locFilter: "Trivandrum", x: 142, y: 190, lat: 8.4875, lon: 76.9525, color: "#fb923c", align: "end", dx: -8, query: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
+      { id: "vrk", label: "Varkala & Jatayu", locFilter: "Varkala & Jatayu", x: 132, y: 170, lat: 8.7379, lon: 76.7163, color: "#fb923c", align: "end", dx: -8, query: "Jatayu Earths Center Chadayamangalam Kerala" },
+      { id: "alp", label: "Alleppey (N4)", locFilter: "Alleppey", x: 122, y: 148, lat: 9.4981, lon: 76.3388, color: "#38bdf8", align: "end", dx: -8, query: "Punnamada Finishing Point Jetty Alappuzha" },
+      { id: "tky", label: "Thekkady (N5)", locFilter: "Thekkady", x: 156, y: 150, lat: 9.6031, lon: 77.1615, color: "#10b981", align: "start", dx: 8, query: "Anavachal Forest Parking Thekkady" },
+      { id: "mnr", label: "Munnar (9 Places)", locFilter: "Munnar", x: 152, y: 132, lat: 10.0889, lon: 77.0595, color: "#f59e0b", align: "end", dx: -8, query: "Munnar Kerala" },
+      { id: "sur", label: "Suryanelli & Kolukkumalai (N6)", locFilter: "Suryanelli & Kolukkumalai", x: 158, y: 138, lat: 10.0315, lon: 77.1812, color: "#38bdf8", align: "start", dx: 8, query: "Kolukkumalai Tea Estate Suryanelli", hiddenOnMap: true },
+      { id: "cbe", label: "Coimbatore (N7)", locFilter: "Coimbatore", x: 164, y: 116, lat: 11.0168, lon: 76.9558, color: "#fb923c", align: "end", dx: -8, query: "Adiyogi Isha Yoga Center Coimbatore" }
+    ];
+
+    const circuitCoordinates = [
+      { name: "Hyderabad ORR", lat: 17.385, lon: 78.487 },
+      { name: "Kurnool NH44", lat: 15.828, lon: 78.037 },
+      { name: "Anantapur NH44", lat: 14.682, lon: 77.601 },
+      { name: "Bengaluru Bypass", lat: 12.972, lon: 77.595 },
+      { name: "Salem NH44", lat: 11.664, lon: 78.146 },
+      { name: "Madurai Bypass", lat: 9.925, lon: 78.120 },
+      { name: "Rameswaram & Dhanushkodi", lat: 9.288, lon: 79.313 },
+      { name: "Tirunelveli", lat: 8.714, lon: 77.757 },
+      { name: "Trivandrum & Kovalam", lat: 8.524, lon: 76.937 },
+      { name: "Jatayu & Varkala", lat: 8.738, lon: 76.716 },
+      { name: "Alleppey Backwaters", lat: 9.498, lon: 76.339 },
+      { name: "Thekkady / Kumily", lat: 9.603, lon: 77.161 },
+      { name: "Munnar High-Range", lat: 10.089, lon: 77.060 },
+      { name: "Suryanelli & Kolukkumalai", lat: 10.032, lon: 77.148 },
+      { name: "Chinnar Sanctuary", lat: 10.352, lon: 77.218 },
+      { name: "Coimbatore Adiyogi", lat: 11.017, lon: 76.956 },
+      { name: "Bengaluru Return Bypass", lat: 12.972, lon: 77.595 },
+      { name: "Hyderabad Home", lat: 17.385, lon: 78.487 }
     ];
 
     /* ==========================================================================
@@ -2216,18 +2270,138 @@
     ];
 
     /* ==========================================================================
-       SVG PINS (CLICKING JUMPS TO THAT LOCATION IN PLACES TAB)
+       8-DAY ITINERARY DATA (DEC 24 – DEC 31, 2026)
        ========================================================================== */
-    const svgPins = [
-      { id: "hyd", label: "Hyderabad (D1/D8)", locFilter: "All Locations", x: 178, y: 22, color: "#f59e0b", align: "start", dx: 8, query: "Shamshabad ORR Junction Hyderabad" },
-      { id: "mdu", label: "Madurai", locFilter: "Madurai", x: 192, y: 158, color: "#10b981", align: "start", dx: 8, query: "Meenakshi Amman Temple Madurai" },
-      { id: "ram", label: "Rameswaram", locFilter: "Rameswaram", x: 234, y: 172, color: "#38bdf8", align: "start", dx: 8, query: "Arichal Munai Dhanushkodi Rameswaram" },
-      { id: "tvm", label: "Trivandrum", locFilter: "Trivandrum", x: 142, y: 190, color: "#fb923c", align: "end", dx: -8, query: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
-      { id: "vrk", label: "Varkala & Jatayu", locFilter: "Varkala & Jatayu", x: 132, y: 170, color: "#fb923c", align: "end", dx: -8, query: "Jatayu Earths Center Chadayamangalam Kerala" },
-      { id: "alp", label: "Alleppey", locFilter: "Alleppey", x: 122, y: 148, color: "#38bdf8", align: "end", dx: -8, query: "Punnamada Finishing Point Jetty Alappuzha" },
-      { id: "tky", label: "Thekkady", locFilter: "Thekkady", x: 156, y: 150, color: "#10b981", align: "start", dx: 8, query: "Anavachal Forest Parking Thekkady" },
-      { id: "mnr", label: "Munnar (9 Places)", locFilter: "Munnar", x: 152, y: 132, color: "#f59e0b", align: "end", dx: -8, query: "Munnar Kerala" },
-      { id: "cbe", label: "Coimbatore", locFilter: "Coimbatore", x: 164, y: 116, color: "#fb923c", align: "end", dx: -8, query: "Adiyogi Isha Yoga Center Coimbatore" }
+    const tripDays = [
+      {
+        day: 1,
+        date: "Thu, Dec 24, 2026",
+        badge: "2:00 AM NH44 Sprint",
+        title: "Hyderabad → Madurai",
+        meta: "~1,000 km • ~16 hrs • Check-in Madurai Bypass: ~6:15 PM",
+        origin: "Shamshabad ORR Junction, Hyderabad",
+        destination: "Mattuthavani, Madurai, Tamil Nadu",
+        waypoints: ["Kurnool, Andhra Pradesh", "Anantapur, Andhra Pradesh", "NICE Ring Road, Bengaluru", "Salem, Tamil Nadu", "Dindigul, Tamil Nadu"],
+        stops: [
+          { time: "2:00 AM", badges: ["Departure", "Shift 1"], name: "Depart Hyderabad (ORR / Shamshabad)", desc: "Exit onto NH44 south; rotate two drivers every 3 hours for a steady, safe cruising pace.", query: "Shamshabad ORR Junction Hyderabad" },
+          { time: "4:45 AM – 5:10 AM", badges: ["Break 1", "Tea"], name: "Kurnool Highway Break", desc: "Hot tea and washroom stop at Kanchi Cafe or Lepakshi on the NH44 bypass.", query: "Kanchi Cafe Kurnool NH44" },
+          { time: "7:00 AM – 7:45 AM", badges: ["Break 2", "Breakfast"], name: "Anantapur / Penukonda Breakfast", desc: "Sit-down South Indian breakfast at Paakashaala, Blue Moon, or A2B.", query: "Paakashaala Anantapur NH44" },
+          { time: "9:30 AM – 10:15 AM", badges: ["Break 3", "Diesel"], name: "Chikkaballapur Fuel & Bengaluru NICE Bypass", desc: "Coffee & diesel top-up at Nandi Upachar / BigBay before clearing Bengaluru NICE Road (~10:15 AM) ahead of midday traffic.", query: "Nandi Upachar Chikkaballapur" },
+          { time: "12:45 PM – 1:30 PM", badges: ["Break 4", "Lunch"], name: "Krishnagiri / Thoppur Lunch", desc: "Highway lunch break at Saravana Bhavan Classic or Aaryas.", query: "Saravana Bhavan Classic Krishnagiri" },
+          { time: "4:15 PM – 4:45 PM", badges: ["Break 5", "Snacks"], name: "Dindigul Bypass Refreshments", desc: "Evening tea & snacks at Dindigul Thalappakatti before the final 65 km stretch.", query: "Dindigul Thalappakatti Bypass" },
+          { time: "6:15 PM – 9:00 PM", badges: ["Night 1 Stay", "Food"], name: "Madurai Check-In & Konar Mess Dinner", desc: "Check into Hotel Temple City / Sangam / Poppys; dinner at Konar Mess (Kari Dosa & Mutton Chukka) + Famous Jigarthanda.", query: "Konar Mess Simmakkal Madurai" }
+        ]
+      },
+      {
+        day: 2,
+        date: "Fri, Dec 25, 2026 (Christmas)",
+        badge: "Temples & Dhanushkodi",
+        title: "Madurai → Rameswaram",
+        meta: "~220 km incl. Dhanushkodi • Temple: 5:15 AM • Check-in: 12:30 PM",
+        origin: "Mattuthavani, Madurai, Tamil Nadu",
+        destination: "Sri Arulmigu Ramanathaswamy Temple, Rameswaram",
+        waypoints: ["Meenakshi Amman Temple, Madurai", "Pamban Bridge, Rameswaram", "Arichal Munai, Dhanushkodi"],
+        stops: [
+          { time: "5:15 AM – 7:30 AM", badges: ["Temple", "₹100 Entry"], name: "Meenakshi Amman Temple Darshan", desc: "Park at Town Hall Road multi-level parking; use ₹100 Special Entrance ticket. No phones/leather inside; modest traditional dress.", query: "Meenakshi Amman Temple Town Hall Road Parking Madurai" },
+          { time: "11:15 AM – 12:30 PM", badges: ["Viewpoint", "Memorial"], name: "Pamban Road Bridge & APJ Abdul Kalam Memorial", desc: "Cross the 2.3 km sea bridge onto Rameswaram Island, visit Pei Karumbu memorial, and check into TTDC / Amman Residency / Daiwik.", query: "Dr APJ Abdul Kalam Memorial Pei Karumbu Rameswaram" },
+          { time: "3:00 PM – 5:15 PM", badges: ["Hard Cutoff 5 PM"], name: "Dhanushkodi & Arichal Munai", desc: "Drive the sand-spit road between Bay of Bengal & Indian Ocean to India's southeastern tip; police clear vehicles by 5:00–5:30 PM.", query: "Arichal Munai Dhanushkodi Rameswaram" },
+          { time: "6:00 PM – 8:00 PM", badges: ["Night 2 Stay", "Dress Code"], name: "Agni Theertham, 22 Wells & Ramanathaswamy Temple", desc: "Holy sea dip, 22 sacred wells bath (~₹25), and 1,200-pillar corridor darshan. Carry dry traditional clothes for sanctum entry.", query: "Sri Arulmigu Ramanathaswamy Temple Rameswaram" }
+        ]
+      },
+      {
+        day: 3,
+        date: "Sat, Dec 26, 2026",
+        badge: "Coastal Run & Sunset",
+        title: "Rameswaram → Thiruvananthapuram & Kovalam",
+        meta: "~380 km • ~7 hrs • Check-out: 7:30 AM • Check-in: 3:00 PM",
+        origin: "Rameswaram, Tamil Nadu",
+        destination: "Kovalam Lighthouse Beach, Kerala",
+        waypoints: ["Tirunelveli, Tamil Nadu", "Sree Padmanabhaswamy Temple, Thiruvananthapuram"],
+        stops: [
+          { time: "7:30 AM – 1:45 PM", badges: ["Highway", "Lunch"], name: "Coastal Highway Drive & Hotel Aryaas Lunch", desc: "Optional 5:00 AM Spatika Linga darshan, check out at 7:30 AM, and stop at Hotel Aryaas (Tirunelveli/Nagercoil) for lunch.", query: "Hotel Aryaas Tirunelveli" },
+          { time: "3:15 PM – 4:15 PM", badges: ["Night 3 Stay"], name: "Trivandrum Hotel Check-In & Dress Change", desc: "Check into KTDC Grand Chaithram / Ariya Nivaas / Ginger and change into mandatory traditional temple attire.", query: "KTDC Grand Chaithram Thiruvananthapuram" },
+          { time: "4:45 PM – 5:45 PM", badges: ["Temple", "Strict Dress"], name: "Sree Padmanabhaswamy Temple (East Fort)", desc: "Evening darshan slot (reopens 4:30 PM). Men: mundu/dhoti without shirt; Women: saree/mundu. Zero electronics allowed.", query: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
+          { time: "6:15 PM – 8:30 PM", badges: ["Sunset", "Sadya"], name: "Kovalam Lighthouse Beach & Kerala Dinner", desc: "Sunset beside Vizhinjam Lighthouse, followed by banana-leaf Kerala Sadya at Mothers Veg Plaza or Malabar Biryani at Paragon.", query: "Kovalam Lighthouse Beach Kerala" }
+        ]
+      },
+      {
+        day: 4,
+        date: "Sun, Dec 27, 2026",
+        badge: "Cliffs & Backwaters",
+        title: "Trivandrum → Jatayu → Varkala → Alleppey",
+        meta: "~180 km • ~5 hrs drive • Check-out: 8:15 AM • Check-in Alleppey: 4:30 PM",
+        origin: "Thiruvananthapuram, Kerala",
+        destination: "Alappuzha Beach, Kerala",
+        waypoints: ["Jatayu Earth's Center, Chadayamangalam", "Varkala Cliff, Kerala", "Kappil Beach, Varkala", "Punnamada Finishing Point, Alappuzha"],
+        stops: [
+          { time: "9:45 AM – 11:45 AM", badges: ["Cable Car", "Viewpoint"], name: "Jatayu Earth's Center, Chadayamangalam", desc: "Arrive by 9:45 AM for the first 10:00 AM cable car batch up to the world's largest bird sculpture.", query: "Jatayu Earths Center Chadayamangalam Kerala" },
+          { time: "12:30 PM – 3:05 PM", badges: ["Cliff Lunch", "Beach"], name: "Varkala North Cliff, Papanasam & Kappil Beach", desc: "Grilled seafood lunch at Darjeeling Cafe / Abba on Varkala Cliff, followed by a 15-min photo stop at Kappil Beach sandbar.", query: "Varkala North Cliff Helipad Parking Kerala" },
+          { time: "4:45 PM – 7:15 PM", badges: ["Night 4 Stay", "3-Hr Cruise"], name: "Alleppey Private Sunset Shikara Cruise", desc: "Check in near Punnamada Jetty and cruise narrow Kainakary & Pulinkunnoo village canals + Vembanad Lake sunset (~₹2,400/boat).", query: "Punnamada Finishing Point Jetty Alappuzha" },
+          { time: "7:30 PM – 9:00 PM", badges: ["Pier", "Dinner"], name: "Alappuzha Beach Pier & Halais Restaurant", desc: "Evening sea-breeze pier walk and Karimeen Pollichathu, Appam & Duck Roast dinner at Halais Restaurant.", query: "Halais Restaurant Alappuzha" }
+        ]
+      },
+      {
+        day: 5,
+        date: "Mon, Dec 28, 2026",
+        badge: "Wildlife & Spice Hills",
+        title: "Alleppey → Thekkady / Kumily",
+        meta: "~140 km • ~4 hrs • Check-out: 8:00 AM • Check-in: 12:15 PM",
+        origin: "Alappuzha, Kerala",
+        destination: "Kumily, Thekkady, Kerala",
+        waypoints: ["Mundakayam, Kerala", "Anavachal Forest Parking, Thekkady"],
+        stops: [
+          { time: "8:00 AM – 12:15 PM", badges: ["Ghat Climb", "Night 5 Stay"], name: "KK Road Ascent & Kumily Check-In", desc: "Tea break at Hotel Brothers (Mundakayam) and check into Spice Resto / Periyar House / Mackal Residency by 12:15 PM.", query: "Periyar House KTDC Thekkady" },
+          { time: "2:30 PM – 5:00 PM", badges: ["Report 1 Hr Early"], name: "Periyar Lake Boat Safari (3:30 PM Slot)", desc: "Report at Anavachal parking by 2:30 PM for shuttle to the 90-min lake safari spotting elephants, gaur & sambar deer.", query: "Anavachal Forest Parking Thekkady" },
+          { time: "5:00 PM – 8:30 PM", badges: ["Spice Tour", "Show"], name: "Spice Plantation, Kathakali/Kalari Show & Dinner", desc: "Guided cardamom & pepper estate walk, 6:00 PM live cultural show, and dinner at Grandma's Cafe.", query: "Kadathanadan Kalari Centre Thekkady" }
+        ]
+      },
+      {
+        day: 6,
+        date: "Tue, Dec 29, 2026",
+        badge: "Munnar 9-Stop Loop",
+        title: "Thekkady → Munnar Full Circuit → Suryanelli Camp",
+        meta: "~175 km • Check-out: 6:30 AM • Camp Check-in: 6:30 PM",
+        origin: "Kumily, Thekkady, Kerala",
+        destination: "Suryanelli Base Camp, Munnar, Kerala",
+        waypoints: ["Lockhart Gap View Point, Munnar", "KDHP Tea Museum, Munnar", "Eravikulam National Park, Munnar", "Mattupetty Dam, Munnar", "Top Station, Munnar", "Munnar Town Market"],
+        stops: [
+          { time: "6:30 AM – 8:15 AM", badges: ["Ghat Drive", "Viewpoint"], name: "NH85 Gap Road & Lockhart Gap Viewpoint", desc: "Early ghat drive overlooking misty cardamom valleys with hot tea and breakfast along the ridge.", query: "Lockhart Gap View Point Munnar" },
+          { time: "9:30 AM – 12:45 PM", badges: ["Museum", "Online Slot"], name: "KDHP Tea Museum & Eravikulam National Park", desc: "Tour Tea Museum first (open Tue), then park at 5th Mile for Eravikulam shuttle (8 AM–12 PM online slot) to see Nilgiri Tahr.", query: "Eravikulam National Park 5th Mile Munnar" },
+          { time: "1:00 PM – 4:30 PM", badges: ["Hard Cutoff 4:30 PM"], name: "Munnar Lunch → Mattupetty, Echo Point, Kundala & Top Station", desc: "Lunch at Rapsy Restaurant, then cover the high-range lake & viewpoint loop; depart Top Station by 4:30 PM sharp.", query: "Top Station Munnar" },
+          { time: "5:35 PM – 10:00 PM", badges: ["Night 6 Camp", "Campfire"], name: "Munnar Market → Suryanelli Base Campstay", desc: "15-min tea/chocolate stop in Munnar market, park EcoSport at Suryanelli camp (6:30 PM), campfire & dinner before 4 AM wake-up.", query: "Suryanelli Base Camp Munnar" }
+        ]
+      },
+      {
+        day: 7,
+        date: "Wed, Dec 30, 2026",
+        badge: "Sunrise & Adiyogi",
+        title: "Kolukkumalai Sunrise → Marayoor & Chinnar → Coimbatore",
+        meta: "~175 km drive • 4×4 Jeep: 4:30 AM • Check-in Coimbatore: 3:15 PM",
+        origin: "Suryanelli Base Camp, Munnar, Kerala",
+        destination: "Adiyogi Isha Yoga Center, Coimbatore, Tamil Nadu",
+        waypoints: ["Kolukkumalai Tea Estate, Suryanelli", "Chinnar Wildlife Sanctuary, Kerala", "Saibaba Colony, Coimbatore"],
+        stops: [
+          { time: "4:30 AM – 8:30 AM", badges: ["4×4 Jeep", "5°C–9°C"], name: "Kolukkumalai Sunrise 4×4 Jeep Safari", desc: "Dedicated 6-seater 4×4 Mahindra jeep up the 15 km boulder trail to Jaguar Rock / Bose Peak for sunrise above the clouds.", query: "Kolukkumalai Tea Estate Suryanelli" },
+          { time: "10:00 AM – 12:30 PM", badges: ["Wildlife Corridor"], name: "Camp Breakfast → Marayoor Sandalwood & Chinnar Sanctuary", desc: "Depart Suryanelli at 10:00 AM via SH17 sandalwood groves & Chinnar thorn forest (no stopping inside core wildlife zones).", query: "Chinnar Wildlife Sanctuary Check Post Kerala" },
+          { time: "1:30 PM – 4:30 PM", badges: ["Lunch", "Night 7 Stay"], name: "Pollachi Road Lunch & Coimbatore Check-In", desc: "Lunch at Annapoorna on Pollachi Road and check into Ananyas Nest / IKON by Annapoorna by 3:15 PM.", query: "Ananyas Nest Saibaba Colony Coimbatore" },
+          { time: "5:30 PM – 9:30 PM", badges: ["7 PM Laser Show", "Settle Bill"], name: "Adiyogi Shiva Statue, Dhyanalinga & Dinner", desc: "Meditate at Dhyanalinga, watch the free 7:00 PM Divya Darshanam 3D laser show, dine at Sree Annapoorna & settle hotel bill.", query: "Adiyogi Isha Yoga Center Coimbatore" }
+        ]
+      },
+      {
+        day: 8,
+        date: "Thu, Dec 31, 2026 (NYE)",
+        badge: "5:00 AM Homecoming",
+        title: "Coimbatore → Hyderabad",
+        meta: "~920 km • ~15 hrs • Check-out: 5:00 AM • Reach Home: ~7:30–8:00 PM",
+        origin: "Coimbatore, Tamil Nadu",
+        destination: "Shamshabad ORR Junction, Hyderabad",
+        waypoints: ["Salem, Tamil Nadu", "NICE Ring Road, Bengaluru", "Anantapur, Andhra Pradesh", "Kurnool, Andhra Pradesh"],
+        stops: [
+          { time: "5:00 AM – 9:30 AM", badges: ["Shift 1", "Bypass"], name: "Early Exit → Salem → Bengaluru NICE Bypass", desc: "Roll out at 5:00 AM sharp, grab breakfast near Dharmapuri/Krishnagiri, and clear Bengaluru bypass by ~9:30 AM.", query: "NICE Ring Road Bengaluru" },
+          { time: "12:30 PM – 1:15 PM", badges: ["Lunch", "Fuel"], name: "Anantapur Highway Lunch & Diesel Top-Up", desc: "Midday lunch and final diesel refill along NH44.", query: "Anantapur NH44" },
+          { time: "4:00 PM – 8:00 PM", badges: ["Kritunga Dinner", "Home"], name: "Kurnool Early Dinner → Hyderabad Arrival", desc: "Rayalaseema early dinner at Kritunga (Kurnool) at 4:00 PM, reaching Shamshabad ORR / Hyderabad by ~7:30–8:00 PM.", query: "Kritunga Restaurant Kurnool" }
+        ]
+      }
     ];
 
     /* ==========================================================================
@@ -2404,11 +2578,236 @@
     }
 
     /* ==========================================================================
-       HERO SVG INTERACTIVE NODES (JUMPS DIRECTLY TO PLACES TAB)
+       HERO SVG INTERACTIVE NODES & REAL-TIME GPS TRACKING ENGINE
        ========================================================================== */
+    let gpsWatchId = null;
+    let demoIntervalId = null;
+    let demoStepIndex = 0;
+
+    function projectLatLonToSvg(lat, lon) {
+      // Piece-wise affine interpolation calibrated to the South India SVG coastline & route nodes
+      const clampedLat = Math.max(8.0, Math.min(18.2, lat));
+      const clampedLon = Math.max(75.5, Math.min(80.2, lon));
+      const y = 22 + ((17.2403 - clampedLat) / (17.2403 - 8.4875)) * (190 - 22);
+      const x = 122 + ((clampedLon - 76.3388) / (79.3129 - 76.3388)) * (234 - 122);
+      return {
+        x: Math.max(18, Math.min(342, Math.round(x * 10) / 10)),
+        y: Math.max(12, Math.min(208, Math.round(y * 10) / 10))
+      };
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function findNearestMilestone(lat, lon) {
+      let best = svgPins[0];
+      let minDist = Infinity;
+      svgPins.forEach(p => {
+        const d = haversineKm(lat, lon, p.lat, p.lon);
+        if (d < minDist) {
+          minDist = d;
+          best = p;
+        }
+      });
+      return { pin: best, distKm: Math.round(minDist) };
+    }
+
+    function drawGpsMarker(x, y, labelText) {
+      const layer = document.getElementById('hero-gps-marker');
+      if (!layer) return;
+      layer.innerHTML = `
+        <circle cx="${x}" cy="${y}" r="11" fill="#22d3ee" class="gps-pulse" />
+        <circle cx="${x}" cy="${y}" r="5.5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.8" />
+        <rect x="${Math.min(278, x + 7)}" y="${Math.max(6, y - 9)}" width="66" height="16" rx="4" fill="#083344" stroke="#22d3ee" stroke-width="1" />
+        <text x="${Math.min(282, x + 11)}" y="${Math.max(17, y + 2)}" font-size="8.5" font-weight="800" fill="#cffafe">${labelText || '🚙 YOU'}</text>
+      `;
+    }
+
+    function clearGpsMarker() {
+      const layer = document.getElementById('hero-gps-marker');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function handleGpsPosition(pos, modeLabel) {
+      const { latitude, longitude, accuracy, speed } = pos.coords;
+      const pt = projectLatLonToSvg(latitude, longitude);
+      const nearest = findNearestMilestone(latitude, longitude);
+      const speedKmh = (typeof speed === 'number' && !isNaN(speed)) ? Math.round(speed * 3.6) : 0;
+      const accStr = accuracy ? ` (±${Math.round(accuracy)}m)` : '';
+
+      drawGpsMarker(pt.x, pt.y, modeLabel === 'DEMO' ? '🚙 DEMO' : '🚙 YOU');
+
+      const hud = document.getElementById('gps-hud');
+      hud.classList.remove('is-error');
+      document.getElementById('gps-status-text').textContent = `${modeLabel === 'DEMO' ? '▶ Demo Drive Active' : '🟢 Live GPS Locked'}${accStr}`;
+      document.getElementById('gps-speed-badge').textContent = `${speedKmh} km/h`;
+      document.getElementById('gps-nearest-text').textContent = `Nearest: ${nearest.pin.label} (~${nearest.distKm} km)`;
+      document.getElementById('gps-coords-text').textContent = `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+      document.getElementById('gps-mode-tag').textContent = modeLabel === 'DEMO' ? 'DEMO' : 'LIVE GPS';
+    }
+
+    function handleGpsError(err) {
+      stopLiveGPS(false);
+      const hud = document.getElementById('gps-hud');
+      hud.classList.add('is-error');
+      let reason = 'GPS unavailable — try Demo Drive or Pin Current Spot.';
+      if (err && err.code === 1) {
+        reason = '⚠️ GPS blocked by preview frame/browser. Open your HTTPS GitHub Pages link in Chrome/Safari, or use Demo Drive / Pin Spot.';
+      } else if (err && err.code === 2) {
+        reason = '⚠️ Location signal unavailable indoors. Step near a window or use Pin Current Spot.';
+      } else if (err && err.code === 3) {
+        reason = '⚠️ GPS fix timed out. Tap Track Live GPS again or use Pin Current Spot.';
+      }
+      document.getElementById('gps-status-text').textContent = reason;
+      document.getElementById('gps-mode-tag').textContent = '8D / 7N';
+      showToast('GPS blocked or timed out — Demo Drive & Manual Pin ready!');
+    }
+
+    function stopLiveGPS(resetHud = true) {
+      if (gpsWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+      }
+      const btn = document.getElementById('btn-live-gps');
+      btn.classList.remove('is-live');
+      btn.innerHTML = '<span>📍 Track Live GPS</span>';
+      if (resetHud) {
+        clearGpsMarker();
+        const hud = document.getElementById('gps-hud');
+        hud.classList.remove('is-error');
+        document.getElementById('gps-status-text').textContent = '📡 GPS Stopped — Tap "Track Live GPS" to resume';
+        document.getElementById('gps-speed-badge').textContent = '0 km/h';
+        document.getElementById('gps-mode-tag').textContent = '8D / 7N';
+      }
+    }
+
+    function toggleLiveGPS() {
+      if (demoIntervalId !== null) stopDemoDrive(false);
+
+      if (gpsWatchId !== null) {
+        stopLiveGPS(true);
+        showToast('Live GPS tracking stopped');
+        return;
+      }
+
+      if (!('geolocation' in navigator)) {
+        handleGpsError({ code: 2 });
+        return;
+      }
+
+      const btn = document.getElementById('btn-live-gps');
+      btn.classList.add('is-live');
+      btn.innerHTML = '<span>⏹ Stop GPS</span>';
+      const hud = document.getElementById('gps-hud');
+      hud.classList.remove('is-error');
+      document.getElementById('gps-status-text').textContent = '🛰️ Acquiring satellite/network fix...';
+
+      // Stage 1: Fast low-accuracy fix so indoor/mobile browsers respond immediately
+      navigator.geolocation.getCurrentPosition(
+        pos => handleGpsPosition(pos, 'LIVE'),
+        () => {},
+        { enableHighAccuracy: false, timeout: 5000, maximumAge: 60000 }
+      );
+
+      // Stage 2: Continuous high-accuracy live tracking
+      gpsWatchId = navigator.geolocation.watchPosition(
+        pos => handleGpsPosition(pos, 'LIVE'),
+        err => handleGpsError(err),
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+      );
+    }
+
+    function stopDemoDrive(resetHud = true) {
+      if (demoIntervalId !== null) {
+        clearInterval(demoIntervalId);
+        demoIntervalId = null;
+      }
+      const btn = document.getElementById('btn-demo-drive');
+      btn.innerHTML = '<span>▶ Demo Drive</span>';
+      if (resetHud) {
+        clearGpsMarker();
+        document.getElementById('gps-status-text').textContent = '📡 Demo stopped — Tap "Track Live GPS" on the road';
+        document.getElementById('gps-speed-badge').textContent = '0 km/h';
+        document.getElementById('gps-mode-tag').textContent = '8D / 7N';
+      }
+    }
+
+    function toggleDemoDrive() {
+      if (gpsWatchId !== null) stopLiveGPS(false);
+
+      if (demoIntervalId !== null) {
+        stopDemoDrive(true);
+        return;
+      }
+
+      const routeWaypoints = [
+        { lat: 17.2403, lon: 78.4294, spd: 82 }, // Hyderabad
+        { lat: 15.8281, lon: 78.0373, spd: 88 }, // Kurnool
+        { lat: 14.6819, lon: 77.6006, spd: 85 }, // Anantapur
+        { lat: 12.8452, lon: 77.6602, spd: 64 }, // Bengaluru Bypass
+        { lat: 9.9252, lon: 78.1198, spd: 55 },  // Madurai
+        { lat: 9.2876, lon: 79.3129, spd: 48 },  // Rameswaram
+        { lat: 8.4875, lon: 76.9525, spd: 52 },  // Trivandrum
+        { lat: 8.7379, lon: 76.7163, spd: 45 },  // Varkala & Jatayu
+        { lat: 9.4981, lon: 76.3388, spd: 40 },  // Alleppey
+        { lat: 9.6031, lon: 77.1615, spd: 34 },  // Thekkady
+        { lat: 10.0889, lon: 77.0595, spd: 30 }, // Munnar
+        { lat: 10.0315, lon: 77.1812, spd: 25 }, // Suryanelli
+        { lat: 11.0168, lon: 76.9558, spd: 58 }  // Coimbatore
+      ];
+
+      const btn = document.getElementById('btn-demo-drive');
+      btn.innerHTML = '<span>⏹ Stop Demo</span>';
+      demoStepIndex = 0;
+
+      const stepFn = () => {
+        const wp = routeWaypoints[demoStepIndex % routeWaypoints.length];
+        handleGpsPosition({
+          coords: { latitude: wp.lat, longitude: wp.lon, accuracy: 12, speed: wp.spd / 3.6 }
+        }, 'DEMO');
+        demoStepIndex++;
+      };
+
+      stepFn();
+      demoIntervalId = setInterval(stepFn, 1800);
+      showToast('Simulating EcoSport drive across all 8 days');
+    }
+
+    function populateManualPinSelect() {
+      const sel = document.getElementById('manual-pin-select');
+      if (!sel) return;
+      sel.innerHTML = `<option value="">📌 Pin Current Spot...</option>` + svgPins.map(p =>
+        `<option value="${p.id}">${p.label}</option>`
+      ).join('');
+    }
+
+    function setManualPin(pinId) {
+      if (!pinId) return;
+      if (gpsWatchId !== null) stopLiveGPS(false);
+      if (demoIntervalId !== null) stopDemoDrive(false);
+
+      const pin = svgPins.find(p => p.id === pinId);
+      if (!pin) return;
+      drawGpsMarker(pin.x, pin.y, '🚙 PINNED');
+      const hud = document.getElementById('gps-hud');
+      hud.classList.remove('is-error');
+      document.getElementById('gps-status-text').textContent = `📌 Pinned Location: ${pin.label}`;
+      document.getElementById('gps-speed-badge').textContent = 'Manual';
+      document.getElementById('gps-nearest-text').textContent = `At Milestone: ${pin.label}`;
+      document.getElementById('gps-coords-text').textContent = `${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`;
+      document.getElementById('gps-mode-tag').textContent = 'PINNED';
+      selectHeroPin(pin.id);
+    }
+
     function renderHeroPins() {
       const g = document.getElementById('hero-svg-pins');
-      g.innerHTML = svgPins.map(p => {
+      g.innerHTML = svgPins.filter(p => !p.hiddenOnMap).map(p => {
         const active = p.id === selectedSvgPin;
         return `
           <g style="cursor: pointer;" onclick="selectHeroPin('${p.id}')">
@@ -3004,26 +3403,82 @@
       document.getElementById('shifts-day8').innerHTML = buildHtml(day8);
     }
 
-    /* ==========================================================================
-       INITIALIZE APP IMMEDIATELY
-       ========================================================================== */
-    function initApp() {
-      initTheme();
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-      renderHeroPins();
-      renderDayPills();
-      renderItinerary();
-      renderPlaces();
-      renderStaysAndFood();
-      recalcBudget();
-      syncPaidByDropdown();
-      renderExpenses();
-      renderChecklist();
-      renderShifts();
+    let shiftSecondsLeft = 3 * 3600;
+    let shiftTimerId = null;
+
+    function updateShiftTimerDisplay() {
+      const h = Math.floor(shiftSecondsLeft / 3600);
+      const m = Math.floor((shiftSecondsLeft % 3600) / 60);
+      const s = shiftSecondsLeft % 60;
+      const el = document.getElementById('shift-timer-display');
+      if (el) {
+        el.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
     }
 
-    initApp();
+    function toggleShiftTimer() {
+      const btn = document.getElementById('btn-shift-timer');
+      if (shiftTimerId !== null) {
+        clearInterval(shiftTimerId);
+        shiftTimerId = null;
+        btn.textContent = '▶ Resume Stint';
+        return;
+      }
+      btn.textContent = '⏸ Pause Stint';
+      shiftTimerId = setInterval(() => {
+        if (shiftSecondsLeft > 0) {
+          shiftSecondsLeft--;
+          updateShiftTimerDisplay();
+        } else {
+          clearInterval(shiftTimerId);
+          shiftTimerId = null;
+          btn.textContent = '▶ Start Stint';
+          showToast('⏰ 3-Hour Driver Shift Complete — Time to Swap Drivers!');
+        }
+      }, 1000);
+    }
+
+    function resetShiftTimer() {
+      if (shiftTimerId !== null) {
+        clearInterval(shiftTimerId);
+        shiftTimerId = null;
+      }
+      shiftSecondsLeft = 3 * 3600;
+      updateShiftTimerDisplay();
+      const btn = document.getElementById('btn-shift-timer');
+      if (btn) btn.textContent = '▶ Start Stint';
+    }
+
+    /* ==========================================================================
+       INITIALIZE APP IMMEDIATELY WITH FAIL-SAFE ERROR BOUNDARY
+       ========================================================================== */
+    function initApp() {
+      try {
+        initTheme();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        populateManualPinSelect();
+        renderHeroPins();
+        renderDayPills();
+        renderItinerary();
+        renderPlaces();
+        renderStaysAndFood();
+        recalcBudget();
+        syncPaidByDropdown();
+        renderExpenses();
+        renderChecklist();
+        renderShifts();
+        updateShiftTimerDisplay();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
