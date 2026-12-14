@@ -566,9 +566,11 @@
 
     .pill-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      overflow-x: auto;
+      width: 100%;
+      box-sizing: border-box;
       padding-bottom: 4px;
     }
 
@@ -1385,7 +1387,7 @@
           <span class="filter-eyebrow">Filter by Day (Dec 24 – Dec 31, 2026)</span>
           <span id="day-filter-status" class="filter-status">Showing All 8 Days</span>
         </div>
-        <div id="day-pills" class="pill-row no-scrollbar"></div>
+        <div id="day-pills" class="pill-row"></div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" id="itin-search" class="input-field" oninput="renderItinerary()" placeholder="Search stop, temple, beach, dress code, restaurant, timing..." />
@@ -1404,10 +1406,10 @@
         </div>
 
         <!-- Location Filter Pills -->
-        <div id="location-pills" class="pill-row no-scrollbar"></div>
+        <div id="location-pills" class="pill-row"></div>
 
         <!-- Category Filter Chips -->
-        <div id="category-pills" class="pill-row no-scrollbar" style="margin-top: 8px;"></div>
+        <div id="category-pills" class="pill-row" style="margin-top: 8px;"></div>
 
         <!-- Search Box -->
         <div class="search-box">
@@ -1444,7 +1446,7 @@
           <span class="filter-eyebrow">Filter Stays &amp; Restaurants by Destination</span>
           <span class="filter-status">🅿️ Verified EcoSport Parking</span>
         </div>
-        <div id="stays-filter-pills" class="pill-row no-scrollbar"></div>
+        <div id="stays-filter-pills" class="pill-row"></div>
       </div>
 
       <div class="filter-eyebrow" style="padding-left: 4px;">7 Nights Stays (6 Parking-Friendly Hotels + Night 6 Suryanelli Campstay)</div>
