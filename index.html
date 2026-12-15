@@ -1415,13 +1415,13 @@
         <h1 class="hero-title">Tamilnadu and Kerala Trip</h1>
 
         <p class="hero-route">
-          Hyderabad → Madurai → Rameswaram &amp; Dhanushkodi → Trivandrum &amp; Kovalam → Jatayu &amp; Varkala → Alleppey Backwaters → Thekkady → Munnar &amp; Kolukkumalai Sunrise → Coimbatore Adiyogi → Hyderabad
+          Hyderabad → Madurai → Rameswaram &amp; Dhanushkodi → Trivandrum &amp; Kovalam → Varkala, Kappil &amp; Pattaya Village → Alleppey Backwaters → Thekkady → Munnar &amp; Kolukkumalai Sunrise → Coimbatore Adiyogi → Hyderabad
         </p>
 
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-label">Circuit Distance</div>
-            <div class="metric-val mono">~3,450 km</div>
+            <div class="metric-val mono">~3,412 km</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Stay &amp; Camp</div>
@@ -1429,11 +1429,11 @@
           </div>
           <div class="metric-card">
             <div class="metric-label">Fuel @ 16 km/L</div>
-            <div class="metric-val mono">~216 L (₹22,030)</div>
+            <div class="metric-val mono">~213 L (₹21,726)</div>
           </div>
           <div class="metric-card highlight">
             <div class="metric-label">Est. Group / Head</div>
-            <div class="metric-val mono">₹1,05,630 / ₹21,126</div>
+            <div class="metric-val mono">₹1,06,326 / ₹21,265</div>
           </div>
         </div>
       </div>
@@ -1539,7 +1539,21 @@
         <div id="day-pills" class="pill-row"></div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="itin-search" class="input-field" oninput="renderItinerary()" placeholder="Search stop, temple, beach, dress code, restaurant, timing..." />
+          <input type="text" id="itin-search" class="input-field" oninput="renderItinerary()" placeholder="Search stop, temple, beach, kayaking, dress code, restaurant..." />
+        </div>
+      </div>
+
+      <!-- Nearby Driver Quick-Finders -->
+      <div class="card">
+        <div class="filter-header">
+          <span class="filter-eyebrow">🛣️ Driver Roadside Quick-Finders (Live Google Maps)</span>
+          <span class="filter-status">Ford EcoSport Diesel</span>
+        </div>
+        <div class="quick-finder-grid">
+          <a href="https://www.google.com/maps/search/?api=1&query=Diesel+Petrol+Pump+near+me" target="_blank" rel="noopener noreferrer" class="finder-btn">⛽ Diesel Pumps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Highway+Restaurant+Clean+Washroom+near+me" target="_blank" rel="noopener noreferrer" class="finder-btn">🍽️ Food &amp; Restroom</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Car+Service+Tyre+Puncture+Repair+near+me" target="_blank" rel="noopener noreferrer" class="finder-btn">🔧 Puncture &amp; Service</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hospital+24+Hour+Pharmacy+near+me" target="_blank" rel="noopener noreferrer" class="finder-btn">🏥 24h Pharmacy</a>
         </div>
       </div>
 
@@ -1653,27 +1667,27 @@
             </div>
             <input type="range" id="sim-fuel" min="94" max="112" step="0.5" value="102" oninput="recalcBudget()" />
           </div>
+          <div class="card">
+            <div class="filter-header">
+              <div>
+                <h2 style="font-size: 17px; font-weight: 800;">Complete Trip Cost Breakdown</h2>
+                <p style="font-size: 12px; color: var(--text-muted);">Ford EcoSport Diesel @ 16 km/L • ~3,412 km • Pattaya Village &amp; Kolukkumalai Included</p>
+              </div>
+              <span id="budget-badge" class="tag-emerald tag mono" style="font-size: 13px; padding: 6px 10px;">₹1,06,326 / ₹21,265</span>
+            </div>
 
-          <div class="sim-group">
-            <div class="sim-label-row">
-              <label for="sim-pax">Passenger Count</label>
-              <span class="mono" id="sim-pax-label" style="color: var(--accent-emerald);">5 Adults</span>
-            </div>
-            <input type="range" id="sim-pax" min="4" max="6" step="1" value="5" oninput="recalcBudget()" />
-          </div>
-
-          <div class="sim-results">
-            <div>
-              <div class="metric-label" style="color: var(--text-muted);">Diesel Needed</div>
-              <div id="sim-out-liters" class="metric-val mono">~216 L</div>
-            </div>
-            <div>
-              <div class="metric-label" style="color: var(--text-muted);">Fuel Total</div>
-              <div id="sim-out-fuel" class="metric-val mono">₹22,030</div>
-            </div>
-            <div>
-              <div class="metric-label" style="color: var(--accent-amber);">Per Person</div>
-              <div id="sim-out-perhead" class="metric-val mono" style="color: var(--accent-amber);">₹21,126</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Calculation Basis</th>
+                    <th class="text-right">Group</th>
+                    <th class="text-right">Per Head</th>
+                  </tr>
+                </thead>
+                <tbody id="budget-tbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -1713,18 +1727,18 @@
             <div id="exp-log-list" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 12px; background: var(--bg-elevated);">
-              <div class="filter-header">
-                <span class="filter-eyebrow">Net Balances</span>
-                <span id="exp-share-badge" class="mono" style="font-size: 12px; font-weight: 700;">Share: ₹0</span>
-              </div>
-              <div id="net-balances-grid" class="balances-grid"></div>
+          <div class="sim-results">
+            <div>
+              <div class="metric-label" style="color: var(--text-muted);">Diesel Needed</div>
+              <div id="sim-out-liters" class="metric-val mono">~213 L</div>
             </div>
-
-            <div style="border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius-lg); padding: 12px; background: var(--accent-amber-soft);">
-              <div class="filter-eyebrow" style="color: var(--accent-amber); margin-bottom: 8px;">Settlement Transfers</div>
-              <div id="settlement-transfers" style="display: flex; flex-direction: column; gap: 6px; font-size: 13px;"></div>
+            <div>
+              <div class="metric-label" style="color: var(--text-muted);">Fuel Total</div>
+              <div id="sim-out-fuel" class="metric-val mono">₹21,726</div>
+            </div>
+            <div>
+              <div class="metric-label" style="color: var(--accent-amber);">Per Person</div>
+              <div id="sim-out-perhead" class="metric-val mono" style="color: var(--accent-amber);">₹21,265</div>
             </div>
           </div>
         </div>
@@ -1823,7 +1837,7 @@
       { id: "mdu", label: "Madurai (N1)", locFilter: "Madurai", x: 192, y: 158, lat: 9.9252, lon: 78.1198, color: "#10b981", align: "start", dx: 8, query: "Meenakshi Amman Temple Madurai" },
       { id: "ram", label: "Rameswaram (N2)", locFilter: "Rameswaram", x: 234, y: 172, lat: 9.2876, lon: 79.3129, color: "#38bdf8", align: "start", dx: 8, query: "Arichal Munai Dhanushkodi Rameswaram" },
       { id: "tvm", label: "Trivandrum (N3)", locFilter: "Trivandrum", x: 142, y: 190, lat: 8.4875, lon: 76.9525, color: "#fb923c", align: "end", dx: -8, query: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
-      { id: "vrk", label: "Varkala & Jatayu", locFilter: "Varkala & Jatayu", x: 132, y: 170, lat: 8.7379, lon: 76.7163, color: "#fb923c", align: "end", dx: -8, query: "Jatayu Earths Center Chadayamangalam Kerala" },
+      { id: "vrk", label: "Varkala & Pattaya", locFilter: "Varkala & Pattaya", x: 132, y: 170, lat: 8.8025, lon: 76.6785, color: "#fb923c", align: "end", dx: -8, query: "Pattaya Village Adventures Nedungolam Paravur Kollam" },
       { id: "alp", label: "Alleppey (N4)", locFilter: "Alleppey", x: 122, y: 148, lat: 9.4981, lon: 76.3388, color: "#38bdf8", align: "end", dx: -8, query: "Punnamada Finishing Point Jetty Alappuzha" },
       { id: "tky", label: "Thekkady (N5)", locFilter: "Thekkady", x: 156, y: 150, lat: 9.6031, lon: 77.1615, color: "#10b981", align: "start", dx: 8, query: "Anavachal Forest Parking Thekkady" },
       { id: "mnr", label: "Munnar (9 Places)", locFilter: "Munnar", x: 152, y: 132, lat: 10.0889, lon: 77.0595, color: "#f59e0b", align: "end", dx: -8, query: "Munnar Kerala" },
@@ -1841,7 +1855,7 @@
       { name: "Rameswaram & Dhanushkodi", lat: 9.288, lon: 79.313 },
       { name: "Tirunelveli", lat: 8.714, lon: 77.757 },
       { name: "Trivandrum & Kovalam", lat: 8.524, lon: 76.937 },
-      { name: "Jatayu & Varkala", lat: 8.738, lon: 76.716 },
+      { name: "Varkala, Kappil & Pattaya Village", lat: 8.803, lon: 76.679 },
       { name: "Alleppey Backwaters", lat: 9.498, lon: 76.339 },
       { name: "Thekkady / Kumily", lat: 9.603, lon: 77.161 },
       { name: "Munnar High-Range", lat: 10.089, lon: 77.060 },
@@ -1877,12 +1891,12 @@
         routeDest: "Kovalam Lighthouse Beach, Thiruvananthapuram, Kerala",
         routeWaypoints: ["Sree Padmanabhaswamy Temple, Thiruvananthapuram"]
       },
-      "Varkala & Jatayu": {
+      "Varkala & Pattaya": {
         days: "Day 4 Morning to Afternoon (Sun, Dec 27)",
-        stay: "Transit Leg (Trivandrum → Alleppey)",
-        routeOrigin: "Jatayu Earth's Center, Chadayamangalam, Kerala",
-        routeDest: "Kappil Beach, Varkala, Kerala",
-        routeWaypoints: ["Varkala Cliff, Varkala, Kerala"]
+        stay: "Coastal Transit Leg (Trivandrum → Alleppey)",
+        routeOrigin: "Varkala Cliff, Varkala, Kerala",
+        routeDest: "Pattaya Village Adventures, Nedungolam, Paravur, Kerala",
+        routeWaypoints: ["Kappil Beach, Varkala, Kerala"]
       },
       "Alleppey": {
         days: "Day 4 Late Afternoon & Evening (Sun, Dec 27)",
@@ -2009,42 +2023,42 @@
         rules: "Arabian Sea sunset beside Vizhinjam Lighthouse, located 20 minutes south of East Fort.",
         query: "Kovalam Lighthouse Beach Kerala"
       },
-      // 4. VARKALA & JATAYU
+      // 4. VARKALA & PATTAYA
       {
         id: "p_vrk_1",
-        location: "Varkala & Jatayu",
-        category: "Hills & Viewpoints",
-        dayLabel: "Day 4 • Dec 27",
-        name: "Jatayu Earth's Center (Chadayamangalam)",
-        visitWindow: "9:45 AM – 11:45 AM",
-        openHours: "10:00 AM – 5:30 PM",
-        fee: "~₹600/head (Cable car + entry)",
-        rules: "Arrive by 9:45 AM for the first 10:00 AM cable car batch to the world's largest bird sculpture & hilltop viewpoints.",
-        query: "Jatayu Earths Center Chadayamangalam Kerala"
-      },
-      {
-        id: "p_vrk_2",
-        location: "Varkala & Jatayu",
+        location: "Varkala & Pattaya",
         category: "Beaches & Water",
         dayLabel: "Day 4 • Dec 27",
         name: "Varkala North Cliff & Papanasam Beach",
-        visitWindow: "12:30 PM – 2:30 PM",
+        visitWindow: "10:15 AM – 12:45 PM",
         openHours: "Open Daytime & Evening",
         fee: "Free",
-        rules: "Red laterite cliff promenade, natural spring beach, and fresh grilled seafood lunch at Darjeeling Cafe or Abba.",
+        rules: "Red laterite cliff promenade, natural spring beach, and early grilled seafood lunch at Darjeeling Cafe or Abba.",
         query: "Varkala North Cliff Helipad Parking Kerala"
       },
       {
-        id: "p_vrk_3",
-        location: "Varkala & Jatayu",
+        id: "p_vrk_2",
+        location: "Varkala & Pattaya",
         category: "Beaches & Water",
         dayLabel: "Day 4 • Dec 27",
         name: "Kappil Beach",
-        visitWindow: "2:45 PM – 3:05 PM",
+        visitWindow: "1:00 PM – 1:20 PM",
         openHours: "Open Daytime",
         fee: "Free",
         rules: "Scenic NH66 sandbar dividing the Arabian Sea from Edava-Nadayara Lake; ideal 15-minute photo stop.",
         query: "Kappil Beach Varkala Kerala"
+      },
+      {
+        id: "p_vrk_3",
+        location: "Varkala & Pattaya",
+        category: "Beaches & Water",
+        dayLabel: "Day 4 • Dec 27",
+        name: "Pattaya Village Adventures (Nedungolam, Paravur)",
+        visitWindow: "1:35 PM – 3:00 PM",
+        openHours: "9:00 AM – 5:30 PM",
+        fee: "~₹500–₹1,000/head (60–90 min guided kayaking)",
+        rules: "Guided mangrove kayaking through calm backwater canals with life jackets; carry quick-dry clothes, towel & waterproof phone pouch.",
+        query: "Pattaya Village Adventures Nedungolam Paravur Kollam"
       },
       // 5. ALLEPPEY
       {
@@ -2327,17 +2341,18 @@
       {
         day: 4,
         date: "Sun, Dec 27, 2026",
-        badge: "Cliffs & Backwaters",
-        title: "Trivandrum → Jatayu → Varkala → Alleppey",
-        meta: "~180 km • ~5 hrs drive • Check-out: 8:15 AM • Check-in Alleppey: 4:30 PM",
+        badge: "Cliffs, Kayaking & Backwaters",
+        title: "Trivandrum → Varkala → Kappil → Pattaya Village → Alleppey",
+        meta: "~145 km • ~3.5 hrs drive • Check-out: 9:00 AM • Check-in Alleppey: 4:45 PM",
         origin: "Thiruvananthapuram, Kerala",
         destination: "Alappuzha Beach, Kerala",
-        waypoints: ["Jatayu Earth's Center, Chadayamangalam", "Varkala Cliff, Kerala", "Kappil Beach, Varkala", "Punnamada Finishing Point, Alappuzha"],
+        waypoints: ["Varkala Cliff, Kerala", "Kappil Beach, Varkala", "Pattaya Village Adventures, Nedungolam, Kerala", "Punnamada Finishing Point, Alappuzha"],
         stops: [
-          { time: "9:45 AM – 11:45 AM", badges: ["Cable Car", "Viewpoint"], name: "Jatayu Earth's Center, Chadayamangalam", desc: "Arrive by 9:45 AM for the first 10:00 AM cable car batch up to the world's largest bird sculpture.", query: "Jatayu Earths Center Chadayamangalam Kerala" },
-          { time: "12:30 PM – 3:05 PM", badges: ["Cliff Lunch", "Beach"], name: "Varkala North Cliff, Papanasam & Kappil Beach", desc: "Grilled seafood lunch at Darjeeling Cafe / Abba on Varkala Cliff, followed by a 15-min photo stop at Kappil Beach sandbar.", query: "Varkala North Cliff Helipad Parking Kerala" },
-          { time: "4:45 PM – 7:15 PM", badges: ["Night 4 Stay", "3-Hr Cruise"], name: "Alleppey Private Sunset Shikara Cruise", desc: "Check in near Punnamada Jetty and cruise narrow Kainakary & Pulinkunnoo village canals + Vembanad Lake sunset (~₹2,400/boat).", query: "Punnamada Finishing Point Jetty Alappuzha" },
-          { time: "7:30 PM – 9:00 PM", badges: ["Pier", "Dinner"], name: "Alappuzha Beach Pier & Halais Restaurant", desc: "Evening sea-breeze pier walk and Karimeen Pollichathu, Appam & Duck Roast dinner at Halais Restaurant.", query: "Halais Restaurant Alappuzha" }
+          { time: "10:15 AM – 12:45 PM", badges: ["Cliff Lunch", "Beach"], name: "Papanasam Beach & Varkala North Cliff", desc: "Sleep in until 8 AM, depart Trivandrum at 9:00 AM (~45 km), walk Papanasam Beach & enjoy early grilled seafood lunch at Darjeeling Cafe / Abba.", query: "Varkala North Cliff Helipad Parking Kerala" },
+          { time: "1:00 PM – 1:20 PM", badges: ["Photo Stop"], name: "Kappil Beach Sandbar", desc: "Quick 15-min coastal photo stop (~7 km north) where NH66 divides the Arabian Sea from Edava-Nadayara Lake.", query: "Kappil Beach Varkala Kerala" },
+          { time: "1:35 PM – 3:00 PM", badges: ["Mangrove Kayaking"], name: "Pattaya Village Adventures (Nedungolam, Paravur)", desc: "60–90 min guided mangrove kayaking through sheltered backwater canals (~₹500–₹1,000/head). Keep quick-dry spare clothes & towel in cabin.", query: "Pattaya Village Adventures Nedungolam Paravur Kollam" },
+          { time: "5:00 PM – 7:30 PM", badges: ["Night 4 Stay", "3-Hr Cruise"], name: "Alleppey Private Sunset Shikara Cruise", desc: "Drive ~85 km north on NH66, check in near Punnamada Jetty (4:45 PM) & glide through narrow Kainakary & Pulinkunnoo canals + Vembanad sunset (~₹2,400/boat).", query: "Punnamada Finishing Point Jetty Alappuzha" },
+          { time: "7:45 PM – 9:00 PM", badges: ["Pier", "Kuttanad Food"], name: "Alappuzha Beach Pier & Dinner (Halais / Rajapuram Shaap)", desc: "Evening pier walk followed by Karimeen Pollichathu, Appam & Duck Roast at Halais Restaurant (or optional ferry-access Rajapuram Kayal Shaap in Kavalam).", query: "Halais Restaurant Alappuzha" }
         ]
       },
       {
@@ -2421,7 +2436,7 @@
       { dest: "Madurai", tag: "Local Specialty", name: "Konar Mess & Famous Jigarthanda", dish: "Kari Dosa & Mutton Chukka at Konar Mess (Simmakkal); chilled Famous Jigarthanda at Vilakkuthoon.", query: "Konar Mess Simmakkal Madurai" },
       { dest: "Rameswaram", tag: "Coastal Meal", name: "Hotel Guru & Agni Theertham Eateries", dish: "Tangy Meen Kuzhambu (fish curry), fried seer fish (Vanjaram) & banana-leaf meals.", query: "Hotel Guru Rameswaram" },
       { dest: "Trivandrum", tag: "Kerala Feast", name: "Mothers Veg Plaza / Paragon / Zam Zam", dish: "Traditional Kerala Sadya on banana leaf at Mothers Veg Plaza; Malabar Biryani & Pazham Pori at Paragon.", query: "Mothers Veg Plaza Thiruvananthapuram" },
-      { dest: "Alleppey", tag: "Backwater Classic", name: "Halais Restaurant (Alappuzha)", dish: "Karimeen Pollichathu (pearl spot roasted in banana leaf), Appam & Duck Roast (plus Varkala cliff seafood at Darjeeling Cafe).", query: "Halais Restaurant Alappuzha" },
+      { dest: "Alleppey", tag: "Backwater Classic", name: "Halais Restaurant & Rajapuram Kayal Shaap", dish: "Karimeen Pollichathu, Appam & Duck Roast at Halais Restaurant; or take the free shuttle boat at Kavalam to Rajapuram Kayal Shaap (designate a sober driver if trying toddy).", query: "Halais Restaurant Alappuzha" },
       { dest: "Thekkady", tag: "Spice Hills", name: "Grandma's Cafe & Spice Garden (Kumily)", dish: "Fresh black-pepper chicken/paneer dishes & aromatic cardamom tea.", query: "Grandmas Cafe Thekkady Kumily" },
       { dest: "Suryanelli Camp", tag: "Munnar & Camp", name: "Rapsy Restaurant & Suryanelli Campfire Dinner", dish: "Flaky Malabar Parotta & Stew at Rapsy (Munnar lunch) + hot camp dinner & morning idli/dosa/omelette.", query: "Rapsy Restaurant Munnar" },
       { dest: "Coimbatore", tag: "Kongu & Tiffin", name: "Sree Annapoorna & Haribhavanam", dish: "Crisp Ghee Roast & Filter Coffee at Sree Annapoorna; Pallipalayam Chicken at Haribhavanam.", query: "Sree Annapoorna RS Puram Coimbatore" },
@@ -2434,7 +2449,7 @@
         items: [
           { id: "b1", text: "Eravikulam National Park (Tue, Dec 29 — 8:00 AM–12:00 PM online slot)" },
           { id: "b2", text: "Periyar Lake Boat Safari (Mon, Dec 28 — 3:30 PM slot; report 1 hr early @ 2:30 PM)" },
-          { id: "b3", text: "Jatayu Earth's Center Cable Car (Sun, Dec 27 — morning opening batch)" },
+          { id: "b3", text: "Pattaya Village Adventures Mangrove Kayaking (Sun, Dec 27 — 1:35 PM slot for 5)" },
           { id: "b4", text: "Suryanelli Campstay & Private 6-Seater 4×4 Jeep (Dec 29 — alert 6:30 PM check-in)" },
           { id: "b5", text: "6 Hotel Nights w/ EcoSport parking (alert Madurai for 6:15 PM arrival)" },
           { id: "b6", text: "FASTag recharged with ₹4,500+ balance before Dec 24" }
@@ -2455,8 +2470,8 @@
           { id: "p1", text: "Soft Duffel Bags Only — no hard-shell trolleys so 5 bags fit under 352L boot tray" },
           { id: "p2", text: "Men: Mundu/Dhoti (shirtless entry mandatory at Padmanabhaswamy Temple)" },
           { id: "p3", text: "Women: Sarees or traditional Mundu for Madurai, Rameswaram & Trivandrum" },
-          { id: "p4", text: "Dry spare traditional clothes in Rameswaram for after Agni Theertham & 22 wells" },
-          { id: "p5", text: "Heavy winter jackets, gloves & beanies for 5°C–9°C Kolukkumalai sunrise" }
+          { id: "p4", text: "Quick-dry spare clothes, towel & waterproof phone pouch for Pattaya Village kayaking" },
+          { id: "p5", text: "Dry spare traditional clothes in Rameswaram + winter jackets/gloves for 5°C Kolukkumalai" }
         ]
       }
     ];
@@ -2538,14 +2553,14 @@
       return [
         "🚙 *Tamilnadu and Kerala Trip*",
         "📅 Dec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 (8D / 7N)",
-        "👥 5 Adult Friends | Ford EcoSport Diesel (16 km/L) | ~3,450 km",
-        "💰 Est. Budget: ₹1,05,630 Total (~₹21,126 / person)",
+        "👥 5 Adult Friends | Ford EcoSport Diesel (16 km/L) | ~3,412 km",
+        "💰 Est. Budget: ₹1,06,326 Total (~₹21,265 / person)",
         "",
         "📍 *LOCATIONS & HIGHLIGHTS:*",
         "• Madurai: Meenakshi Amman Temple",
         "• Rameswaram: Pamban Bridge, Kalam Memorial, Dhanushkodi, Ramanathaswamy Temple",
         "• Trivandrum: Padmanabhaswamy Temple & Kovalam Sunset",
-        "• Varkala & Jatayu: Jatayu Cable Car, Varkala Cliff & Kappil Beach",
+        "• Varkala & Pattaya: Varkala Cliff, Kappil Beach & Pattaya Village Mangrove Kayaking",
         "• Alleppey: 3-Hr Private Sunset Shikara Cruise & Beach Pier",
         "• Thekkady: Periyar Lake Safari, Spice Garden & Cultural Show",
         "• Munnar: Gap Rd, Tea Museum, Eravikulam, Mattupetty, Echo Point, Kundala, Top Station, Marayoor & Chinnar",
@@ -2754,7 +2769,7 @@
         { lat: 9.9252, lon: 78.1198, spd: 55 },  // Madurai
         { lat: 9.2876, lon: 79.3129, spd: 48 },  // Rameswaram
         { lat: 8.4875, lon: 76.9525, spd: 52 },  // Trivandrum
-        { lat: 8.7379, lon: 76.7163, spd: 45 },  // Varkala & Jatayu
+        { lat: 8.8025, lon: 76.6785, spd: 45 },  // Varkala & Pattaya Village
         { lat: 9.4981, lon: 76.3388, spd: 40 },  // Alleppey
         { lat: 9.6031, lon: 77.1615, spd: 34 },  // Thekkady
         { lat: 10.0889, lon: 77.0595, spd: 30 }, // Munnar
@@ -2970,7 +2985,7 @@
         "Madurai",
         "Rameswaram",
         "Trivandrum",
-        "Varkala & Jatayu",
+        "Varkala & Pattaya",
         "Alleppey",
         "Thekkady",
         "Munnar",
@@ -3143,7 +3158,7 @@
     /* ==========================================================================
        TAB 4: BUDGET SIMULATOR & LIVE SPLITTER
        ========================================================================== */
-    const FIXED_NON_FUEL_TOTAL = 83600;
+    const FIXED_NON_FUEL_TOTAL = 84600;
 
     function recalcBudget() {
       const mileage = parseFloat(document.getElementById('sim-mileage').value) || 16;
@@ -3154,8 +3169,8 @@
       document.getElementById('sim-fuel-label').textContent = `₹${fuelPrice}/L`;
       document.getElementById('sim-pax-label').textContent = `${pax} Adults`;
 
-      const liters = Math.round(3450 / mileage);
-      const fuelTotal = (mileage === 16 && fuelPrice === 102) ? 22030 : Math.round((3450 / mileage) * fuelPrice);
+      const liters = Math.round(3412 / mileage);
+      const fuelTotal = (mileage === 16 && fuelPrice === 102) ? 21726 : Math.round((3412 / mileage) * fuelPrice);
       const grandTotal = FIXED_NON_FUEL_TOTAL + fuelTotal;
       const perHead = Math.round(grandTotal / pax);
 
@@ -3165,12 +3180,12 @@
       document.getElementById('budget-badge').textContent = `₹${grandTotal.toLocaleString('en-IN')} / ₹${perHead.toLocaleString('en-IN')}`;
 
       const rows = [
-        { name: "Diesel (Ford EcoSport)", basis: `~${liters} L across ~3,450 km @ ₹${fuelPrice}/L (${mileage} km/L)`, total: fuelTotal },
+        { name: "Diesel (Ford EcoSport)", basis: `~${liters} L across ~3,412 km @ ₹${fuelPrice}/L (${mileage} km/L)`, total: fuelTotal },
         { name: "FASTag Tolls", basis: "NH44, Tamil Nadu & Kerala interstate toll plazas", total: 4200 },
         { name: "6 Nights Hotels", basis: "2 rooms/night w/ parking @ ₹4,800/night", total: 28800 },
         { name: "Suryanelli Campstay + 4×4 Jeep", basis: "Night 6 tents, campfire, dinner, breakfast & 6-seater 4×4 jeep", total: 9500 },
         { name: "Food & Refreshments", basis: "7 days outside camp @ ₹650/person/day + day snacks", total: 24250 },
-        { name: "Activities, Safaris & Temples", basis: "Shikara (₹2,400) + Jatayu (₹3,000) + Periyar (₹2,500) + Eravikulam (₹1,250) + Temples/Parking (₹2,700)", total: 11850 },
+        { name: "Activities, Safaris & Temples", basis: "Shikara (₹2,400) + Pattaya Kayaking (₹4,000) + Periyar (₹2,500) + Eravikulam (₹1,250) + Temples/Parking (₹2,700)", total: 12850 },
         { name: "Contingency & Car Buffer", basis: "Tyre checks, car wash, drinking water & emergency reserve", total: 5000 }
       ];
 
