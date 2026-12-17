@@ -1,2015 +1,1577 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tamilnadu and Kerala Trip</title>
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & BASE RESET (ZERO EXTERNAL CDNs)
-       ========================================================================== */
-    :root {
-      --bg-base: #060d11;
-      --bg-surface: #0b161c;
-      --bg-elevated: #10212a;
-      --bg-card-hover: #142a35;
-      --border: #1d3846;
-      --border-strong: #274c5f;
-      --text-main: #f0f9ff;
-      --text-muted: #94b3c2;
-      --text-dim: #648494;
+    :root, [data-theme="dark"] {
+      --bg: #08101c;
+      --bg-card: #0f172a;
+      --bg-elev: #132036;
+      --bg-input: #0a1220;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
       --emerald: #10b981;
-      --emerald-bright: #34d399;
+      --emerald-dk: #059669;
       --emerald-soft: rgba(16, 185, 129, 0.14);
-      --cyan: #06b6d4;
-      --cyan-bright: #22d3ee;
-      --cyan-soft: rgba(6, 182, 212, 0.14);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
       --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.14);
-      --radius-xl: 18px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-pill: 999px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --lime: #a3e635;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-elev: #f8fafc;
+      --bg-input: #f8fafc;
+      --border: #cbd5e1;
+      --border-hi: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       line-height: 1.5;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     h1, h2, h3, h4, p { margin: 0; }
 
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 14px; }
+    @media (min-width: 640px) { .container { padding: 0 20px; } }
 
-    /* ==========================================================================
-       2. TOP STICKY BAR
-       ========================================================================== */
+    /* Top Sticky Utility Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(6, 13, 17, 0.92);
+      background: rgba(8, 16, 28, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 0;
+      padding: 8px 0;
     }
+    [data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.94); }
     .topbar-inner {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .topbar-row-1 {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      width: 100%;
+      gap: 8px;
     }
     .countdown-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      gap: 6px;
+      min-width: 0;
+      flex-shrink: 1;
     }
-    .countdown-label {
-      color: var(--emerald-bright);
-      letter-spacing: 0.04em;
+    .countdown-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--amber);
       text-transform: uppercase;
-      font-size: 0.72rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .countdown-value {
-      font-family: var(--font-mono);
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
+    .countdown-pill {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
       padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
+      border-radius: 999px;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 1;
     }
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
+    .btn-theme {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-theme:hover { border-color: var(--emerald); }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .btn-wa {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      background: #16a34a;
-      color: #fff;
+      flex: 1.35 1 auto;
+      height: 36px;
+      padding: 0 12px;
       border: none;
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn-wa:hover { background: #15803d; transform: translateY(-1px); }
-    .btn-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: var(--radius-pill);
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-icon:hover { border-color: var(--cyan); color: var(--cyan-bright); }
-
-    /* ==========================================================================
-       3. HERO SECTION & LIVE LOOP TELEMETRY
-       ========================================================================== */
-    .hero {
-      padding: 20px 0 12px;
-    }
-    .hero-card {
-      background: linear-gradient(135deg, #072227 0%, #0b1921 48%, #072a24 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-    @media (max-width: 920px) {
-      .hero-card { grid-template-columns: 1fr; padding: 16px; }
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ecfeff, #6ee7b7, #67e8f9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 10px;
-      line-height: 1.15;
-    }
-    .hero-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 600px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .kpi-card {
-      background: rgba(6, 13, 17, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-    }
-    .kpi-card.highlight {
-      border-color: var(--emerald);
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(6, 13, 17, 0.8));
-    }
-    .kpi-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .kpi-card.highlight .kpi-value { color: #6ee7b7; }
-
-    /* Telemetry Map Card */
-    .telemetry-card {
-      background: rgba(5, 12, 16, 0.85);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .telemetry-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--cyan-bright);
-      text-transform: uppercase;
-    }
-    .telemetry-sub {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.68rem;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-    .map-wrap {
-      position: relative;
-      width: 100%;
-      background: radial-gradient(circle at 55% 45%, #0e242f 0%, #061015 80%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .map-wrap svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 280px;
-    }
-    .map-node { cursor: pointer; }
-    .map-node circle.core { transition: r 0.15s ease; }
-    .map-node:hover circle.core { r: 7; fill: #22d3ee; }
-    .telemetry-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .t-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: var(--radius-md);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .t-btn:hover { border-color: var(--cyan-bright); }
-    .t-btn.active {
-      background: var(--cyan-soft);
-      border-color: var(--cyan-bright);
-      color: var(--cyan-bright);
-    }
-    .t-select {
-      flex: 1;
-      min-width: 145px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 6px 8px;
-      border-radius: var(--radius-md);
-      font-size: 0.76rem;
-    }
-    .hud-bar {
-      background: #04090c;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: #a5f3fc;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px 10px;
-    }
-    .hud-bar span.muted { color: var(--text-dim); }
-    .hud-msg {
-      grid-column: 1 / -1;
-      font-family: var(--font-sans);
-      font-size: 0.74rem;
-      color: #fde68a;
-    }
-
-    @keyframes pulseRing {
-      0% { r: 6; opacity: 0.9; }
-      100% { r: 16; opacity: 0; }
-    }
-    .pulse-ring {
-      animation: pulseRing 1.5s ease-out infinite;
-    }
-
-    /* ==========================================================================
-       4. NAVIGATION TABS & WRAPPING PILL ROWS (NO CLIPPING)
-       ========================================================================== */
-    .tabs-bar {
-      margin: 14px 0 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      overflow: visible;
-    }
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover { border-color: var(--emerald); color: var(--text-main); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #059669, #0891b2);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
-    }
-    .tab-badge {
-      background: rgba(0, 0, 0, 0.3);
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-family: var(--font-mono);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      overflow: visible;
-      width: 100%;
-    }
-    .pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
-    .pill:hover { border-color: var(--cyan); color: var(--text-main); }
-    .pill.active {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-      font-weight: 700;
-    }
-
-    /* ==========================================================================
-       5. PANELS, CARDS & UTILITIES
-       ========================================================================== */
-    .panel { display: none; padding-bottom: 36px; }
-    .panel.active { display: block; }
-
-    .surface-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .search-input, .field-input {
-      width: 100%;
-      background: var(--bg-base);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      padding: 9px 12px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-    }
-    .search-input:focus, .field-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-    }
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 12px;
-    }
-    .toolbar-row .search-input { flex: 1; min-width: 220px; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-    }
-    .badge-amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
-    .badge-rose { background: var(--rose-soft); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
-    .badge-emerald { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
-    .badge-cyan { background: var(--cyan-soft); border-color: rgba(6, 182, 212, 0.4); color: #67e8f9; }
-
-    /* Itinerary Day Card */
-    .day-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-    }
-    .day-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .day-num {
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--emerald-bright);
-    }
-    .day-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .day-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-    .badges-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .roadside-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .road-btn {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .road-btn:hover { border-color: var(--cyan); color: var(--cyan-bright); }
-    .stop-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .stop-item {
-      display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 12px;
-      background: rgba(6, 13, 17, 0.55);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-    }
-    @media (max-width: 680px) {
-      .stop-item { grid-template-columns: 1fr; gap: 6px; }
-    }
-    .stop-time {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--cyan-bright);
-    }
-    .stop-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .stop-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Grid Layouts for Places, Stays & Food */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .place-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.15s ease;
-    }
-    .place-card.visited {
-      border-color: var(--emerald);
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), var(--bg-elevated));
-    }
-    .place-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .place-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--emerald-bright);
-      cursor: pointer;
-    }
-    .place-check input { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
-    .place-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .maps-link {
-      margin-top: auto;
+    .btn-util {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: var(--radius-md);
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: var(--cyan-bright);
-      font-size: 0.78rem;
+      gap: 5px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-size: 12px;
       font-weight: 700;
-    }
-    .maps-link:hover { background: rgba(6, 182, 212, 0.22); }
-
-    /* Budget Tables & Inputs */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .sim-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .sim-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-    }
-    td.num, th.num {
-      text-align: right;
-      font-family: var(--font-mono);
+      cursor: pointer;
       white-space: nowrap;
     }
-    tr.total-row td {
-      font-weight: 800;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.08);
-      border-bottom: none;
+    .btn-util[data-action="copy-link"] { flex: 1 1 auto; }
+    .btn-util[data-action="goto-sos"] { flex: 0.72 1 auto; }
+    .btn-util:hover { border-color: var(--emerald); }
+
+    @media (max-width: 360px) {
+      .countdown-lbl { font-size: 0.65rem; }
+      .countdown-pill { font-size: 0.7rem; padding: 3px 8px; }
+      .btn-theme { padding: 0 8px; font-size: 11px; }
+      .btn-wa, .btn-util { padding: 0 8px; font-size: 11px; gap: 4px; }
     }
 
-    /* Expense Splitter & Checklist */
+    @media (min-width: 720px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .topbar-row-1 {
+        display: contents;
+      }
+      .countdown-wrap {
+        order: 1;
+      }
+      .top-actions {
+        order: 2;
+        width: auto;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .btn-wa, .btn-util, .btn-theme {
+        flex: 0 0 auto;
+        height: 36px;
+      }
+      .btn-theme {
+        order: 3;
+      }
+    }
+    .countdown-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .countdown-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .countdown-pill {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 13px; border: none; border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-util {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 34px; padding: 0 10px; border-radius: 9px;
+      background: var(--bg-elev); border: 1px solid var(--border-hi);
+      color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-util:hover { border-color: var(--emerald); }
+
+    /* Hero Card */
+    .hero { padding: 14px 0; }
+    .hero-card {
+      background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #047857 100%);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(4, 120, 87, 0.28);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: center;
+      color: #f8fafc;
+    }
+    @media (max-width: 940px) { .hero-card { grid-template-columns: 1fr; padding: 16px; } }
+    .hero-badge {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      background: rgba(6, 40, 31, 0.48);
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      color: #ecfdf5; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      font-weight: 800; letter-spacing: -0.02em; line-height: 1.12;
+      color: #ffffff; margin-bottom: 8px;
+    }
+    .hero-route {
+      font-size: 0.86rem; line-height: 1.55;
+      color: rgba(236, 253, 245, 0.9); margin-bottom: 16px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 1060px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi {
+      background: rgba(6, 40, 31, 0.42);
+      border: 1px solid rgba(167, 243, 208, 0.22);
+      border-radius: 12px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+    .kpi.accent {
+      border-color: var(--lime);
+      background: rgba(163, 230, 53, 0.16);
+    }
+    .kpi-lbl {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(209, 250, 229, 0.82); margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-size: 0.94rem; font-weight: 800; color: #fff;
+      font-variant-numeric: tabular-nums; line-height: 1.25;
+    }
+    .kpi.accent .kpi-val { color: #fef9c3; }
+
+    /* Telemetry Box */
+    .telemetry {
+      background: rgba(6, 40, 31, 0.56);
+      border: 1px solid rgba(167, 243, 208, 0.26);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+      min-width: 0;
+    }
+    .tel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: #ecfdf5;
+    }
+    .tel-badge {
+      background: rgba(16, 185, 129, 0.24); border: 1px solid rgba(110, 231, 183, 0.4);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; color: #d1fae5;
+    }
+    .map-box {
+      width: 100%; background: #06281f;
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      border-radius: 10px; overflow: hidden;
+    }
+    .map-box svg { display: block; width: 100%; height: auto; max-height: 320px; }
+    .map-node { cursor: pointer; }
+    .map-node:hover circle.core { fill: #fbbf24; r: 6; }
+    .map-lbl {
+      paint-order: stroke; stroke: #06281f; stroke-width: 3px; stroke-linejoin: round;
+    }
+    .tel-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .t-btn {
+      height: 32px; padding: 0 9px; border-radius: 8px;
+      background: rgba(4, 24, 19, 0.8); border: 1px solid rgba(167, 243, 208, 0.3);
+      color: #ecfdf5; font-size: 0.73rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .t-btn.active { background: rgba(34, 211, 238, 0.22); border-color: #22d3ee; color: #cffafe; }
+    .t-sel {
+      flex: 1 1 130px; min-width: 0; height: 32px; padding: 0 8px; border-radius: 8px;
+      background: rgba(4, 24, 19, 0.85); border: 1px solid rgba(167, 243, 208, 0.3);
+      color: #ecfdf5; font-size: 0.73rem;
+    }
+    .hud {
+      background: rgba(3, 18, 14, 0.85); border: 1px solid rgba(167, 243, 208, 0.18);
+      border-radius: 8px; padding: 7px 9px; font-family: var(--mono); font-size: 0.7rem;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; color: #cffafe;
+    }
+    .hud .m { color: rgba(167, 243, 208, 0.65); }
+    .hud-warn { grid-column: 1 / -1; font-family: var(--font); font-size: 0.72rem; color: #fde68a; }
+    @keyframes pulseRing { 0% { r: 6; opacity: 0.9; } 100% { r: 16; opacity: 0; } }
+    .pulse-ring { animation: pulseRing 1.5s ease-out infinite; }
+
+    /* Tabs */
+    .tabs-wrap {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 16px;
+    }
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab-btn {
+      flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 14px; border-radius: 999px;
+      background: transparent; border: 1px solid transparent;
+      color: var(--muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn:hover { background: var(--bg-elev); color: var(--text); }
+    .tab-btn.active { background: var(--emerald-dk); border-color: var(--emerald); color: #fff; }
+    .tab-count {
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.2); color: #fff;
+    }
+    .tab-btn:not(.active) .tab-count { background: var(--bg-elev); color: var(--muted); }
+
+    /* Shared Cards & Filter Rows */
+    .panel { display: none; padding-bottom: 32px; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .filter-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .filter-lbl {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .filter-stat { font-size: 0.78rem; font-weight: 800; color: var(--emerald); }
+    .pill-row {
+      display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; width: 100%;
+    }
+    .pill {
+      height: 34px; padding: 0 12px; border-radius: 9px;
+      background: var(--bg-elev); border: 1px solid var(--border-hi);
+      color: var(--text); font-size: 0.79rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--emerald-dk); border-color: var(--emerald); color: #fff; }
+    .pill.cat.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .search-wrap { position: relative; flex: 1 1 230px; min-width: 0; }
+    .search-wrap svg {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      color: var(--dim); pointer-events: none;
+    }
+    .input {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
+      background: var(--bg-input); border: 1px solid var(--border-hi);
+      color: var(--text); font-size: 0.85rem;
+    }
+    .search-wrap .input { padding-left: 34px; }
+    .input:focus { outline: none; border-color: var(--emerald); }
+    .btn-pri {
+      height: 40px; padding: 0 14px; border: none; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #059669, #0891b2); color: #fff;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-sec {
+      height: 40px; padding: 0 12px; border-radius: var(--radius-sm);
+      background: var(--bg-elev); border: 1px solid var(--border-hi);
+      color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-del {
+      padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(244,63,94,0.4);
+      background: var(--rose-soft); color: var(--rose); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .b-emerald { background: var(--emerald-soft); border-color: rgba(16,185,129,0.4); color: var(--emerald); }
+    .b-amber { background: var(--amber-soft); border-color: rgba(245,158,11,0.4); color: var(--amber); }
+    .b-cyan { background: var(--cyan-soft); border-color: rgba(34,211,238,0.4); color: var(--cyan); }
+    .b-rose { background: var(--rose-soft); border-color: rgba(244,63,94,0.45); color: var(--rose); }
+
+    /* Itinerary Stops */
+    .day-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .day-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--emerald); }
+    .day-title { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+    .day-meta {
+      font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
+      background: var(--bg-elev); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+    .road-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .road-btn {
+      font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+    }
+    .road-btn:hover { border-color: var(--emerald); color: var(--text); }
+    .stops { display: flex; flex-direction: column; gap: 9px; border-left: 2px solid rgba(16,185,129,0.35); padding-left: 12px; }
+    .stop {
+      position: relative; display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 10px;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+    }
+    .stop::before {
+      content: ""; position: absolute; left: -18px; top: 15px; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--emerald); border: 2px solid var(--bg-card);
+    }
+    @media (max-width: 660px) { .stop { grid-template-columns: 1fr; gap: 4px; } }
+    .stop-time { font-family: var(--mono); font-size: 0.77rem; font-weight: 700; color: var(--cyan); }
+    .stop-title { font-size: 0.92rem; font-weight: 800; margin-bottom: 3px; }
+    .stop-note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .stop-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 0.74rem; font-weight: 700; color: var(--emerald); }
+
+    /* Responsive Card Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .item-card.done { border-color: var(--emerald); background: linear-gradient(155deg, var(--emerald-soft), var(--bg-card)); }
+    .chk-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald); cursor: pointer;
+    }
+    .chk-pill input { width: 14px; height: 14px; accent-color: var(--emerald); margin: 0; }
+    .maps-btn {
+      margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 36px; border-radius: 9px; background: var(--cyan-soft);
+      border: 1px solid rgba(34,211,238,0.35); color: var(--cyan); font-size: 0.78rem; font-weight: 700;
+    }
+
+    /* Tables & Forms */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #059669, #0891b2);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 9px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-main);
-      border-radius: var(--radius-md);
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-danger {
-      background: var(--rose-soft);
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      color: #fda4af;
-      border-radius: var(--radius-md);
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .sos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 8px;
-    }
-    .sos-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .sos-card:hover { border-color: var(--rose); }
-    .sos-num {
-      font-family: var(--font-mono);
-      font-weight: 800;
-      color: #fda4af;
-      font-size: 0.95rem;
-    }
-    .timer-display {
-      font-family: var(--font-mono);
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 800;
-      color: var(--emerald-bright);
-      letter-spacing: 0.04em;
-    }
-    .chk-item {
-      display: flex;
-      align-items: flex-start;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
       gap: 10px;
-      padding: 9px 10px;
-      border-radius: var(--radius-md);
-      background: rgba(6, 13, 17, 0.55);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.86rem;
+      align-items: end;
     }
-    .chk-item.done {
-      border-color: rgba(16, 185, 129, 0.5);
-      color: var(--text-dim);
-      text-decoration: line-through;
-    }
-    .chk-item input {
-      margin-top: 2px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--emerald);
-      cursor: pointer;
-    }
+    .lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }
+    td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    tr.total td { font-weight: 800; color: var(--emerald); background: var(--emerald-soft); border-bottom: none; }
 
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-base);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-top: 8px;
+    /* SOS, Timer & Progress */
+    .sos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px; }
+    .sos-card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem;
     }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan-bright));
-      width: 0%;
-      transition: width 0.25s ease;
+    .sos-num { font-family: var(--mono); font-weight: 800; font-size: 0.94rem; color: var(--rose); }
+    .timer-val { font-family: var(--mono); font-size: clamp(1.9rem, 5vw, 2.5rem); font-weight: 800; color: var(--emerald); }
+    .pbar { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border); overflow: hidden; margin-top: 6px; }
+    .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--cyan)); transition: width 0.25s ease; }
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 10px;
+      background: var(--bg-elev); border: 1px solid var(--border); font-size: 0.84rem; cursor: pointer;
     }
+    .chk-row.done { color: var(--dim); text-decoration: line-through; border-color: rgba(16,185,129,0.4); }
+    .chk-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
 
+    .err-banner {
+      display: none; background: #7f1d1d; color: #fee2e2; border: 1px solid #f87171;
+      padding: 12px 16px; margin: 12px auto; max-width: 1160px; border-radius: 12px; font-size: 0.86rem;
+    }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f2e3a;
-      color: #ecfeff;
-      border: 1px solid var(--cyan);
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.84rem;
-      font-weight: 700;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #064e3b; color: #ecfdf5; border: 1px solid #34d399;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 100; white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer {
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.78rem;
-      padding: 20px 16px 36px;
-      border-top: 1px solid var(--border);
-      margin-top: 16px;
+      text-align: center; font-size: 0.78rem; color: var(--dim);
+      padding: 18px 14px 32px; border-top: 1px solid var(--border); margin-top: 12px;
     }
   </style>
 </head>
 <body>
-  <!-- TOP STICKY BAR -->
+  <div id="fatalError" class="err-banner"></div>
+
+  <!-- Sticky Top Utility Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="countdown-wrap">
-        <span class="countdown-label">T-Minus</span>
-        <span class="countdown-value" id="countdownDisplay">Calculating...</span>
+      <div class="topbar-row-1">
+        <div class="countdown-wrap">
+          <span class="countdown-lbl">T-MINUS:</span>
+          <span class="countdown-pill" id="countdownPill">Calculating...</span>
+        </div>
+        <button class="btn-theme" id="themeBtn" data-action="toggle-theme">☀️ Light</button>
       </div>
-      <div class="topbar-actions">
-        <button class="btn-icon" onclick="switchTab('places')">📍 Places</button>
-        <button class="btn-icon" onclick="switchTab('budget')">💰 Budget</button>
-        <button class="btn-icon" onclick="switchTab('checklist')">🚨 SOS</button>
-        <button class="btn-wa" onclick="shareWhatsApp()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+      <div class="top-actions">
+        <button class="btn-wa" data-action="share-wa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-1.6-.5-3.2-1.6-4.4-3.1-.5-.6-1.1-1.5-1.1-2.5 0-1 .5-1.6.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.7.8c.2.1.4.2.4.4.1.2.1.8-.1 1.3z"/></svg>
           Share WhatsApp
+        </button>
+        <button class="btn-util" data-action="copy-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy Link
+        </button>
+        <button class="btn-util" data-action="goto-sos">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg>
+          SOS
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- Hero Section -->
   <section class="hero">
     <div class="container">
       <div class="hero-card">
         <div>
-          <div class="hero-pill">🚙 Ford EcoSport Diesel • 5 Adult Friends • Dec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026</div>
+          <div class="hero-badge">🚙 Ford EcoSport Diesel • 4 Adult Friends • Dec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026</div>
           <h1>Tamilnadu and Kerala Trip</h1>
-          <p class="hero-sub">
-            Hyderabad → Srirangam (Vaikunta Ekadasi) → Madurai → Rameswaram &amp; Dhanushkodi → Padmanabhaswamy &amp; Aazhimala → Varkala &amp; Pattaya Village → Alleppey Backwaters → Thekkady → Munnar &amp; Kolukkumalai Sunrise → Coimbatore Adiyogi → Hyderabad
+          <p class="hero-route">
+            Hyderabad → Srirangam → Madurai → Rameswaram &amp; Dhanushkodi → Trivandrum &amp; Aazhimala → Varkala &amp; Pattaya Village → Alleppey → Thekkady → Munnar &amp; Suryanelli/Kolukkumalai → Coimbatore → Hyderabad
           </p>
           <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">Circuit Distance</div>
-              <div class="kpi-value">~3,450 km</div>
+            <div class="kpi">
+              <div class="kpi-lbl">Circuit Distance</div>
+              <div class="kpi-val" id="kpiDist">~3,475 km</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Stay &amp; Camp</div>
-              <div class="kpi-value">6 Hotels + 1 Camp</div>
+            <div class="kpi">
+              <div class="kpi-lbl">Stay &amp; Camp</div>
+              <div class="kpi-val">6 Hotels + 1 Camp (2 Rooms/night)</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Fuel @ 16 km/L</div>
-              <div class="kpi-value">~216 L (₹22,032)</div>
+            <div class="kpi">
+              <div class="kpi-lbl">Fuel @ 16 km/L</div>
+              <div class="kpi-val" id="kpiFuel">~217 L (₹22,134)</div>
             </div>
-            <div class="kpi-card highlight">
-              <div class="kpi-label">Est. Group / Head</div>
-              <div class="kpi-value">₹1,06,632 / ₹21,326</div>
+            <div class="kpi accent">
+              <div class="kpi-lbl">Est. Group / Head</div>
+              <div class="kpi-val" id="kpiTotal">₹99,284 / ₹24,821</div>
             </div>
           </div>
         </div>
 
-        <!-- LIVE LOOP TELEMETRY SVG MAP -->
-        <div class="telemetry-card">
-          <div class="telemetry-head">
-            <span>LIVE LOOP TELEMETRY | 8D / 7N</span>
-            <span class="telemetry-sub">Tap Node for Places</span>
+        <!-- Live Loop Telemetry -->
+        <div class="telemetry">
+          <div class="tel-head">
+            <span>LIVE LOOP TELEMETRY</span>
+            <span class="tel-badge">8D / 7N</span>
           </div>
-          <div class="map-wrap">
-            <svg id="routeMapSvg" viewBox="0 0 320 270" aria-label="Interactive South India Route Map">
-              <!-- Stylized South India Coastline -->
-              <path d="M135,14 L190,14 L208,65 L200,120 L185,170 L205,198 L215,212 L180,235 L132,256 L108,242 L95,205 L82,160 L72,110 L82,55 Z"
-                    fill="#0d2630" stroke="#1e4959" stroke-width="1.5" />
-              <!-- Subtle Latitude Grid -->
-              <line x1="0" y1="65" x2="320" y2="65" stroke="#13323e" stroke-dasharray="3,4" />
-              <line x1="0" y1="135" x2="320" y2="135" stroke="#13323e" stroke-dasharray="3,4" />
-              <line x1="0" y1="205" x2="320" y2="205" stroke="#13323e" stroke-dasharray="3,4" />
-              <!-- Route Polyline populated via JS -->
-              <polyline id="routeLoopLine" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,4" stroke-linejoin="round" stroke-linecap="round" />
-              <!-- Nodes Group -->
-              <g id="mapNodesGroup"></g>
-              <!-- Live YOU Marker -->
-              <g id="liveMarkerGroup" style="display:none;">
-                <circle id="livePulse" class="pulse-ring" cx="0" cy="0" r="8" fill="#22d3ee" />
-                <circle id="liveDot" cx="0" cy="0" r="5" fill="#22d3ee" stroke="#041016" stroke-width="2" />
-                <rect id="liveTagBg" x="0" y="0" width="54" height="16" rx="8" fill="#0891b2" />
-                <text id="liveTagText" x="0" y="0" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">🚙 YOU</text>
+          <div class="map-box">
+            <svg id="routeSvg" viewBox="0 0 360 310" aria-label="South India Route Map">
+              <path d="M74,16 L284,16 L310,68 L318,132 L308,180 L292,216 L278,236 L264,252 L240,264 L210,275 L168,284 L138,278 L116,264 L98,244 L82,214 L68,170 L54,110 L48,46 Z"
+                    fill="rgba(16,185,129,0.16)" stroke="rgba(110,231,183,0.32)" stroke-width="1.5" stroke-linejoin="round" />
+              <line x1="0" y1="80" x2="360" y2="80" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
+              <line x1="0" y1="155" x2="360" y2="155" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
+              <line x1="0" y1="230" x2="360" y2="230" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
+              <polyline id="routeLine" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round" />
+              <polyline id="progressLine" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" />
+              <g id="mapNodes"></g>
+              <g id="youMarker" style="display:none;">
+                <circle id="youPulse" class="pulse-ring" cx="0" cy="0" r="8" fill="#22d3ee" />
+                <circle id="youDot" cx="0" cy="0" r="5" fill="#22d3ee" stroke="#041016" stroke-width="2" />
+                <rect id="youBg" x="0" y="0" width="54" height="16" rx="8" fill="#0891b2" />
+                <text id="youTxt" x="0" y="0" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">🚙 YOU</text>
               </g>
             </svg>
           </div>
-          <div class="telemetry-controls">
-            <button class="t-btn" id="btnLiveGps" onclick="toggleLiveGPS()">📍 Track Live GPS</button>
-            <button class="t-btn" id="btnDemoDrive" onclick="toggleDemoDrive()">▶ Demo Drive</button>
-            <select class="t-select" id="manualPinSelect" onchange="pinManualSpot(this.value)">
-              <option value="">📌 Pin Current Spot...</option>
+          <div class="tel-controls">
+            <button class="t-btn" id="gpsBtn" data-action="toggle-gps">📍 Track Live GPS</button>
+            <button class="t-btn" id="demoBtn" data-action="toggle-demo">▶ Demo Drive</button>
+            <select class="t-sel" id="pinSel" data-change="pin-spot">
+              <option value="">Pin Current Spot...</option>
             </select>
           </div>
-          <div class="hud-bar">
-            <div><span class="muted">STATUS:</span> <span id="hudStatus">Standby</span></div>
-            <div><span class="muted">ACC:</span> <span id="hudAcc">--</span></div>
-            <div><span class="muted">SPEED:</span> <span id="hudSpeed">0 km/h</span></div>
-            <div><span class="muted">COORDS:</span> <span id="hudCoords">--, --</span></div>
-            <div style="grid-column: 1 / -1;"><span class="muted">NEAREST:</span> <span id="hudNearest">Hyderabad (D1/D8)</span></div>
-            <div class="hud-msg" id="hudMsg" style="display:none;"></div>
+          <div class="hud">
+            <div><span class="m">STATUS:</span> <span id="hudStatus">Standby</span></div>
+            <div><span class="m">ACC:</span> <span id="hudAcc">--</span></div>
+            <div><span class="m">SPEED:</span> <span id="hudSpeed">0 km/h</span></div>
+            <div><span class="m">COORDS:</span> <span id="hudCoords">--, --</span></div>
+            <div style="grid-column:1/-1;"><span class="m">NEAREST:</span> <span id="hudNearest">Hyderabad (D1/D8)</span></div>
+            <div class="hud-warn" id="hudWarn" style="display:none;"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN NAVIGATION TABS -->
-  <main class="container">
-    <nav class="tabs-bar" role="tablist">
-      <button class="tab-btn active" data-tab="itinerary" onclick="switchTab('itinerary')">📅 Itinerary</button>
-      <button class="tab-btn" data-tab="places" onclick="switchTab('places')">📍 Places <span class="tab-badge" id="tabPlacesCount">0</span></button>
-      <button class="tab-btn" data-tab="stays" onclick="switchTab('stays')">🏨 Stays &amp; Food</button>
-      <button class="tab-btn" data-tab="budget" onclick="switchTab('budget')">💰 Budget</button>
-      <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">✅ Checklist &amp; SOS</button>
-    </nav>
+  <!-- Navigation Tabs -->
+  <div class="tabs-wrap">
+    <div class="container">
+      <nav class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-action="tab" data-arg="itinerary">📅 Itinerary</button>
+        <button class="tab-btn" data-action="tab" data-arg="places">📍 Places <span class="tab-count" id="placesTabCnt">0</span></button>
+        <button class="tab-btn" data-action="tab" data-arg="stays">🏨 Stays &amp; Food</button>
+        <button class="tab-btn" data-action="tab" data-arg="budget">💰 Budget</button>
+        <button class="tab-btn" data-action="tab" data-arg="checklist">✅ Checklist &amp; SOS</button>
+      </nav>
+    </div>
+  </div>
 
+  <main class="container">
     <!-- TAB 1: ITINERARY -->
     <section class="panel active" id="panel-itinerary">
-      <div class="surface-card">
-        <div class="pill-row" id="dayFilterPills"></div>
-        <div class="toolbar-row">
-          <input type="search" class="search-input" id="itinerarySearch" placeholder="Search stops, temples, dress codes, cutoffs, restaurants..." oninput="renderItinerary()" />
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Filter by Day (Dec 24 – Dec 31, 2026)</span>
+          <span class="filter-stat" id="itinStat">Showing All 8 Days</span>
+        </div>
+        <div class="pill-row" id="dayPills"></div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="input" id="itinSearch" placeholder="Search stop, temple, dress code, timing..." data-input="itin-search" />
+          </div>
           <div class="pill-row" style="width:auto;">
-            <button class="pill active" id="delay0" onclick="setDelayOffset(0)">On Time</button>
-            <button class="pill" id="delay30" onclick="setDelayOffset(30)">+30m Late</button>
-            <button class="pill" id="delay60" onclick="setDelayOffset(60)">+1h Late</button>
+            <button class="pill active" id="dly0" data-action="delay" data-arg="0">On Time</button>
+            <button class="pill" id="dly30" data-action="delay" data-arg="30">+30m Late</button>
+            <button class="pill" id="dly60" data-action="delay" data-arg="60">+1h Late</button>
           </div>
         </div>
       </div>
-      <div id="itineraryContainer"></div>
+      <div id="itinList"></div>
     </section>
 
-    <!-- TAB 2: PLACES EXPLORER -->
+    <!-- TAB 2: PLACES -->
     <section class="panel" id="panel-places">
-      <div class="surface-card">
-        <div class="section-title">
-          <span>📍 All Planned Places</span>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <span class="badge badge-emerald" id="visitedCounter">Visited: 0 / 0</span>
-            <button class="btn-secondary" onclick="openAllPlacesInMaps()">🗺️ Open All in Maps</button>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Select Location to View Planned Places</span>
+          <span class="filter-stat" id="visitedStat">Visited: 0 / 0</span>
+        </div>
+        <div class="pill-row" id="locPills" style="margin-bottom:8px;"></div>
+        <div class="pill-row" id="catPills"></div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="input" id="placeSearch" placeholder="Search place, fee, timing, dress code..." data-input="place-search" />
           </div>
         </div>
-        <div class="pill-row" id="placeLocationPills" style="margin-bottom:8px;"></div>
-        <div class="pill-row" id="placeCategoryPills" style="margin-bottom:10px;"></div>
-        <input type="search" class="search-input" id="placesSearch" placeholder="Search places, timings, entry fees, rules..." oninput="renderPlaces()" />
       </div>
-      <div class="card-grid" id="placesGrid"></div>
+      <div class="grid" id="placesGrid"></div>
     </section>
 
     <!-- TAB 3: STAYS & FOOD -->
     <section class="panel" id="panel-stays">
-      <div class="surface-card">
-        <div class="section-title"><span>🏨 Stays, Food &amp; Highway Breaks</span></div>
-        <div class="pill-row" id="staysFilterPills"></div>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Stays, Food &amp; Highway Stops</span>
+          <span class="filter-stat" id="staysStat">Showing All</span>
+        </div>
+        <div class="pill-row" id="stayPills"></div>
       </div>
-      <div class="card-grid" id="staysGrid"></div>
+      <div class="grid" id="staysGrid"></div>
     </section>
 
-    <!-- TAB 4: BUDGET & EXPENSE SPLITTER -->
+    <!-- TAB 4: BUDGET -->
     <section class="panel" id="panel-budget">
-      <div class="surface-card">
-        <div class="section-title">
-          <span>⛽ Interactive Diesel &amp; Budget Simulator</span>
-          <span class="badge badge-emerald" id="simBadge">₹1,06,632 Total • ₹21,326 / Head</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">EcoSport Diesel &amp; Budget Simulator</span>
+          <span class="filter-stat" id="simSummary">₹99,284 / ₹24,821</span>
         </div>
-        <div class="sim-grid">
-          <div>
-            <label class="sim-label" for="simDist">Total Distance (km)</label>
-            <input type="number" class="field-input" id="simDist" value="3450" min="500" max="6000" oninput="recalcBudget()" />
-          </div>
-          <div>
-            <label class="sim-label" for="simMileage">EcoSport Mileage (km/L)</label>
-            <input type="number" class="field-input" id="simMileage" value="16" step="0.5" min="8" max="26" oninput="recalcBudget()" />
-          </div>
-          <div>
-            <label class="sim-label" for="simDiesel">Diesel Price (₹/L)</label>
-            <input type="number" class="field-input" id="simDiesel" value="102" step="0.5" min="70" max="150" oninput="recalcBudget()" />
-          </div>
-          <div>
-            <label class="sim-label" for="simPeople">Travelers</label>
-            <input type="number" class="field-input" id="simPeople" value="5" min="1" max="10" oninput="recalcBudget()" />
-          </div>
+        <div class="form-grid">
+          <div><label class="lbl" for="simDist">Distance (km)</label><input class="input" type="number" id="simDist" value="3475" data-input="recalc" /></div>
+          <div><label class="lbl" for="simMil">Mileage (km/L)</label><input class="input" type="number" id="simMil" value="16" step="0.5" data-input="recalc" /></div>
+          <div><label class="lbl" for="simDiesel">Diesel (₹/L)</label><input class="input" type="number" id="simDiesel" value="102" step="0.5" data-input="recalc" /></div>
+          <div><label class="lbl" for="simGroup">Group Size</label><input class="input" type="number" id="simGroup" value="4" min="1" data-input="recalc" /></div>
+          <div><label class="lbl" for="simHotels">6 Hotels Total (₹)</label><input class="input" type="number" id="simHotels" value="28800" step="500" data-input="recalc" /></div>
         </div>
       </div>
 
-      <div class="surface-card">
-        <div class="section-title"><span>📊 Baseline 8-Day Breakdown</span></div>
+      <div class="card">
+        <div class="filter-head"><span class="filter-lbl">Itemized 8-Day Budget Breakdown</span></div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Notes</th>
-                <th class="num">Group Total</th>
-                <th class="num">Per Head</th>
-              </tr>
-            </thead>
-            <tbody id="budgetTableBody"></tbody>
+            <thead><tr><th>Category</th><th>Details</th><th class="num">Group Total</th><th class="num">Per Head</th></tr></thead>
+            <tbody id="budgetBody"></tbody>
           </table>
         </div>
-        <p style="font-size:0.78rem; color:#fcd34d; margin-top:10px;">
-          * Optional add-ons paid at counters: Srirangam quick-entry lanes (₹50–₹250/person) &amp; Aazhimala cave/meditation pass (₹100/person, Sept 2026 notice).
-        </p>
       </div>
 
-      <!-- FASTag Countdown -->
-      <div class="surface-card">
-        <div class="section-title">
-          <span>🛣️ FASTag Balance Countdown</span>
-          <span class="badge badge-cyan" id="fastagLeft">Remaining: ₹4,200</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">FASTag Balance Tracker (Start ₹4,500)</span>
+          <span class="badge b-cyan" id="fastagBal">Remaining: ₹4,500</span>
         </div>
-        <div class="form-grid">
-          <input type="text" class="field-input" id="tollName" placeholder="Toll Plaza (e.g., Kurnool / Hosur)" />
-          <input type="number" class="field-input" id="tollAmt" placeholder="Amount (₹)" min="1" />
-          <button class="btn-primary" onclick="addToll()">− Deduct Toll</button>
-          <button class="btn-secondary" onclick="resetTolls()">Reset ₹4,200</button>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <input class="input" id="tollName" placeholder="Toll Plaza (e.g., Kurnool)" />
+          <input class="input" type="number" id="tollAmt" placeholder="Amount (₹)" />
+          <button class="btn-pri" data-action="add-toll">− Deduct Toll</button>
+          <button class="btn-sec" data-action="reset-toll">Reset ₹4,500</button>
         </div>
-        <div id="tollLog" style="font-size:0.8rem; color:var(--text-muted);"></div>
+        <div id="tollLog" style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem; color:var(--muted);"></div>
       </div>
 
-      <!-- Live Group Expense Logger & Splitter -->
-      <div class="surface-card">
-        <div class="section-title">
-          <span>🧾 Live Group Expense Logger &amp; Splitter</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Group Expense Splitter &amp; WhatsApp Sync</span>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button class="btn-secondary" onclick="copySyncCode()">📤 Copy Sync Code</button>
-            <button class="btn-secondary" onclick="importSyncCode()">📥 Import Sync Code</button>
+            <button class="btn-sec" data-action="copy-sync">📤 Copy Sync Code</button>
+            <button class="btn-sec" data-action="import-sync">📥 Import Sync Code</button>
           </div>
         </div>
-        <div class="form-grid" id="friendNamesGrid"></div>
-        <div class="form-grid">
-          <input type="text" class="field-input" id="expDesc" placeholder="Expense (e.g., Diesel @ Salem, Dinner)" />
-          <input type="number" class="field-input" id="expAmt" placeholder="Amount (₹)" min="1" />
-          <select class="field-input" id="expPayer"></select>
-          <button class="btn-primary" onclick="addExpense()">+ Add Expense</button>
+        <div class="form-grid" style="margin-bottom:10px;" id="friendInputs"></div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <input class="input" id="expDesc" placeholder="Description (e.g., Diesel @ Salem)" />
+          <input class="input" type="number" id="expAmt" placeholder="Amount (₹)" />
+          <input class="input" id="expCat" placeholder="Category (Fuel/Food/Stay)" />
+          <select class="input" id="expPayer"></select>
+          <button class="btn-pri" data-action="add-exp">+ Add Expense</button>
         </div>
-        <div id="expenseSummary" style="margin:12px 0; padding:12px; border-radius:10px; background:rgba(6,13,17,0.6); border:1px solid var(--border); font-size:0.84rem;"></div>
-        <div id="expenseList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div id="expSummary" style="padding:10px; border-radius:10px; background:var(--bg-elev); border:1px solid var(--border); margin-bottom:10px; font-size:0.83rem;"></div>
+        <div id="expList" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
     </section>
 
-    <!-- TAB 5: CHECKLIST, DRIVER TIMER & SOS -->
+    <!-- TAB 5: CHECKLIST & SOS -->
     <section class="panel" id="panel-checklist">
-      <div class="surface-card">
-        <div class="section-title"><span>🚨 One-Tap SOS &amp; Temple Contacts</span></div>
+      <div class="card">
+        <div class="filter-head"><span class="filter-lbl">One-Tap SOS &amp; Temple Contacts</span></div>
         <div class="sos-grid">
           <a class="sos-card" href="tel:1033"><span>🛣️ NHAI Highway Helpline</span><span class="sos-num">1033</span></a>
-          <a class="sos-card" href="tel:112"><span>🆘 National Emergency SOS</span><span class="sos-num">112</span></a>
+          <a class="sos-card" href="tel:112"><span>🆘 National Emergency</span><span class="sos-num">112</span></a>
           <a class="sos-card" href="tel:108"><span>🚑 Ambulance</span><span class="sos-num">108</span></a>
-          <a class="sos-card" href="tel:18002097400"><span>🚙 Ford RSA 24×7</span><span class="sos-num">1800-209-7400</span></a>
-          <a class="sos-card" href="tel:04712450233"><span>🛕 Sree Padmanabhaswamy</span><span class="sos-num">0471 245 0233</span></a>
+          <a class="sos-card" href="tel:18002097400"><span>🚙 Ford 24×7 RSA</span><span class="sos-num">1800-209-7400</span></a>
           <a class="sos-card" href="tel:04712268422"><span>🔱 Aazhimala Shiva Temple</span><span class="sos-num">0471 226 8422</span></a>
-          <a class="sos-card" href="tel:09387737366"><span>🥥 Rajapuram Kayal Shaap</span><span class="sos-num">093877 37366</span></a>
+          <a class="sos-card" href="tel:04712450233"><span>🛕 Sree Padmanabhaswamy</span><span class="sos-num">0471 245 0233</span></a>
+          <a class="sos-card" href="tel:+919387737366"><span>🥥 Rajapuram Kayal Shaap</span><span class="sos-num">+91 93877 37366</span></a>
         </div>
       </div>
 
-      <!-- 3-Hour Driver Shift Rotation Timer -->
-      <div class="surface-card">
-        <div class="section-title">
-          <span>⏱️ 3-Hour Driver Shift Rotation Timer</span>
-          <span class="badge badge-amber" id="timerStatus">Ready for 2:00 AM Rollout</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">3-Hour Driver Rotation Timer</span>
+          <span class="badge b-amber" id="timerState">Ready for Shift</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <div class="timer-display" id="driverTimerDisplay">03:00:00</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn-primary" onclick="startDriverTimer()">▶ Start</button>
-            <button class="btn-secondary" onclick="pauseDriverTimer()">⏸ Pause</button>
-            <button class="btn-secondary" onclick="resetDriverTimer()">↺ Reset 3h</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="timer-val" id="timerVal">03:00:00</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn-pri" data-action="tmr-start">▶ Start</button>
+            <button class="btn-sec" data-action="tmr-pause">⏸ Pause</button>
+            <button class="btn-sec" data-action="tmr-reset">↺ Reset 3h</button>
           </div>
         </div>
+        <div class="pbar"><div class="pfill" id="timerBar" style="width:100%;"></div></div>
       </div>
 
-      <!-- Vehicle & Doc Quick-Reference Card (NO image uploads) -->
-      <div class="surface-card">
-        <div class="section-title">
-          <span>🪪 Vehicle &amp; Doc Quick-Reference (Safe Local Only)</span>
-          <span class="badge badge-cyan">Use DigiLocker / mParivahan</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Vehicle &amp; Doc Quick-Ref (Text Only — No Uploads)</span>
+          <span class="badge b-cyan">Use DigiLocker / mParivahan</span>
         </div>
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-          Do not upload DL/RC scans to public web apps. Keep official verified QR docs pre-cached in <strong>DigiLocker / NextGen mParivahan</strong> + physical originals in the EcoSport glovebox.
-        </p>
         <div class="form-grid">
-          <div><label class="sim-label">Vehicle Reg. No.</label><input class="field-input" id="docReg" placeholder="TS09..." oninput="saveDocs()" /></div>
-          <div><label class="sim-label">PUC Expiry (Check ≥ Dec 31, 2026)</label><input class="field-input" type="date" id="docPuc" oninput="saveDocs()" /></div>
-          <div><label class="sim-label">Insurance Policy No.</label><input class="field-input" id="docIns" placeholder="Policy #" oninput="saveDocs()" /></div>
-          <div><label class="sim-label">Blood Groups (5 Travelers)</label><input class="field-input" id="docBlood" placeholder="e.g., O+, B+, A+, O+, AB+" oninput="saveDocs()" /></div>
+          <div><label class="lbl">EcoSport Reg No.</label><input class="input" id="docReg" placeholder="TS09..." data-input="save-docs" /></div>
+          <div><label class="lbl">PUC Expiry (≥ Dec 31, 2026)</label><input class="input" type="date" id="docPuc" data-input="save-docs" /></div>
+          <div><label class="lbl">Insurance Policy No.</label><input class="input" id="docIns" placeholder="Policy #" data-input="save-docs" /></div>
+          <div><label class="lbl">Blood Groups (4 Travelers)</label><input class="input" id="docBlood" placeholder="O+, B+, A+, O+" data-input="save-docs" /></div>
         </div>
       </div>
 
-      <!-- Offline Booking & Voucher Locker -->
-      <div class="surface-card">
-        <div class="section-title"><span>Offline Booking &amp; Voucher Locker</span></div>
+      <div class="card">
+        <div class="filter-head"><span class="filter-lbl">Offline Booking &amp; Voucher Locker</span></div>
         <div class="form-grid">
-          <div><label class="sim-label">Eravikulam National Park Slot</label><input class="field-input" id="vErav" placeholder="Booking ID / Time" oninput="saveVouchers()" /></div>
-          <div><label class="sim-label">Periyar Lake Boat Safari</label><input class="field-input" id="vPeriyar" placeholder="Booking ID / Slot" oninput="saveVouchers()" /></div>
-          <div><label class="sim-label">Suryanelli Campstay &amp; Jeep</label><input class="field-input" id="vSurya" placeholder="Operator Name / Phone" oninput="saveVouchers()" /></div>
-          <div><label class="sim-label">Hotel Confirmations Summary</label><input class="field-input" id="vHotels" placeholder="Madurai / RMM / TVM / ALP..." oninput="saveVouchers()" /></div>
+          <div><label class="lbl">Eravikulam Slot</label><input class="input" id="vErav" placeholder="Booking ID / Time" data-input="save-vouch" /></div>
+          <div><label class="lbl">Periyar Boat Safari</label><input class="input" id="vPeriyar" placeholder="Booking ID / Slot" data-input="save-vouch" /></div>
+          <div><label class="lbl">Suryanelli Camp &amp; Jeep</label><input class="input" id="vSurya" placeholder="Operator / Phone" data-input="save-vouch" /></div>
+          <div><label class="lbl">Hotels Summary</label><input class="input" id="vHotels" placeholder="MDU / RMM / TVM / ALP..." data-input="save-vouch" /></div>
         </div>
       </div>
 
-      <!-- Smart Packing & Cabin Prep Checklist -->
-      <div class="surface-card">
-        <div class="section-title">
-          <span>🎒 Smart Packing &amp; Cabin Prep Checklist</span>
-          <span class="badge badge-emerald" id="chkCounter">0 / 0 Done</span>
+      <div class="card">
+        <div class="filter-head">
+          <span class="filter-lbl">Smart Packing Checklist</span>
+          <span class="filter-stat" id="chkStat">0 / 0 Done</span>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="chkProgress"></div></div>
-        <div id="checklistItems" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;"></div>
+        <div class="pbar" style="margin-bottom:10px;"><div class="pfill" id="chkBar"></div></div>
+        <div id="chkList" style="display:flex; flex-direction:column; gap:7px;"></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <strong>Tamilnadu and Kerala Trip • Dec 24–31, 2026 • Ford EcoSport Diesel</strong><br />
-    Confirm temple timings, festival queues, and forest checkpost slots locally on the day. All personal data stays strictly in your browser storage.
-  </footer>
-
+  <footer>Tamilnadu and Kerala Trip • Dec 24–31, 2026 • Ford EcoSport Diesel • Safe Travels!</footer>
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ==========================================================================
-       1. SINGLE TOP-SCOPE STATE & SAFE STORAGE HELPERS
-       ========================================================================== */
-    const STORAGE_KEY = "tnkl_trip_v3_state";
-    const TRIP_START_MS = new Date("2026-12-24T02:00:00+05:30").getTime();
+    (function () {
+      'use strict';
 
-    let gpsWatchId = null;
-    let demoIntervalId = null;
-    let demoIdx = 0;
-    let driverTimerId = null;
-    let driverSecondsLeft = 3 * 3600;
-    let selectedDayFilter = "all";
-    let delayOffsetMins = 0;
-    let selectedLocation = "All Locations";
-    let selectedCategory = "All";
-    let selectedStayCat = "All";
+      var STORE_KEY = 'tnkl_trip_v4';
+      var START_MS = new Date('2026-12-24T02:00:00+05:30').getTime();
+      var FASTAG_INIT = 4500;
+      var TIMER_TOTAL = 3 * 3600;
 
-    function safeLoadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
-        visited: {},
-        checklist: {},
-        friends: ["Friend 1", "Friend 2", "Friend 3", "Friend 4", "Friend 5"],
-        expenses: [],
-        tolls: [],
-        docs: { reg: "", puc: "", ins: "", blood: "" },
-        vouchers: { erav: "", periyar: "", surya: "", hotels: "" }
-      };
-    }
-    let appState = safeLoadState();
+      var memFallback = null;
+      var state = defaultState();
+      var gpsWatch = null;
+      var demoTimer = null;
+      var demoStep = 0;
+      var drvTimer = null;
+      var drvLeft = TIMER_TOTAL;
+      var dayFilter = 'all';
+      var delayMins = 0;
+      var locFilter = 'All Locations';
+      var catFilter = 'All';
+      var stayFilter = 'All';
 
-    function safeSaveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-
-    function mapsSearch(q) {
-      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-    }
-
-    /* ==========================================================================
-       2. SVG MAP NODES (REAL LAT/LON PROJECTED ACCURATELY TO VIEWBOX)
-       ========================================================================== */
-    const svgPins = [
-      { id: "hyd", label: "Hyderabad", tag: "D1/D8", loc: "All Locations", lat: 17.385, lon: 78.487 },
-      { id: "srg", label: "Srirangam", tag: "D1", loc: "Srirangam", lat: 10.862, lon: 78.690 },
-      { id: "mdu", label: "Madurai", tag: "D1/D2", loc: "Madurai", lat: 9.919, lon: 78.119 },
-      { id: "rmm", label: "Rameswaram", tag: "D2", loc: "Rameswaram", lat: 9.288, lon: 79.313 },
-      { id: "aaz", label: "Aazhimala", tag: "D3", loc: "Trivandrum", lat: 8.374, lon: 77.018 },
-      { id: "tvm", label: "Trivandrum", tag: "D3", loc: "Trivandrum", lat: 8.483, lon: 76.944 },
-      { id: "vrk", label: "Varkala & Pattaya", tag: "D4", loc: "Varkala & Pattaya", lat: 8.738, lon: 76.716 },
-      { id: "alp", label: "Alleppey", tag: "D4", loc: "Alleppey", lat: 9.498, lon: 76.339 },
-      { id: "thk", label: "Thekkady", tag: "D5", loc: "Thekkady", lat: 9.603, lon: 77.161 },
-      { id: "mun", label: "Munnar", tag: "D6", loc: "Munnar", lat: 10.089, lon: 77.060 },
-      { id: "sur", label: "Suryanelli", tag: "D6/D7", loc: "Suryanelli & Kolukkumalai", lat: 10.044, lon: 77.211 },
-      { id: "cbe", label: "Coimbatore", tag: "D7", loc: "Coimbatore", lat: 10.972, lon: 76.740 }
-    ];
-
-    function projectToSvg(lat, lon) {
-      // Bounds calibrated for South India nodes inside 320x270 viewBox
-      const minLat = 8.0, maxLat = 17.9, minLon = 75.6, maxLon = 79.9;
-      const padX = 28, padY = 20;
-      const x = padX + ((lon - minLon) / (maxLon - minLon)) * (320 - padX * 2);
-      const y = padY + ((maxLat - lat) / (maxLat - minLat)) * (270 - padY * 2);
-      return { x: Math.max(12, Math.min(308, x)), y: Math.max(12, Math.min(258, y)) };
-    }
-
-    function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371, d2r = Math.PI / 180;
-      const dLat = (lat2 - lat1) * d2r, dLon = (lon2 - lon1) * d2r;
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * d2r) * Math.cos(lat2 * d2r) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function renderTelemetryMap() {
-      const line = document.getElementById("routeLoopLine");
-      const group = document.getElementById("mapNodesGroup");
-      const sel = document.getElementById("manualPinSelect");
-      const loopPts = [...svgPins, svgPins[0]].map(p => {
-        const pt = projectToSvg(p.lat, p.lon);
-        return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
-      }).join(" ");
-      line.setAttribute("points", loopPts);
-
-      const labelOffsets = {
-        hyd: [10, 4, "start"], srg: [9, 3, "start"], mdu: [8, -6, "start"],
-        rmm: [0, 14, "middle"], aaz: [9, 7, "start"], tvm: [-8, 3, "end"],
-        vrk: [-8, -2, "end"], alp: [-8, 3, "end"], thk: [8, 4, "start"],
-        mun: [-8, -5, "end"], sur: [8, -3, "start"], cbe: [-8, 3, "end"]
-      };
-
-      group.innerHTML = svgPins.map(p => {
-        const pt = projectToSvg(p.lat, p.lon);
-        const [dx, dy, anchor] = labelOffsets[p.id] || [8, 3, "start"];
-        return `
-          <g class="map-node" onclick="jumpToPlaceLocation('${p.loc}')">
-            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="10" fill="transparent" />
-            <circle class="core" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="#10b981" stroke="#061015" stroke-width="1.5" />
-            <text x="${(pt.x + dx).toFixed(1)}" y="${(pt.y + dy).toFixed(1)}" fill="#e0f2fe" font-size="8.2" font-weight="700" text-anchor="${anchor}">${p.label}</text>
-          </g>`;
-      }).join("");
-
-      sel.innerHTML = `<option value="">📌 Pin Current Spot...</option>` +
-        svgPins.map(p => `<option value="${p.id}">${p.label} (${p.tag})</option>`).join("");
-    }
-
-    function updateLiveMarker(lat, lon, acc, speedKmh, statusLabel, warnMsg) {
-      const pt = projectToSvg(lat, lon);
-      const grp = document.getElementById("liveMarkerGroup");
-      grp.style.display = "block";
-      document.getElementById("livePulse").setAttribute("cx", pt.x);
-      document.getElementById("livePulse").setAttribute("cy", pt.y);
-      document.getElementById("liveDot").setAttribute("cx", pt.x);
-      document.getElementById("liveDot").setAttribute("cy", pt.y);
-
-      const tagX = Math.max(2, Math.min(264, pt.x - 27));
-      const tagY = Math.max(2, pt.y - 24);
-      document.getElementById("liveTagBg").setAttribute("x", tagX);
-      document.getElementById("liveTagBg").setAttribute("y", tagY);
-      document.getElementById("liveTagText").setAttribute("x", tagX + 27);
-      document.getElementById("liveTagText").setAttribute("y", tagY + 11);
-
-      let nearest = svgPins[0], minDist = Infinity;
-      svgPins.forEach(p => {
-        const d = haversineKm(lat, lon, p.lat, p.lon);
-        if (d < minDist) { minDist = d; nearest = p; }
-      });
-
-      document.getElementById("hudStatus").textContent = statusLabel;
-      document.getElementById("hudAcc").textContent = acc != null ? `±${Math.round(acc)} m` : "--";
-      document.getElementById("hudSpeed").textContent = speedKmh != null ? `${Math.round(speedKmh)} km/h` : "0 km/h";
-      document.getElementById("hudCoords").textContent = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
-      document.getElementById("hudNearest").textContent = `${nearest.label} (${minDist.toFixed(1)} km away)`;
-      const msgEl = document.getElementById("hudMsg");
-      if (warnMsg) { msgEl.style.display = "block"; msgEl.textContent = warnMsg; }
-      else { msgEl.style.display = "none"; }
-    }
-
-    function stopDemoDrive() {
-      if (demoIntervalId) { clearInterval(demoIntervalId); demoIntervalId = null; }
-      document.getElementById("btnDemoDrive").classList.remove("active");
-      document.getElementById("btnDemoDrive").textContent = "▶ Demo Drive";
-    }
-
-    function stopLiveGps() {
-      if (gpsWatchId !== null && navigator.geolocation) {
-        try { navigator.geolocation.clearWatch(gpsWatchId); } catch (e) {}
-        gpsWatchId = null;
+      function defaultState() {
+        return {
+          theme: 'dark',
+          visited: {},
+          checks: {},
+          friends: ['Friend 1', 'Friend 2', 'Friend 3', 'Friend 4'],
+          expenses: [],
+          tolls: [],
+          docs: { reg: '', puc: '', ins: '', blood: '' },
+          vouchers: { erav: '', periyar: '', surya: '', hotels: '' }
+        };
       }
-      document.getElementById("btnLiveGps").classList.remove("active");
-      document.getElementById("btnLiveGps").textContent = "📍 Track Live GPS";
-    }
 
-    function toggleLiveGPS() {
-      stopDemoDrive();
-      if (gpsWatchId !== null) {
-        stopLiveGps();
-        document.getElementById("hudStatus").textContent = "Stopped";
-        return;
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return Object.assign(defaultState(), parsed);
+            }
+          }
+        } catch (e) {
+          if (memFallback) return memFallback;
+        }
+        return defaultState();
       }
-      if (!navigator.geolocation) {
-        updateLiveMarker(17.385, 78.487, null, 0, "Unavailable", "Geolocation not supported in this browser.");
-        return;
+
+      function saveState() {
+        memFallback = state;
+        try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
       }
-      document.getElementById("btnLiveGps").classList.add("active");
-      document.getElementById("btnLiveGps").textContent = "⏹ Stop GPS";
-      document.getElementById("hudStatus").textContent = "Locating...";
 
-      const onSuccess = (pos) => {
-        const c = pos.coords;
-        const kmh = c.speed && c.speed > 0 ? c.speed * 3.6 : 0;
-        updateLiveMarker(c.latitude, c.longitude, c.accuracy, kmh, "Live GPS", "");
-      };
-      const onError = (err) => {
-        stopLiveGps();
-        const reason = err && err.code === 1
-          ? "GPS blocked by file:// or iframe permissions. Open via HTTPS (GitHub Pages) or use Demo Drive / Pin Spot."
-          : "GPS signal unavailable. Use Demo Drive or Pin Current Spot.";
-        document.getElementById("hudStatus").textContent = "Blocked";
-        const msgEl = document.getElementById("hudMsg");
-        msgEl.style.display = "block";
-        msgEl.textContent = reason;
-      };
+      function $(id) { return document.getElementById(id); }
+      function mapsUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+      function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
 
-      try {
-        // Stage 1: fast network fix
-        navigator.geolocation.getCurrentPosition(onSuccess, () => {}, { enableHighAccuracy: false, timeout: 5000 });
-        // Stage 2: continuous high accuracy
-        gpsWatchId = navigator.geolocation.watchPosition(onSuccess, onError, { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 });
-      } catch (e) {
-        onError({ code: 1 });
+      function toast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
-    }
 
-    function toggleDemoDrive() {
-      stopLiveGps();
-      if (demoIntervalId) { stopDemoDrive(); return; }
-      document.getElementById("btnDemoDrive").classList.add("active");
-      document.getElementById("btnDemoDrive").textContent = "⏹ Stop Demo";
-      const path = [...svgPins, svgPins[0]];
-      const step = () => {
-        const a = path[demoIdx % (path.length - 1)];
-        const b = path[(demoIdx % (path.length - 1)) + 1];
-        updateLiveMarker((a.lat + b.lat) / 2, (a.lon + b.lon) / 2, 12, 68, "Demo Drive", `En route: ${a.label} → ${b.label}`);
-        demoIdx++;
-      };
-      step();
-      demoIntervalId = setInterval(step, 1800);
-    }
-
-    function pinManualSpot(pinId) {
-      if (!pinId) return;
-      stopDemoDrive();
-      stopLiveGps();
-      const pin = svgPins.find(p => p.id === pinId);
-      if (pin) updateLiveMarker(pin.lat, pin.lon, null, 0, "Pinned", `Manually pinned at ${pin.label} (${pin.tag})`);
-    }
-
-    /* ==========================================================================
-       3. COMPLETE 8-DAY ITINERARY DATA
-       ========================================================================== */
-    const itineraryData = [
-      {
-        day: 1, label: "Day 1 (Dec 24)", date: "Thu, Dec 24, 2026",
-        title: "Hyderabad → Srirangam → Madurai",
-        meta: "~1,005–1,040 km | ~16–18 hrs incl. stops & darshan",
-        badges: [
-          { text: "Vaikunta Ekadasi — Irappatthu Day 5", type: "amber" },
-          { text: "Skip 5:30–6:30 PM Break", type: "rose" }
-        ],
-        stops: [
-          { time: "2:00 AM", title: "Depart Hyderabad (NH44)", note: "Roll out in Ford EcoSport; 3-hour driver rotations (~742–750 km to Salem; ~870–908 km total to Srirangam)." },
-          { time: "8:00 AM – 8:40 AM", title: "Breakfast Break", note: "Highway breakfast & washroom stop (Anantapur / Krishnagiri stretch depending on pace)." },
-          { time: "12:30 PM – 1:15 PM", title: "Lunch Break (around Salem)", note: "Early lunch before turning off NH44 past Namakkal (avoiding Salem → Karur → Dindigul direct route; detour adds ~35–40 km / ~1–1.5 hrs vs direct NH44)." },
-          { time: "2:00 PM – 3:45 PM", title: "Namakkal → Srirangam", note: "~80–82 km off NH44 (~1.25–1.5 hrs on state highway stretches into Srirangam)." },
-          { time: "3:45 PM – 5:30 PM", title: "Sri Ranganathaswamy Temple (Srirangam)", note: "Irappatthu Day 5 — Moolavar Muthangi seva & Paramapada Vasal (Sorga Vasal / Heaven's Gate) open 1:00 PM – 8:00 PM. Posted Dec 21–25 Moolavar darshan windows: 6:00–9:00 AM, 1:00–5:30 PM, 6:30–8:00 PM (avoid 5:30–6:30 PM closure!). General darshan free; quick-entry lanes typically ₹50 / ₹100 / ₹250 (Thayar Sannathi ₹10; one guide lists ₹500 VIP). Strict traditional dress (men: dhoti-shirt / kurta-pajama; women: saree / half-saree / salwar-churidar with dupatta). No phones/cameras inside inner prakarams (cloakroom near west side of Nanmukhan Gopuram). Pick one meeting landmark inside the 7 prakarams (156 acres). Address: 1, South Uthra Street, Srirangam, Tiruchirappalli – 620006. Confirm updates at srirangamranganathar.hrce.tn.gov.in." },
-          { time: "5:45 PM – 8:45 PM", title: "Srirangam → Madurai", note: "~135–145 km (~2.5–3 hrs via Trichy–Madurai highway; buffer until ~9:00–9:45 PM for festival exits)." },
-          { time: "9:00 PM onwards", title: "Hotel Check-In & Dinner (Madurai)", note: "Check in & dine. Meenakshi Amman Temple closes at 10:00 PM (Palliyarai ~9:30 PM), so Meenakshi Temple shifts to Day 2 at 5:00 AM." }
-        ]
-      },
-      {
-        day: 2, label: "Day 2 (Dec 25)", date: "Fri, Dec 25, 2026",
-        title: "Madurai → Pamban → Dhanushkodi → Rameswaram",
-        meta: "~170–175 km + ~38–40 km Dhanushkodi RT",
-        badges: [
-          { text: "Christmas Day + Friday Crowds", type: "amber" },
-          { text: "Dhanushkodi Checkpost ~5:00 PM", type: "rose" },
-          { text: "22-Theertham Dry Clothes", type: "emerald" }
-        ],
-        stops: [
-          { time: "5:00 AM – 6:45 AM", title: "Meenakshi Amman Temple (Madurai)", note: "Shifted from Day 1 due to Srirangam. Early pooja opens ~5:00 AM (TN Tourism publishes 6:00 AM – 12:30 PM). Free general darshan or paid special entry (~₹50 one shrine / ₹100 both). Phones/cameras left at gate deposit counters; modest traditional dress required." },
-          { time: "6:45 AM – 7:30 AM", title: "Breakfast & Check-Out (Madurai)", note: "Quick South Indian breakfast; keep a dry change of clothes & towels in an accessible cabin bag for Rameswaram bath." },
-          { time: "7:30 AM – 10:45 AM", title: "Drive to Pamban Bridge", note: "~165–175 km via NH87 incl. brief tea/washroom break. View the New Pamban vertical-lift railway bridge (2.07 km, operational since April 6, 2025) beside the old 1914 bridge (dismantling started Feb 2026) from permitted viewing points. Lift span rises only for ships, not on a fixed tourist schedule." },
-          { time: "11:00 AM – 12:00 PM", title: "Dr. A.P.J. Abdul Kalam Memorial", note: "Open daily 9:00 AM – 5:00 PM (incl. Fridays), free entry. Allow ~45–60 min; follow gate restrictions on footwear, phones & photography." },
-          { time: "12:15 PM – 1:15 PM", title: "Hotel Check-In & Lunch (Rameswaram)", note: "Check in and lunch during Ramanathaswamy Temple's strict 1:00 PM – 3:00 PM midday closure." },
-          { time: "1:30 PM – 4:15 PM", title: "Dhanushkodi & Arichal Munai", note: "~18–20 km each way (~35–40 min each way). Checkpost entry to far tip closes ~5:00 PM; clear before dusk (Dec 25 sunset: 6:00 PM). Beach & ruins free (~₹20 road/vehicle fee at checkpost; optional jeeps ~₹150–₹250/person shared or ~₹1,000–₹2,000 private only for sandy stretches). Optional brief stop at Kothandaramaswamy Temple en route. Start driving back by 3:35–3:45 PM. Carry water & sun protection." },
-          { time: "4:30 PM – 7:30 PM", title: "Agni Theertham, 22 Theerthams & Ramanathaswamy Temple", note: "Buy ₹25/person 22-theertham ticket at North Gate (arrive by 4:30 PM — some guides list evening well-bath closing ~5:30 PM vs others ~7:00–7:30 PM). Change into dry traditional clothes after Kodi Theertham (wet attire turned back at main sanctum). Main darshan free (or quick tickets ~₹100–₹200 if crowded); Sayaratchai pooja ~6:00 PM; evening darshan until 8:00–9:00 PM. TN relaxed switched-off phone rules Oct 14, 2026 (photos/videos/selfies remain banned with fines); car boot or ~₹5/item east-gate locker simplest. Slippery wet stone floors — walk slowly & keep change (outside helpers may quote ~₹150–₹250)." },
-          { time: "7:45 PM onwards", title: "Dinner & Early Rest", note: "Early sleep ahead of 6:00 AM Day 3 rollout. (Skip 5:10–6:00 AM Spatika Linga darshan on Day 3 morning — queues form 3:30–4:30 AM and clash with 6:00 AM checkout.)" }
-        ]
-      },
-      {
-        day: 3, label: "Day 3 (Dec 26)", date: "Sat, Dec 26, 2026",
-        title: "Rameswaram → Sree Padmanabhaswamy Temple → Aazhimala Shiva Temple",
-        meta: "~353–380 km | ~6–8.5 hrs incl. stops",
-        badges: [
-          { text: "6:00 AM Start", type: "cyan" },
-          { text: "Strict Mundu/Dhoti + No Keys/Electronics", type: "rose" },
-          { text: "Dec 26 Sunset: 6:11 PM", type: "amber" }
-        ],
-        stops: [
-          { time: "6:00 AM", title: "Check-Out & Depart Rameswaram", note: "Early rollout in Ford EcoSport via Ramanathapuram → Tirunelveli → Nagercoil; first 3-hour driver rotation around 9:00 AM." },
-          { time: "8:00 AM – 8:35 AM", title: "Breakfast Break", note: "Highway breakfast & washroom stop past Ramanathapuram." },
-          { time: "10:20 AM – 10:40 AM", title: "Tea & Diesel Check", note: "Quick stretch and diesel check around Tirunelveli." },
-          { time: "12:15 PM – 1:00 PM", title: "Lunch Break (Nagercoil)", note: "South Indian lunch before crossing toward Kerala (skipping Padmanabhapuram Palace keeps both temples unhurried)." },
-          { time: "2:45 PM – 4:00 PM", title: "Hotel Check-In & Prep (Thiruvananthapuram)", note: "Check in, rest, and change into mundu/dhoti (bare chest, optional veshti/upper cloth; women: saree/traditional mundu). Leave luggage, phones, smartwatches, cameras, headsets, big bags, and car remote keys locked in hotel room (take an auto or ride-share to East Fort to avoid leaving the smart key at the locker counter)." },
-          { time: "4:10 PM – 5:30 PM", title: "Sree Padmanabhaswamy Temple Darshan (East Fort)", note: "Arrive ahead of 4:30 PM evening opening (spst.in slots: 4:30 PM – 6:15 PM & 6:45 PM – 7:20 PM; verify spst.in/Timing or call 0471 245 0233 a day ahead). General darshan free; ask counter if special entry (~₹150 / ₹180 with prasadam, historically quoted) is active." },
-          { time: "5:30 PM – 6:15 PM", title: "Drive to Aazhimala Shiva Temple", note: "~19 km (~38–45 min) south from East Fort toward Mulloor/Vizhinjam. Dec 26 sunset is at 6:11 PM." },
-          { time: "6:15 PM – 7:30 PM", title: "Aazhimala Shiva Temple & 58-ft Statue", note: "Evening shrine darshan and lit cliffside Gangadhareshwara Shiva statue (usual Sat shrine hours: 5:00 PM – 8:00 PM; Sept 2026 trust notice lists cave/meditation pass at ₹100/person, 7:00 AM – 7:30 PM; phone 0471 226 8422). Final approach is narrow & steep — use 1st/2nd gear carefully and watch upper parking bays. Bring shirts in car if preferred; mundu/dhoti works cleanly too." },
-          { time: "7:30 PM onwards", title: "Coastal Dinner & Return to Hotel", note: "Dinner near Kovalam on the way back north, or back in Thiruvananthapuram city (Kerala Sadya / Malabar Biryani). (Optional daylight swap note: visit Aazhimala at 2:30–3:45 PM first for daylight photos, then hotel check-in, then tight 6:45–7:20 PM Padmanabhaswamy slot.)" }
-        ]
-      },
-      {
-        day: 4, label: "Day 4 (Dec 27)", date: "Sun, Dec 27, 2026",
-        title: "Trivandrum → Varkala → Kappil → Pattaya Village → Alleppey",
-        meta: "~145 km | ~3.5 hrs drive",
-        badges: [
-          { text: "Relaxed Morning Start", type: "emerald" },
-          { text: "Mangrove Kayaking", type: "cyan" }
-        ],
-        stops: [
-          { time: "8:00 AM – 9:00 AM", title: "Relaxed Breakfast & Check-Out (Trivandrum)", note: "Sleep in since Padmanabhaswamy was completed Saturday evening! Depart north via NH66 at 9:00 AM." },
-          { time: "10:15 AM – 12:45 PM", title: "Papanasam Beach & Varkala North Cliff", note: "~45 km: Walk red laterite cliff promenade, early grilled seafood lunch at Darjeeling Cafe or Abba Restaurant." },
-          { time: "1:00 PM – 1:20 PM", title: "Kappil Beach", note: "~7 km: Quick sandbar photo stop between Arabian Sea & Edava-Nadayara Lake." },
-          { time: "1:35 PM – 3:00 PM", title: "Pattaya Village Adventures (Nedungolam, Paravur, Kollam)", note: "~5 km: 60–90 min guided mangrove kayaking w/ life jackets (~₹500–₹1,000/person; ~₹4,000 group est.). Carry quick-dry change & waterproof pouch." },
-          { time: "3:00 PM – 4:45 PM", title: "Coastal Drive to Alleppey", note: "~85 km NH66; check in near Punnamada Finishing Point (Venice Iva Residency / Trium Resorts)." },
-          { time: "5:00 PM – 7:30 PM", title: "Alleppey 3-Hour Private Motorized Shikara Cruise", note: "Punnamada Jetty → Kainakary & Pulinkunnoo → Vembanad Lake (~₹2,100–₹2,400 private charter for 5). Optional stop: Rajapuram Kayal Shaap (Toddy Parlour, Kavalam, 093877 37366, 9 AM–9 PM; free shuttle boat if driving, confirm Shikara docking time beforehand; driver skips toddy!)." },
-          { time: "7:45 PM – 9:00 PM", title: "Alappuzha Beach Pier & Dinner", note: "Halais Restaurant (Karimeen Pollichathu, Appam, Duck Roast)." }
-        ]
-      },
-      {
-        day: 5, label: "Day 5 (Dec 28)", date: "Mon, Dec 28, 2026",
-        title: "Alleppey → Thekkady / Periyar",
-        meta: "~140 km | ~4 hrs",
-        badges: [{ text: "Periyar Boat: Report 1 Hr Prior", type: "rose" }],
-        stops: [
-          { time: "8:30 AM – 12:30 PM", title: "Drive East to Thekkady & Check-In", note: "Morning checkout & scenic climb from Kuttanad backwaters up into the Cardamom Hills; hotel check-in & lunch." },
-          { time: "12:45 PM – 3:30 PM", title: "Periyar Lake Boat Safari", note: "Report 1 hr early at Anavachal parking for 1:45 PM / 3:30 PM boat slot. Spot elephants, sambar deer, and wild gaur along the lake edge." },
-          { time: "4:30 PM – 5:45 PM", title: "Optional Spice Plantation Tour", note: "Walk through fragrant pepper, cardamom, clove & vanilla groves." },
-          { time: "6:00 PM – 7:30 PM", title: "Kathakali / Kalaripayattu Cultural Show", note: "Traditional Kerala martial arts or classical dance performance in Kumily, followed by dinner & overnight." }
-        ]
-      },
-      {
-        day: 6, label: "Day 6 (Dec 29)", date: "Tue, Dec 29, 2026",
-        title: "Thekkady → Munnar → Top Station → Suryanelli Campstay",
-        meta: "~125 km | ~4.5 hrs",
-        badges: [
-          { text: "Top Station Hard Exit: 4:30 PM", type: "rose" },
-          { text: "Eravikulam: Original Photo ID & No Plastic", type: "amber" }
-        ],
-        stops: [
-          { time: "7:00 AM – 9:30 AM", title: "Scenic Ghat Drive to Munnar", note: "Wind through cardamom and tea-carpeted valleys toward Munnar." },
-          { time: "9:30 AM – 12:30 PM", title: "Eravikulam National Park & Tea Museum", note: "Carry original photo ID matching online ticket; zero plastic bottles or snacks allowed inside Eravikulam." },
-          { time: "1:30 PM – 4:30 PM", title: "Mattupetty Dam, Echo Point, Kundala Lake & Top Station", note: "Panoramic reservoir loop finishing at Top Station — strictly leave by 4:30 PM before heavy ghat fog sets in." },
-          { time: "5:30 PM onwards", title: "Suryanelli Alpine Campstay Check-In", note: "Base camp check-in with tents, campfire, hot dinner & breakfast included." }
-        ]
-      },
-      {
-        day: 7, label: "Day 7 (Dec 30)", date: "Wed, Dec 30, 2026",
-        title: "Suryanelli → Kolukkumalai Sunrise → Chinnar → Coimbatore",
-        meta: "~175 km | ~5.5 hrs",
-        badges: [{ text: "Chinnar Gate: 6:00 AM – 6:00 PM (No Stopping)", type: "rose" }],
-        stops: [
-          { time: "4:00 AM – 8:00 AM", title: "Kolukkumalai 4×4 Sunrise Jeep", note: "Private 6-seater off-road climb above the clouds to the world's highest organic tea estate viewpoint." },
-          { time: "8:00 AM – 9:30 AM", title: "Camp Breakfast & Check-Out", note: "Warm up with breakfast at Suryanelli camp and load the EcoSport." },
-          { time: "9:30 AM – 3:00 PM", title: "Drive via Lockhart Gap / Marayoor / Chinnar Sanctuary", note: "Strict 6:00 AM – 6:00 PM forest corridor hours; zero stops allowed inside core zone." },
-          { time: "5:30 PM – 8:30 PM", title: "Adiyogi Shiva Statue (Isha Yoga Center, Coimbatore)", note: "Evening 3D light show, dinner & hotel overnight in Coimbatore." }
-        ]
-      },
-      {
-        day: 8, label: "Day 8 (Dec 31)", date: "Thu, Dec 31, 2026",
-        title: "Coimbatore → Hyderabad",
-        meta: "~910 km | ~14–15 hrs",
-        badges: [{ text: "5:00 AM NH44 Marathon Return", type: "emerald" }],
-        stops: [
-          { time: "5:00 AM", title: "Depart Coimbatore (NH44 Return)", note: "3-hour driver rotations with planned highway breaks for breakfast, lunch, and afternoon coffee." },
-          { time: "8:00 PM", title: "Reach Hyderabad (New Year's Eve!)", note: "Roll back home safely completing ~3,450 km across Tamil Nadu & Kerala." }
-        ]
-      }
-    ];
-
-    /* ==========================================================================
-       4. PLACES EXPLORER DATA (27 SPOTS)
-       ========================================================================== */
-    const placesData = [
-      { id: "srg_temple", name: "Sri Ranganathaswamy Temple (Srirangam)", loc: "Srirangam", cat: "Temples", day: "D1", time: "1:00–5:30 PM & 6:30–8:00 PM (Irappatthu Day 5)", fee: "Free (Quick: ₹50–₹250)", dress: "Dhoti/Kurta • Saree/Salwar", alert: "Sorga Vasal open 1–8 PM; avoid 5:30–6:30 PM break", q: "Sri Ranganathaswamy Temple Srirangam" },
-      { id: "mdu_meenakshi", name: "Meenakshi Amman Temple", loc: "Madurai", cat: "Temples", day: "D2", time: "5:00 AM – 12:30 PM & 4:00 – 10:00 PM", fee: "Free / ₹50–₹100", dress: "Modest traditional dress", alert: "No phones/cameras inside", q: "Meenakshi Amman Temple Madurai" },
-      { id: "rmm_pamban", name: "New Pamban Vertical-Lift Bridge", loc: "Rameswaram", cat: "Hills & Viewpoints", day: "D2", time: "Daylight viewing", fee: "Free", dress: "Casual", alert: "Park only at permitted bays", q: "New Pamban Bridge Rameswaram" },
-      { id: "rmm_kalam", name: "Dr. A.P.J. Abdul Kalam Memorial", loc: "Rameswaram", cat: "Culture & Food", day: "D2", time: "9:00 AM – 5:00 PM daily", fee: "Free", dress: "Casual", alert: "Follow phone/photo restrictions", q: "Dr APJ Abdul Kalam Memorial Rameswaram" },
-      { id: "rmm_dhanush", name: "Dhanushkodi & Arichal Munai", loc: "Rameswaram", cat: "Beaches & Water", day: "D2", time: "6:00 AM – 5:00 PM", fee: "~₹20 checkpost fee", dress: "Light beachwear", alert: "Clear before dusk (6:00 PM sunset)", q: "Arichal Munai Dhanushkodi" },
-      { id: "rmm_kothanda", name: "Kothandaramaswamy Temple", loc: "Rameswaram", cat: "Temples", day: "D2", time: "Daytime", fee: "Free", dress: "Modest", alert: "Optional en route Dhanushkodi stop", q: "Kothandaramaswamy Temple Dhanushkodi" },
-      { id: "rmm_temple", name: "Ramanathaswamy Temple & 22 Theerthams", loc: "Rameswaram", cat: "Temples", day: "D2", time: "5:00 AM–1:00 PM & 3:00–9:00 PM", fee: "₹25 theertham / Free darshan", dress: "Dry traditional clothes for sanctum", alert: "Wet clothes turned back at sanctum", q: "Ramanathaswamy Temple Rameswaram" },
-      { id: "tvm_padma", name: "Sree Padmanabhaswamy Temple", loc: "Trivandrum", cat: "Temples", day: "D3", time: "4:30–6:15 PM & 6:45–7:20 PM", fee: "Free (Spl ~₹150–₹180)", dress: "Men: mundu shirtless • Women: saree/mundu", alert: "Zero electronics/smart keys allowed", q: "Sree Padmanabhaswamy Temple Thiruvananthapuram" },
-      { id: "tvm_aazhi", name: "Aazhimala Shiva Temple & 58-ft Statue", loc: "Trivandrum", cat: "Temples", day: "D3", time: "Sat: 5:00–8:00 PM (Cave 7 AM–7:30 PM)", fee: "Free (Cave pass ₹100)", dress: "Modest / traditional", alert: "Steep final road; sunset 6:11 PM", q: "Aazhimala Shiva Temple Vizhinjam" },
-      { id: "vrk_cliff", name: "Papanasam Beach & Varkala North Cliff", loc: "Varkala & Pattaya", cat: "Beaches & Water", day: "D4", time: "Open all day", fee: "Free", dress: "Casual beachwear", alert: "Early seafood lunch here", q: "Varkala North Cliff Kerala" },
-      { id: "vrk_kappil", name: "Kappil Beach", loc: "Varkala & Pattaya", cat: "Beaches & Water", day: "D4", time: "Open all day", fee: "Free", dress: "Casual", alert: "Quick sandbar photo stop", q: "Kappil Beach Kerala" },
-      { id: "vrk_pattaya", name: "Pattaya Village Adventures", loc: "Varkala & Pattaya", cat: "Beaches & Water", day: "D4", time: "Daytime (~60–90 min session)", fee: "~₹500–₹1,000/pp", dress: "Quick-dry clothes", alert: "Carry towel & waterproof pouch", q: "Pattaya Village Adventures Nedungolam Kollam" },
-      { id: "alp_shikara", name: "Alleppey 3-Hr Private Shikara Cruise", loc: "Alleppey", cat: "Beaches & Water", day: "D4", time: "5:00 PM – 7:30 PM", fee: "~₹2,100–₹2,400 / boat", dress: "Casual", alert: "Punnamada Jetty → Vembanad Lake", q: "Punnamada Finishing Point Alleppey" },
-      { id: "alp_beach", name: "Alappuzha Beach Pier", loc: "Alleppey", cat: "Beaches & Water", day: "D4", time: "Evening", fee: "Free", dress: "Casual", alert: "Great post-cruise walk", q: "Alappuzha Beach Pier" },
-      { id: "alp_rajapuram", name: "Rajapuram Kayal Shaap (Optional)", loc: "Alleppey", cat: "Culture & Food", day: "D4", time: "9:00 AM – 9:00 PM", fee: "À la carte", dress: "Casual", alert: "Free ferry boat; driver skips toddy", q: "Rajapuram Kayal Shaap Kavalam Alleppey" },
-      { id: "thk_periyar", name: "Periyar Lake Boat Safari", loc: "Thekkady", cat: "Wildlife & Nature", day: "D5", time: "1:45 PM / 3:30 PM slots", fee: "~₹500/pp est.", dress: "Casual outdoor", alert: "Report 1 hr prior at Anavachal parking", q: "Periyar Boat Landing Thekkady" },
-      { id: "thk_spice", name: "Spice Plantation Tour", loc: "Thekkady", cat: "Wildlife & Nature", day: "D5", time: "Afternoon", fee: "~₹100–₹200/pp", dress: "Walking shoes", alert: "Cardamom & pepper estates", q: "Thekkady Spice Plantation Kumily" },
-      { id: "thk_kalari", name: "Kathakali / Kalaripayattu Centre", loc: "Thekkady", cat: "Culture & Food", day: "D5", time: "6:00 PM evening show", fee: "~₹250–₹350/pp", dress: "Casual", alert: "Book seats 20 min early", q: "Kadathanadan Kalari Centre Thekkady" },
-      { id: "mun_erav", name: "Eravikulam National Park", loc: "Munnar", cat: "Wildlife & Nature", day: "D6", time: "Morning slot", fee: "~₹250/pp est.", dress: "Warm layers", alert: "Original Photo ID & zero plastic", q: "Eravikulam National Park Munnar" },
-      { id: "mun_tea", name: "KDHP / Tata Tea Museum", loc: "Munnar", cat: "Culture & Food", day: "D6", time: "9:00 AM – 4:00 PM", fee: "~₹125/pp", dress: "Casual", alert: "Closed Mondays (you visit Tuesday)", q: "Tea Museum Munnar" },
-      { id: "mun_matt", name: "Mattupetty Dam", loc: "Munnar", cat: "Hills & Viewpoints", day: "D6", time: "Daytime", fee: "Nominal", dress: "Casual", alert: "Reservoir stop", q: "Mattupetty Dam Munnar" },
-      { id: "mun_echo", name: "Echo Point", loc: "Munnar", cat: "Hills & Viewpoints", day: "D6", time: "Daytime", fee: "Free", dress: "Casual", alert: "Quick photo & lake stop", q: "Echo Point Munnar" },
-      { id: "mun_kundala", name: "Kundala Lake", loc: "Munnar", cat: "Beaches & Water", day: "D6", time: "Daytime", fee: "Nominal", dress: "Casual", alert: "Peaceful pedal-boat lake", q: "Kundala Lake Munnar" },
-      { id: "mun_top", name: "Top Station", loc: "Munnar", cat: "Hills & Viewpoints", day: "D6", time: "Hard Exit 4:30 PM", fee: "Nominal", dress: "Windbreaker", alert: "Leave by 4:30 PM before heavy fog", q: "Top Station Munnar" },
-      { id: "sur_camp", name: "Suryanelli Alpine Campstay", loc: "Suryanelli & Kolukkumalai", cat: "Hills & Viewpoints", day: "D6", time: "Overnight Stay", fee: "Incl. in ₹9,500 pkg", dress: "Warm woollens", alert: "Campfire, dinner & breakfast incl.", q: "Suryanelli Campstay Munnar" },
-      { id: "sur_kolukku", name: "Kolukkumalai Sunrise Point", loc: "Suryanelli & Kolukkumalai", cat: "Hills & Viewpoints", day: "D7", time: "4:00 AM 4×4 Jeep", fee: "Incl. in ₹9,500 pkg", dress: "Heavy jacket & gloves", alert: "Rough 4×4 off-road climb", q: "Kolukkumalai Tea Estate Sunrise Point" },
-      { id: "cbe_adiyogi", name: "Adiyogi Shiva Statue (Isha Yoga Center)", loc: "Coimbatore", cat: "Temples", day: "D7", time: "Evening Light Show", fee: "Free", dress: "Modest", alert: "Great dusk atmosphere", q: "Adiyogi Isha Yoga Center Coimbatore" }
-    ];
-
-    /* ==========================================================================
-       5. STAYS, FOOD & CHECKLIST DATA
-       ========================================================================== */
-    const staysData = [
-      { cat: "Hotels & Camp", title: "Madurai Hotel (Night 1 • Dec 24)", meta: "2 Rooms w/ EcoSport Parking", note: "Late check-in ~9:00 PM after Srirangam; close to Meenakshi Temple for 5:00 AM Day 2 darshan.", q: "Hotels near Meenakshi Temple Madurai with parking" },
-      { cat: "Hotels & Camp", title: "Rameswaram Hotel (Night 2 • Dec 25)", meta: "2 Rooms w/ EcoSport Parking", note: "Early checkout at 6:00 AM on Day 3 for Trivandrum run.", q: "Hotels in Rameswaram with parking" },
-      { cat: "Hotels & Camp", title: "Trivandrum Hotel (Night 3 • Dec 26)", meta: "KTDC Grand Chaithram / Ariya Nivaas / Ginger", note: "Check in ~2:45 PM before Padmanabhaswamy Temple; leave car remote key & electronics locked in room.", q: "KTDC Grand Chaithram Thiruvananthapuram" },
-      { cat: "Hotels & Camp", title: "Alleppey Hotel (Night 4 • Dec 27)", meta: "Venice Iva Residency / Trium Resorts", note: "Near Punnamada Finishing Point jetty for 5:00 PM Shikara cruise.", q: "Trium Resorts Punnamada Alleppey" },
-      { cat: "Hotels & Camp", title: "Thekkady Hotel (Night 5 • Dec 28)", meta: "2 Rooms w/ EcoSport Parking", note: "Close to Kumily & Anavachal Periyar forest parking.", q: "Hotels in Thekkady Kumily with parking" },
-      { cat: "Hotels & Camp", title: "Suryanelli Alpine Campstay (Night 6 • Dec 29)", meta: "Tents + 4×4 Kolukkumalai Jeep (~₹9,500 pkg)", note: "Includes campfire, hot dinner, morning breakfast, and 4:00 AM private 6-seater 4×4 sunrise jeep.", q: "Suryanelli Base Camp Munnar" },
-      { cat: "Hotels & Camp", title: "Coimbatore Hotel (Night 7 • Dec 30)", meta: "2 Rooms w/ EcoSport Parking", note: "Early 5:00 AM exit onto NH44 on Dec 31.", q: "Hotels in Coimbatore with parking" },
-      { cat: "Food & Toddy Spots", title: "Halais Restaurant (Alleppey)", meta: "Day 4 Dinner", note: "Famous for Karimeen Pollichathu, Appam, and Duck Roast.", q: "Halais Restaurant Alleppey" },
-      { cat: "Food & Toddy Spots", title: "Darjeeling Cafe / Abba Restaurant (Varkala)", meta: "Day 4 Early Lunch", note: "Cliffside grilled seafood overlooking Papanasam Beach.", q: "Darjeeling Cafe Varkala North Cliff" },
-      { cat: "Food & Toddy Spots", title: "Rajapuram Kayal Shaap (Toddy Parlour, Kavalam)", meta: "093877 37366 • 9:00 AM–9:00 PM", note: "Island backwater toddy parlour with free shuttle ferry; karimeen, duck, kallappam & fresh toddy. Driver stays strictly sober!", q: "Rajapuram Kayal Shaap Kavalam Alleppey" },
-      { cat: "Food & Toddy Spots", title: "Srirangam Temple Prasadam", meta: "Day 1 Afternoon", note: "Pick up authentic Puliyodarai & Sarkarai Pongal inside Sri Ranganathaswamy Temple complex.", q: "Sri Ranganathaswamy Temple Srirangam" },
-      { cat: "Highway Breaks", title: "Hotel Aryaas (Nagercoil / Tirunelveli)", meta: "Day 3 Lunch", note: "Reliable South Indian highway lunch stop before crossing the Kerala border.", q: "Hotel Aryaas Nagercoil" },
-      { cat: "Highway Breaks", title: "NH44 Breaks (Anantapur / Krishnagiri / Salem)", meta: "Days 1 & 8", note: "Clean highway plazas with Diesel pumps & restrooms for 3-hour driver swaps.", q: "Highway food plaza Salem NH44" }
-    ];
-
-    const checklistMaster = [
-      { id: "c_dry", text: "Dry traditional clothes & towels in cabin bag for Rameswaram 22 theerthams" },
-      { id: "c_trad", text: "Traditional dhoti/mundu + shirts/sarees in cabin bag for Srirangam & Padmanabhaswamy" },
-      { id: "c_kayak", text: "Quick-dry change of clothes + waterproof phone pouch for Pattaya Village kayaking" },
-      { id: "c_cash", text: "Spare small-change cash for lockers, ₹20 Dhanushkodi fee & ₹25 theertham tickets" },
-      { id: "c_id", text: "Original photo IDs matching Eravikulam National Park online tickets" },
-      { id: "c_water", text: "Reusable water bottles (no single-use plastic inside Eravikulam)" },
-      { id: "c_meds", text: "First-aid kit & motion-sickness tablets for Munnar/Thekkady ghats" },
-      { id: "c_docs", text: "Physical DL / RC / PUC backup inside Ford EcoSport glovebox (+ DigiLocker pre-cached)" },
-      { id: "c_warm", text: "Heavy jackets, beanies & gloves for 4:00 AM Kolukkumalai 4×4 sunrise" },
-      { id: "c_fastag", text: "Verify FASTag balance (≥ ₹4,200) & EcoSport tyre pressure/spare before Dec 24" }
-    ];
-
-    /* ==========================================================================
-       6. TIME SHIFT HELPER & ITINERARY RENDERING
-       ========================================================================== */
-    function shiftSingleTime(match, mins) {
-      if (!mins) return match;
-      let [, hStr, mStr, ap] = match.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
-      let h = parseInt(hStr, 10) % 12;
-      if (ap.toUpperCase() === "PM") h += 12;
-      let total = h * 60 + parseInt(mStr, 10) + mins;
-      total = ((total % 1440) + 1440) % 1440;
-      const nh = Math.floor(total / 60);
-      const nm = total % 60;
-      const nap = nh >= 12 ? "PM" : "AM";
-      const dispH = nh % 12 === 0 ? 12 : nh % 12;
-      return `${dispH}:${String(nm).padStart(2, "0")} ${nap}`;
-    }
-
-    function applyDelayToTime(timeStr) {
-      if (!delayOffsetMins) return timeStr;
-      return timeStr.replace(/(\d{1,2}):(\d{2})\s*(AM|PM)/gi, (m) => shiftSingleTime(m, delayOffsetMins));
-    }
-
-    function renderDayPills() {
-      const container = document.getElementById("dayFilterPills");
-      const allBtn = `<button class="pill ${selectedDayFilter === "all" ? "active" : ""}" onclick="setDayFilter('all')">All Days</button>`;
-      container.innerHTML = allBtn + itineraryData.map(d =>
-        `<button class="pill ${selectedDayFilter === d.day ? "active" : ""}" onclick="setDayFilter(${d.day})">${d.label}</button>`
-      ).join("");
-    }
-
-    function setDayFilter(val) {
-      selectedDayFilter = val;
-      renderDayPills();
-      renderItinerary();
-    }
-
-    function setDelayOffset(mins) {
-      delayOffsetMins = mins;
-      document.getElementById("delay0").classList.toggle("active", mins === 0);
-      document.getElementById("delay30").classList.toggle("active", mins === 30);
-      document.getElementById("delay60").classList.toggle("active", mins === 60);
-      renderItinerary();
-      if (mins > 0) showToast(`Simulated +${mins}m delay — check amber/rose gate alerts!`);
-    }
-
-    function renderItinerary() {
-      const q = (document.getElementById("itinerarySearch").value || "").trim().toLowerCase();
-      const wrap = document.getElementById("itineraryContainer");
-      const days = selectedDayFilter === "all" ? itineraryData : itineraryData.filter(d => d.day === selectedDayFilter);
-
-      const html = days.map(d => {
-        const stops = d.stops.filter(s => !q || (s.title + " " + s.note + " " + s.time).toLowerCase().includes(q));
-        if (q && stops.length === 0) return "";
-        const badgesHtml = d.badges.map(b => `<span class="badge badge-${b.type}">⚠ ${b.text}</span>`).join("");
-        const delayWarn = delayOffsetMins > 0 && d.badges.length
-          ? `<span class="badge badge-rose">⏱ Shifted +${delayOffsetMins}m — verify cutoff gates!</span>` : "";
-        return `
-          <article class="day-card">
-            <div class="day-head">
-              <div>
-                <div class="day-num">Day ${d.day} • ${d.date}</div>
-                <div class="day-title">${d.title}</div>
-              </div>
-              <div class="day-meta">${d.meta}</div>
-            </div>
-            <div class="badges-wrap">${badgesHtml}${delayWarn}</div>
-            <div class="roadside-row">
-              <a class="road-btn" target="_blank" rel="noopener" href="${mapsSearch("diesel petrol pump near me")}">⛽ Diesel</a>
-              <a class="road-btn" target="_blank" rel="noopener" href="${mapsSearch("highway restaurant clean restroom near me")}">🚻 Restroom/Food</a>
-              <a class="road-btn" target="_blank" rel="noopener" href="${mapsSearch("tyre puncture repair near me")}">🛞 Tyre Repair</a>
-              <a class="road-btn" target="_blank" rel="noopener" href="${mapsSearch("24 hour pharmacy near me")}">🏥 24h Pharmacy</a>
-            </div>
-            <div class="stop-list">
-              ${stops.map(s => `
-                <div class="stop-item">
-                  <div class="stop-time">${applyDelayToTime(s.time)}</div>
-                  <div>
-                    <div class="stop-title">${s.title}</div>
-                    <div class="stop-note">${s.note}</div>
-                  </div>
-                </div>`).join("")}
-            </div>
-          </article>`;
-      }).join("");
-      wrap.innerHTML = html || `<div class="surface-card" style="text-align:center; color:var(--text-muted);">No matching stops found.</div>`;
-    }
-
-    /* ==========================================================================
-       7. PLACES EXPLORER RENDERING
-       ========================================================================== */
-    const locationList = ["All Locations", "Srirangam", "Madurai", "Rameswaram", "Trivandrum", "Varkala & Pattaya", "Alleppey", "Thekkady", "Munnar", "Suryanelli & Kolukkumalai", "Coimbatore"];
-    const categoryList = ["All", "Temples", "Hills & Viewpoints", "Beaches & Water", "Wildlife & Nature", "Culture & Food"];
-
-    function jumpToPlaceLocation(loc) {
-      selectedLocation = loc;
-      selectedCategory = "All";
-      switchTab("places");
-      renderPlaces();
-    }
-
-    function renderPlaces() {
-      document.getElementById("tabPlacesCount").textContent = placesData.length;
-      const locWrap = document.getElementById("placeLocationPills");
-      locWrap.innerHTML = locationList.map(loc => {
-        const cnt = loc === "All Locations" ? placesData.length : placesData.filter(p => p.loc === loc).length;
-        return `<button class="pill ${selectedLocation === loc ? "active" : ""}" onclick="selectedLocation='${loc}'; renderPlaces();">${loc} (${cnt})</button>`;
-      }).join("");
-
-      const catWrap = document.getElementById("placeCategoryPills");
-      catWrap.innerHTML = categoryList.map(cat =>
-        `<button class="pill ${selectedCategory === cat ? "active" : ""}" onclick="selectedCategory='${cat}'; renderPlaces();">${cat}</button>`
-      ).join("");
-
-      const q = (document.getElementById("placesSearch").value || "").trim().toLowerCase();
-      const filtered = placesData.filter(p =>
-        (selectedLocation === "All Locations" || p.loc === selectedLocation) &&
-        (selectedCategory === "All" || p.cat === selectedCategory) &&
-        (!q || (p.name + p.loc + p.cat + p.time + p.fee + p.dress + p.alert).toLowerCase().includes(q))
-      );
-
-      const visitedTotal = placesData.filter(p => appState.visited[p.id]).length;
-      document.getElementById("visitedCounter").textContent = `Visited: ${visitedTotal} / ${placesData.length}`;
-
-      document.getElementById("placesGrid").innerHTML = filtered.map(p => {
-        const done = !!appState.visited[p.id];
-        return `
-          <div class="place-card ${done ? "visited" : ""}">
-            <div class="place-top">
-              <div>
-                <span class="badge badge-cyan">${p.day} • ${p.loc}</span>
-                <h3 style="font-size:0.96rem; margin-top:6px;">${p.name}</h3>
-              </div>
-              <label class="place-check">
-                <input type="checkbox" ${done ? "checked" : ""} onchange="toggleVisited('${p.id}')" />
-                <span>${done ? "Done" : "Visit"}</span>
-              </label>
-            </div>
-            <div class="place-meta">
-              <div><strong>🕒 Timings:</strong> ${p.time}</div>
-              <div><strong>🎟️ Fee:</strong> ${p.fee}</div>
-              <div><strong>👕 Dress:</strong> ${p.dress}</div>
-              <div style="color:#fcd34d;"><strong>⚠ Note:</strong> ${p.alert}</div>
-            </div>
-            <a class="maps-link" target="_blank" rel="noopener" href="${mapsSearch(p.q)}">🧭 Open in Google Maps</a>
-          </div>`;
-      }).join("") || `<div class="surface-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No matching places found.</div>`;
-    }
-
-    function toggleVisited(id) {
-      appState.visited[id] = !appState.visited[id];
-      safeSaveState();
-      renderPlaces();
-    }
-
-    function openAllPlacesInMaps() {
-      const target = selectedLocation === "All Locations" ? "Madurai Rameswaram Trivandrum Alleppey Munnar" : selectedLocation + " sightseeing";
-      window.open(mapsSearch(target), "_blank", "noopener");
-    }
-
-    /* ==========================================================================
-       8. STAYS & FOOD RENDERING
-       ========================================================================== */
-    function renderStays() {
-      const cats = ["All", "Hotels & Camp", "Food & Toddy Spots", "Highway Breaks"];
-      document.getElementById("staysFilterPills").innerHTML = cats.map(c =>
-        `<button class="pill ${selectedStayCat === c ? "active" : ""}" onclick="selectedStayCat='${c}'; renderStays();">${c}</button>`
-      ).join("");
-
-      const filtered = selectedStayCat === "All" ? staysData : staysData.filter(s => s.cat === selectedStayCat);
-      document.getElementById("staysGrid").innerHTML = filtered.map(s => `
-        <div class="place-card">
-          <div>
-            <span class="badge badge-emerald">${s.cat}</span>
-            <h3 style="font-size:0.96rem; margin-top:6px;">${s.title}</h3>
-            <div style="font-size:0.8rem; color:#67e8f9; margin-top:3px; font-weight:700;">${s.meta}</div>
-          </div>
-          <p style="font-size:0.83rem; color:var(--text-muted);">${s.note}</p>
-          <a class="maps-link" target="_blank" rel="noopener" href="${mapsSearch(s.q)}">🧭 Directions</a>
-        </div>`).join("");
-    }
-
-    /* ==========================================================================
-       9. BUDGET SIMULATOR, FASTAG & EXPENSE SPLITTER
-       ========================================================================== */
-    function fmtINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
-
-    function recalcBudget() {
-      const dist = Math.max(1, parseFloat(document.getElementById("simDist").value) || 3450);
-      const mileage = Math.max(1, parseFloat(document.getElementById("simMileage").value) || 16);
-      const dieselPrice = Math.max(1, parseFloat(document.getElementById("simDiesel").value) || 102);
-      const people = Math.max(1, parseInt(document.getElementById("simPeople").value, 10) || 5);
-
-      const liters = Math.round(dist / mileage);
-      const fuelCost = Math.round(liters * dieselPrice);
-      const fixedItems = [
-        { name: "Hotels (6 Nights)", note: "2 rooms/night w/ parking", amt: 28800 },
-        { name: "Suryanelli Campstay + 4×4 Jeep", note: "Tents, campfire, meals & Kolukkumalai jeep", amt: 9500 },
-        { name: "Food & Refreshments", note: "7 days outside camp", amt: 24250 },
-        { name: "Activities, Boat & Temples", note: "Shikara ₹2,400 + Pattaya ~₹4,000 + Periyar ₹2,500 + Eravikulam ₹1,250 + Temples/Parking ₹2,700", amt: 12850 },
-        { name: "FASTag Tolls & Emergency Buffer", note: "Tolls ₹4,200 + Buffer ₹5,000", amt: 9200 }
+      var mapNodes = [
+        { id: 'hyd', name: 'Hyderabad', tag: 'D1/D8', loc: 'All Locations', lat: 17.38, lon: 78.48, dx: 9, dy: 4, anchor: 'start' },
+        { id: 'srg', name: 'Srirangam', tag: 'D1', loc: 'Srirangam', lat: 10.86, lon: 78.69, dx: 9, dy: 4, anchor: 'start' },
+        { id: 'mdu', name: 'Madurai', tag: 'D1/D2', loc: 'Madurai', lat: 9.92, lon: 78.12, dx: 8, dy: -4, anchor: 'start' },
+        { id: 'rmm', name: 'Rameswaram', tag: 'D2', loc: 'Rameswaram', lat: 9.29, lon: 79.31, dx: 0, dy: 14, anchor: 'middle' },
+        { id: 'tvm', name: 'Trivandrum & Aazhimala', tag: 'D3', loc: 'Trivandrum & Aazhimala', lat: 8.39, lon: 77.00, dx: 8, dy: 12, anchor: 'start' },
+        { id: 'vrk', name: 'Varkala & Pattaya', tag: 'D4', loc: 'Varkala & Pattaya', lat: 8.77, lon: 76.68, dx: -8, dy: 4, anchor: 'end' },
+        { id: 'alp', name: 'Alleppey', tag: 'D4', loc: 'Alleppey', lat: 9.49, lon: 76.33, dx: -8, dy: 2, anchor: 'end' },
+        { id: 'thk', name: 'Thekkady', tag: 'D5', loc: 'Thekkady', lat: 9.60, lon: 77.17, dx: 8, dy: 8, anchor: 'start' },
+        { id: 'mun', name: 'Munnar', tag: 'D6', loc: 'Munnar', lat: 10.09, lon: 77.06, dx: -8, dy: -5, anchor: 'end' },
+        { id: 'sur', name: 'Suryanelli', tag: 'D6/D7', loc: 'Suryanelli & Kolukkumalai', lat: 10.03, lon: 77.19, dx: 8, dy: -9, anchor: 'start' },
+        { id: 'cbe', name: 'Coimbatore', tag: 'D7', loc: 'Coimbatore', lat: 11.01, lon: 76.96, dx: -8, dy: 3, anchor: 'end' }
       ];
-      const grandTotal = fuelCost + fixedItems.reduce((s, i) => s + i.amt, 0);
-      const perHead = grandTotal / people;
 
-      document.getElementById("simBadge").textContent = `${fmtINR(grandTotal)} Total • ${fmtINR(perHead)} / Head`;
-      document.getElementById("budgetTableBody").innerHTML = `
-        <tr>
-          <td><strong>Diesel (Ford EcoSport)</strong></td>
-          <td style="color:var(--text-muted); font-size:0.78rem;">~${liters} L @ ${mileage} km/L across ~${dist} km</td>
-          <td class="num">${fmtINR(fuelCost)}</td>
-          <td class="num">${fmtINR(fuelCost / people)}</td>
-        </tr>
-        ${fixedItems.map(i => `
-          <tr>
-            <td><strong>${i.name}</strong></td>
-            <td style="color:var(--text-muted); font-size:0.78rem;">${i.note}</td>
-            <td class="num">${fmtINR(i.amt)}</td>
-            <td class="num">${fmtINR(i.amt / people)}</td>
-          </tr>`).join("")}
-        <tr class="total-row">
-          <td>Baseline Grand Total</td>
-          <td>${people} Adult Travelers</td>
-          <td class="num">${fmtINR(grandTotal)}</td>
-          <td class="num">${fmtINR(perHead)}</td>
-        </tr>`;
-    }
-
-    function renderTolls() {
-      const used = appState.tolls.reduce((s, t) => s + t.amt, 0);
-      const left = 4200 - used;
-      document.getElementById("fastagLeft").textContent = `Remaining: ${fmtINR(left)}`;
-      document.getElementById("tollLog").innerHTML = appState.tolls.length
-        ? appState.tolls.map(t => `<span class="badge badge-cyan" style="margin:2px;">${t.name}: −${fmtINR(t.amt)}</span>`).join("")
-        : "No tolls deducted yet.";
-    }
-    function addToll() {
-      const name = (document.getElementById("tollName").value || "Toll").trim();
-      const amt = parseFloat(document.getElementById("tollAmt").value);
-      if (!amt || amt <= 0) return;
-      appState.tolls.push({ name, amt });
-      document.getElementById("tollName").value = "";
-      document.getElementById("tollAmt").value = "";
-      safeSaveState();
-      renderTolls();
-    }
-    function resetTolls() {
-      appState.tolls = [];
-      safeSaveState();
-      renderTolls();
-    }
-
-    function renderFriendsInputs() {
-      document.getElementById("friendNamesGrid").innerHTML = appState.friends.map((n, i) =>
-        `<input class="field-input" value="${n}" placeholder="Friend ${i + 1}" oninput="updateFriendName(${i}, this.value)" />`
-      ).join("");
-      const sel = document.getElementById("expPayer");
-      sel.innerHTML = appState.friends.map((n, i) => `<option value="${i}">${n}</option>`).join("");
-    }
-    function updateFriendName(i, val) {
-      appState.friends[i] = val.trim() || `Friend ${i + 1}`;
-      safeSaveState();
-      const sel = document.getElementById("expPayer");
-      if (sel.options[i]) sel.options[i].textContent = appState.friends[i];
-      renderExpenses();
-    }
-    function addExpense() {
-      const desc = document.getElementById("expDesc").value.trim();
-      const amt = parseFloat(document.getElementById("expAmt").value);
-      const payer = parseInt(document.getElementById("expPayer").value, 10) || 0;
-      if (!desc || !amt || amt <= 0) return;
-      appState.expenses.push({ id: Date.now(), desc, amt, payer });
-      document.getElementById("expDesc").value = "";
-      document.getElementById("expAmt").value = "";
-      safeSaveState();
-      renderExpenses();
-      showToast("Expense logged!");
-    }
-    function removeExpense(id) {
-      appState.expenses = appState.expenses.filter(e => e.id !== id);
-      safeSaveState();
-      renderExpenses();
-    }
-    function renderExpenses() {
-      const total = appState.expenses.reduce((s, e) => s + e.amt, 0);
-      const share = total / 5;
-      const paid = [0, 0, 0, 0, 0];
-      appState.expenses.forEach(e => { if (paid[e.payer] !== undefined) paid[e.payer] += e.amt; });
-
-      document.getElementById("expenseSummary").innerHTML = `
-        <strong>Total Logged:</strong> ${fmtINR(total)} &nbsp;|&nbsp; <strong>Equal Share (÷5):</strong> ${fmtINR(share)}<br/>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-          ${appState.friends.map((n, i) => {
-            const bal = paid[i] - share;
-            const cls = bal >= 0 ? "badge-emerald" : "badge-rose";
-            return `<span class="badge ${cls}">${n}: ${bal >= 0 ? "gets" : "owes"} ${fmtINR(Math.abs(bal))}</span>`;
-          }).join("")}
-        </div>`;
-
-      document.getElementById("expenseList").innerHTML = appState.expenses.map(e => `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:var(--bg-elevated); border:1px solid var(--border); font-size:0.84rem;">
-          <span><strong>${e.desc}</strong> <span style="color:var(--text-muted);">(${appState.friends[e.payer] || "Friend"})</span></span>
-          <span style="display:flex; align-items:center; gap:8px;">
-            <strong style="font-family:var(--font-mono); color:#6ee7b7;">${fmtINR(e.amt)}</strong>
-            <button class="btn-danger" onclick="removeExpense(${e.id})">✕</button>
-          </span>
-        </div>`).join("");
-    }
-
-    function copySyncCode() {
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
-      const ta = document.createElement("textarea");
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast("WhatsApp Sync Code copied!"); }
-      catch (e) { prompt("Copy this sync code:", code); }
-      document.body.removeChild(ta);
-    }
-    function importSyncCode() {
-      const code = prompt("Paste WhatsApp Sync Code from your group:");
-      if (!code) return;
-      try {
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-        if (parsed && typeof parsed === "object") {
-          appState = Object.assign(safeLoadState(), parsed);
-          safeSaveState();
-          renderPlaces(); renderFriendsInputs(); renderExpenses(); renderTolls(); renderChecklist(); loadDocsAndVouchers();
-          showToast("Group state synced!");
+      var itinerary = [
+        {
+          day: 1, pill: 'Day 1 (Dec 24)', date: 'Thu, Dec 24, 2026', title: 'Hyderabad → Srirangam → Madurai', meta: '~1,020 km',
+          cutoffs: ['Srirangam 5:30 PM break'],
+          stops: [
+            { t: '2:00 AM', name: 'Rollout from Hyderabad (NH44)', note: '3-hour driver rotation; highway pace south toward Salem.', q: 'Hyderabad NH44 South' },
+            { t: '8:00 AM – 8:40 AM', name: 'Highway Breakfast Break', note: 'Clean plaza breakfast & diesel check along Anantapur / Krishnagiri stretch.', q: 'Highway breakfast NH44 Anantapur' },
+            { t: '12:30 PM – 1:15 PM', name: 'Lunch near Salem', note: 'Early lunch before turning off NH44 past Namakkal.', q: 'Salem highway restaurant' },
+            { t: '2:00 PM – 3:45 PM', name: 'Namakkal → Srirangam', note: '~80 km off NH44 via state highway into Srirangam.', q: 'Namakkal to Srirangam' },
+            { t: '3:45 PM – 5:30 PM', name: 'Sri Ranganathaswamy Temple, Srirangam', note: 'Vaikunta Ekadasi — Irappatthu Day 5, Moolavar Muthangi seva, Sorga Vasal open 1:00 PM–8:00 PM. Darshan windows: 6–9 AM, 1–5:30 PM, 6:30–8 PM. Strict traditional dress; electronics in Nanmukhan Gopuram cloakroom; paid quick lanes ₹50–₹250.', q: 'Sri Ranganathaswamy Temple Srirangam', risk: true },
+            { t: '5:45 PM – 8:45 PM', name: 'Srirangam → Madurai', note: '~140 km drive down the Trichy–Madurai highway.', q: 'Srirangam to Madurai' },
+            { t: '9:00 PM onwards', name: 'Hotel Check-In & Dinner (Madurai)', note: 'Meenakshi Amman Temple shifted to Day 2 morning at 5:00 AM.', q: 'Hotels near Meenakshi Temple Madurai' }
+          ]
+        },
+        {
+          day: 2, pill: 'Day 2 (Dec 25)', date: 'Fri, Dec 25, 2026', title: 'Madurai → Rameswaram', meta: '~175 km',
+          cutoffs: ['Dhanushkodi 5:00 PM checkpost'],
+          stops: [
+            { t: '5:00 AM – 6:45 AM', name: 'Meenakshi Amman Temple', note: 'Early darshan; phones/cameras at gate deposit; modest traditional dress required.', q: 'Meenakshi Amman Temple Madurai' },
+            { t: '6:45 AM – 7:30 AM', name: 'Breakfast & Check-Out', note: 'Keep dry traditional clothes & towels in cabin for 22-theertham bath.', q: 'Madurai' },
+            { t: '7:30 AM – 10:45 AM', name: 'New Pamban Bridge', note: '2.07 km vertical-lift railway bridge viewing from permitted bays.', q: 'New Pamban Bridge Rameswaram' },
+            { t: '11:00 AM – 12:00 PM', name: 'Dr. A.P.J. Abdul Kalam Memorial', note: '9:00 AM–5:00 PM, free entry.', q: 'APJ Abdul Kalam Memorial Rameswaram' },
+            { t: '12:15 PM – 1:15 PM', name: 'Rameswaram Hotel Check-In & Lunch', note: 'Relax during Ramanathaswamy 1:00–3:00 PM closure.', q: 'Hotels in Rameswaram' },
+            { t: '1:30 PM – 4:15 PM', name: 'Dhanushkodi & Arichal Munai', note: 'Depart back by 3:35 PM; checkpost cutoff ~5:00 PM, sunset 6:00 PM; optional Kothandaramaswamy Temple.', q: 'Arichal Munai Dhanushkodi', risk: true },
+            { t: '4:30 PM – 7:30 PM', name: 'Agni Theertham, 22 Theerthams & Ramanathaswamy Temple', note: '₹25 theertham ticket; switch to dry traditional attire after Kodi Theertham; Sayaratchai pooja ~6 PM; switched-off phones permitted under Oct 2026 policy (zero photos/video).', q: 'Ramanathaswamy Temple Rameswaram' },
+            { t: '7:45 PM onwards', name: 'Dinner & Early Sleep', note: 'Rest up for 6:00 AM Day 3 rollout.', q: 'Rameswaram' }
+          ]
+        },
+        {
+          day: 3, pill: 'Day 3 (Dec 26)', date: 'Sat, Dec 26, 2026', title: 'Rameswaram → Trivandrum → Padmanabhaswamy → Aazhimala', meta: '~380 km',
+          cutoffs: ['Padmanabhaswamy 6:15 / 7:20 PM'],
+          stops: [
+            { t: '6:00 AM', name: 'Check-Out & Depart Rameswaram', note: 'Skip 5:10 AM Spatika Linga slot to make Trivandrum cleanly.', q: 'Rameswaram to Thiruvananthapuram' },
+            { t: '8:00 AM – 8:35 AM', name: 'Breakfast past Ramanathapuram', note: 'Highway South Indian breakfast.', q: 'Ramanathapuram highway restaurant' },
+            { t: '10:20 AM – 10:40 AM', name: 'Tea / Diesel near Tirunelveli', note: 'Fuel check & driver stretch.', q: 'Tirunelveli diesel pump' },
+            { t: '12:15 PM – 1:00 PM', name: 'Lunch near Nagercoil', note: 'Aryaas / highway restaurant before Kerala border.', q: 'Hotel Aryaas Nagercoil' },
+            { t: '2:45 PM – 4:00 PM', name: 'Trivandrum Hotel Check-In & Prep', note: 'Change into mundu/dhoti or saree; leave phones, smartwatches, big bags & car remote key locked in room.', q: 'KTDC Grand Chaithram Thiruvananthapuram' },
+            { t: '4:10 PM – 5:30 PM', name: 'Sree Padmanabhaswamy Temple', note: 'Official evening slots: 4:30–6:15 PM & 6:45–7:20 PM; free general darshan; men mundu shirtless, women saree/mundu; verify spst.in/Timing.', q: 'Sree Padmanabhaswamy Temple Thiruvananthapuram', risk: true },
+            { t: '5:30 PM – 6:15 PM', name: 'Drive South to Aazhimala', note: '~19 km to Vizhinjam/Mulloor cliff (sunset 6:11 PM).', q: 'Aazhimala Shiva Temple Vizhinjam' },
+            { t: '6:15 PM – 7:30 PM', name: 'Aazhimala Shiva Temple & 58-ft Statue', note: 'Sat shrine 5–8 PM; trust cave/meditation pass ₹100/person (7 AM–7:30 PM); phone 0471 226 8422; ~₹20 statue base note.', q: 'Aazhimala Shiva Temple' },
+            { t: '7:30 PM onwards', name: 'Coastal Dinner & Return to Hotel', note: 'Dinner near Kovalam or Thiruvananthapuram city.', q: 'Kovalam dinner' }
+          ]
+        },
+        {
+          day: 4, pill: 'Day 4 (Dec 27)', date: 'Sun, Dec 27, 2026', title: 'Trivandrum → Varkala → Kappil → Pattaya Village → Alleppey', meta: '~145 km',
+          cutoffs: [],
+          stops: [
+            { t: '8:00 AM – 9:00 AM', name: 'Relaxed Breakfast & Check-Out', note: 'Unhurried morning start north along NH66.', q: 'Thiruvananthapuram' },
+            { t: '10:15 AM – 12:45 PM', name: 'Papanasam Beach & Varkala North Cliff', note: 'Lunch at Darjeeling Cafe / Abba Restaurant.', q: 'Varkala North Cliff' },
+            { t: '1:00 PM – 1:20 PM', name: 'Kappil Beach', note: 'Scenic sandbar photo stop.', q: 'Kappil Beach Kerala' },
+            { t: '1:35 PM – 3:00 PM', name: 'Pattaya Village Adventures (Nedungolam)', note: '60–90 min guided mangrove kayaking (~₹3,200 group); bring dry clothes & waterproof pouch.', q: 'Pattaya Village Adventures Nedungolam Kollam' },
+            { t: '3:00 PM – 4:45 PM', name: 'NH66 Drive to Alleppey & Check-In', note: 'Stay near Punnamada Finishing Point.', q: 'Punnamada Finishing Point Alleppey' },
+            { t: '5:00 PM – 7:30 PM', name: 'Alleppey 3-Hr Private Shikara Cruise', note: '~₹2,400 charter via Kainakary & Pulinkunnoo canals.', q: 'Alleppey Shikara Cruise Punnamada' },
+            { t: '7:45 PM – 9:00 PM', name: 'Dinner: Rajapuram Kayal Shaap / Halais', note: 'Kavalam toddy parlour (+91 93877 37366, free boat — non-alcoholic only for driver!) or Halais + Alappuzha Beach Pier.', q: 'Rajapuram Kayal Shaap Kavalam' }
+          ]
+        },
+        {
+          day: 5, pill: 'Day 5 (Dec 28)', date: 'Mon, Dec 28, 2026', title: 'Alleppey → Thekkady', meta: '~140 km',
+          cutoffs: ['Periyar Boat: report 1 hr prior'],
+          stops: [
+            { t: '8:30 AM – 12:30 PM', name: 'Scenic Hill Drive to Thekkady', note: 'Climb into Cardamom Hills; check-in & lunch.', q: 'Thekkady Kumily' },
+            { t: '12:45 PM – 3:30 PM', name: 'Periyar Lake Boat Safari', note: 'CUTOFF: Report 1 hour prior at Anavachal parking.', q: 'Periyar Boat Landing Thekkady', risk: true },
+            { t: '4:00 PM – 5:30 PM', name: 'Spice Plantation Tour', note: 'Walk through cardamom, pepper & clove gardens.', q: 'Spice Plantation Thekkady' },
+            { t: '6:00 PM – 7:30 PM', name: 'Kathakali / Kalaripayattu Show', note: 'Evening cultural show in Kumily & dinner.', q: 'Kadathanadan Kalari Centre Thekkady' }
+          ]
+        },
+        {
+          day: 6, pill: 'Day 6 (Dec 29)', date: 'Tue, Dec 29, 2026', title: 'Thekkady → Munnar → Top Station → Suryanelli Camp', meta: '~130 km',
+          cutoffs: ['Top Station hard 4:30 PM exit'],
+          stops: [
+            { t: '7:30 AM – 10:30 AM', name: 'Drive to Munnar & KDHP Tea Museum', note: 'Tea estate views & factory demo.', q: 'Tea Museum Munnar' },
+            { t: '11:30 AM – 3:00 PM', name: 'Mattupetty Dam, Echo Point & Kundala Lake', note: 'Reservoir viewpoints & pedal boats.', q: 'Mattupetty Dam Munnar' },
+            { t: '3:30 PM – 4:30 PM', name: 'Top Station', note: 'CUTOFF: Hard 4:30 PM exit before thick ghat fog rolls in.', q: 'Top Station Munnar', risk: true },
+            { t: '5:30 PM onwards', name: 'Suryanelli Alpine Campstay', note: 'Tents, campfire & dinner included.', q: 'Suryanelli Campstay Munnar' }
+          ]
+        },
+        {
+          day: 7, pill: 'Day 7 (Dec 30)', date: 'Wed, Dec 30, 2026', title: 'Kolukkumalai Sunrise → Eravikulam → Chinnar → Coimbatore', meta: '~190 km',
+          cutoffs: ['Chinnar 6:00 AM–6:00 PM (no stopping)'],
+          stops: [
+            { t: '4:30 AM – 8:00 AM', name: 'Kolukkumalai 4×4 Sunrise Jeep', note: 'Private 4×4 climb above the clouds + camp breakfast after.', q: 'Kolukkumalai Tea Estate Sunrise Point' },
+            { t: '9:30 AM – 12:00 PM', name: 'Eravikulam National Park', note: 'Original photo ID required; zero plastic/snacks allowed.', q: 'Eravikulam National Park Munnar' },
+            { t: '12:30 PM – 3:30 PM', name: 'Chinnar Wildlife Sanctuary Corridor', note: 'CUTOFF: Open 6 AM–6 PM only, zero stopping in core zone.', q: 'Chinnar Wildlife Sanctuary', risk: true },
+            { t: '5:30 PM – 8:30 PM', name: 'Adiyogi Shiva Statue (Isha Yoga) & Coimbatore Stay', note: 'Evening light show, dinner & hotel check-in.', q: 'Adiyogi Isha Yoga Center Coimbatore' }
+          ]
+        },
+        {
+          day: 8, pill: 'Day 8 (Dec 31)', date: 'Thu, Dec 31, 2026', title: 'Coimbatore → Salem → Hyderabad', meta: '~960 km',
+          cutoffs: [],
+          stops: [
+            { t: '5:00 AM', name: 'NH544 / NH44 Rollout', note: '3-hour driver rotations with planned highway meal stops.', q: 'Coimbatore to Hyderabad NH44' },
+            { t: '8:00 PM', name: 'Arrive Hyderabad', note: 'Complete ~3,475 km New Year’s Eve loop safely!', q: 'Hyderabad' }
+          ]
         }
-      } catch (e) {
-        showToast("Invalid sync code.");
-      }
-    }
+      ];
 
-    /* ==========================================================================
-       10. DRIVER TIMER, DOCS, VOUCHERS & CHECKLIST
-       ========================================================================== */
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 600);
-      } catch (e) {}
-    }
-    function updateTimerDisplay() {
-      const h = Math.floor(driverSecondsLeft / 3600);
-      const m = Math.floor((driverSecondsLeft % 3600) / 60);
-      const s = driverSecondsLeft % 60;
-      document.getElementById("driverTimerDisplay").textContent =
-        `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-    function startDriverTimer() {
-      if (driverTimerId) return;
-      document.getElementById("timerStatus").textContent = "Shift Active — Drive Safe";
-      driverTimerId = setInterval(() => {
-        if (driverSecondsLeft > 0) {
-          driverSecondsLeft--;
-          updateTimerDisplay();
-        } else {
-          pauseDriverTimer();
-          document.getElementById("timerStatus").textContent = "SWAP DRIVERS NOW!";
-          playChime();
-          showToast("⏰ 3 hours done — time to swap drivers!");
+      var places = [
+        { id: 'p1', name: 'Sri Ranganathaswamy Temple', loc: 'Srirangam', cat: 'Temples', day: 'D1', time: '1–5:30 PM & 6:30–8 PM', fee: 'Free / ₹50–₹250 quick', rule: 'Strict traditional dress; cloakroom electronics', q: 'Sri Ranganathaswamy Temple Srirangam' },
+        { id: 'p2', name: 'Sorga Vasal (Paramapada Vasal)', loc: 'Srirangam', cat: 'Temples', day: 'D1', time: '1:00 PM–8:00 PM (Irappatthu Day 5)', fee: 'Incl. in temple', rule: 'Vaikunta Ekadasi festival week', q: 'Paramapada Vasal Srirangam' },
+        { id: 'p3', name: 'Meenakshi Amman Temple', loc: 'Madurai', cat: 'Temples', day: 'D2', time: '5:00 AM–12:30 PM', fee: 'Free / ₹50–₹100', rule: 'No phones/cameras; modest dress', q: 'Meenakshi Amman Temple Madurai' },
+        { id: 'p4', name: 'New Pamban Bridge', loc: 'Rameswaram', cat: 'Hills & Viewpoints', day: 'D2', time: 'Daylight', fee: 'Free', rule: 'Permitted viewing bays only', q: 'New Pamban Bridge Rameswaram' },
+        { id: 'p5', name: 'Dr. A.P.J. Abdul Kalam Memorial', loc: 'Rameswaram', cat: 'Culture & Food', day: 'D2', time: '9 AM–5 PM', fee: 'Free', rule: 'Gate phone rules apply', q: 'APJ Abdul Kalam Memorial Rameswaram' },
+        { id: 'p6', name: 'Dhanushkodi & Arichal Munai', loc: 'Rameswaram', cat: 'Beaches & Water', day: 'D2', time: '6 AM–5 PM', fee: '~₹20 vehicle fee', rule: 'Checkpost cutoff ~5 PM', q: 'Arichal Munai Dhanushkodi' },
+        { id: 'p7', name: 'Kothandaramaswamy Temple', loc: 'Rameswaram', cat: 'Temples', day: 'D2', time: 'Daytime', fee: 'Free', rule: 'Optional en route stop', q: 'Kothandaramaswamy Temple Dhanushkodi' },
+        { id: 'p8', name: 'Ramanathaswamy Temple & 22 Theerthams', loc: 'Rameswaram', cat: 'Temples', day: 'D2', time: '3–9 PM (closed 1–3 PM)', fee: '₹25 theertham', rule: 'Dry traditional clothes for sanctum', q: 'Ramanathaswamy Temple Rameswaram' },
+        { id: 'p9', name: 'Sree Padmanabhaswamy Temple', loc: 'Trivandrum & Aazhimala', cat: 'Temples', day: 'D3', time: '4:30–6:15 & 6:45–7:20 PM', fee: 'Free', rule: 'Mundu shirtless / saree; no smart keys or phones', q: 'Sree Padmanabhaswamy Temple Thiruvananthapuram' },
+        { id: 'p10', name: 'Aazhimala Shiva Temple & 58-ft Statue', loc: 'Trivandrum & Aazhimala', cat: 'Temples', day: 'D3', time: 'Sat 5–8 PM (Cave 7 AM–7:30 PM)', fee: 'Free (Cave ₹100 / ~₹20 base)', rule: 'Steep final road; phone 0471 226 8422', q: 'Aazhimala Shiva Temple Vizhinjam' },
+        { id: 'p11', name: 'Papanasam Beach', loc: 'Varkala & Pattaya', cat: 'Beaches & Water', day: 'D4', time: 'Open all day', fee: 'Free', rule: 'Casual beachwear', q: 'Papanasam Beach Varkala' },
+        { id: 'p12', name: 'Varkala North Cliff', loc: 'Varkala & Pattaya', cat: 'Hills & Viewpoints', day: 'D4', time: 'Open all day', fee: 'Free', rule: 'Cliffside lunch at Darjeeling Cafe', q: 'Varkala North Cliff' },
+        { id: 'p13', name: 'Kappil Beach', loc: 'Varkala & Pattaya', cat: 'Beaches & Water', day: 'D4', time: 'Open all day', fee: 'Free', rule: 'Sandbar photo stop', q: 'Kappil Beach Kerala' },
+        { id: 'p14', name: 'Pattaya Village Adventures', loc: 'Varkala & Pattaya', cat: 'Beaches & Water', day: 'D4', time: '60–90 min kayak', fee: '~₹3,200 group', rule: 'Bring dry clothes & waterproof pouch', q: 'Pattaya Village Adventures Nedungolam Kollam' },
+        { id: 'p15', name: 'Alleppey 3-Hr Shikara Cruise', loc: 'Alleppey', cat: 'Beaches & Water', day: 'D4', time: '5:00–7:30 PM', fee: '~₹2,400 charter', rule: 'Kainakary & Pulinkunnoo canals', q: 'Punnamada Finishing Point Alleppey' },
+        { id: 'p16', name: 'Rajapuram Kayal Shaap', loc: 'Alleppey', cat: 'Culture & Food', day: 'D4', time: '9 AM–9 PM', fee: 'À la carte', rule: 'Free boat; driver strictly non-alcoholic', q: 'Rajapuram Kayal Shaap Kavalam' },
+        { id: 'p17', name: 'Alappuzha Beach Pier', loc: 'Alleppey', cat: 'Beaches & Water', day: 'D4', time: 'Evening', fee: 'Free', rule: 'Post-dinner sea breeze walk', q: 'Alappuzha Beach Pier' },
+        { id: 'p18', name: 'Periyar Lake Boat Safari', loc: 'Thekkady', cat: 'Wildlife & Nature', day: 'D5', time: 'Afternoon slot', fee: '~₹2,000 group', rule: 'Report 1 hr prior at Anavachal parking', q: 'Periyar Boat Landing Thekkady' },
+        { id: 'p19', name: 'Thekkady Spice Plantation', loc: 'Thekkady', cat: 'Wildlife & Nature', day: 'D5', time: 'Afternoon', fee: '~₹150/pp', rule: 'Guided cardamom/pepper walk', q: 'Spice Plantation Thekkady' },
+        { id: 'p20', name: 'Kathakali / Kalaripayattu Show', loc: 'Thekkady', cat: 'Culture & Food', day: 'D5', time: '6:00 PM', fee: '~₹300/pp', rule: 'Arrive 20 min early', q: 'Kadathanadan Kalari Centre Thekkady' },
+        { id: 'p21', name: 'KDHP Tea Museum', loc: 'Munnar', cat: 'Culture & Food', day: 'D6', time: '9 AM–4 PM', fee: '~₹125/pp', rule: 'Closed Mondays (visit Tuesday)', q: 'Tea Museum Munnar' },
+        { id: 'p22', name: 'Mattupetty Dam', loc: 'Munnar', cat: 'Hills & Viewpoints', day: 'D6', time: 'Daytime', fee: 'Nominal', rule: 'Reservoir viewpoint', q: 'Mattupetty Dam Munnar' },
+        { id: 'p23', name: 'Echo Point', loc: 'Munnar', cat: 'Hills & Viewpoints', day: 'D6', time: 'Daytime', fee: 'Free', rule: 'Quick scenic stop', q: 'Echo Point Munnar' },
+        { id: 'p24', name: 'Kundala Lake', loc: 'Munnar', cat: 'Beaches & Water', day: 'D6', time: 'Daytime', fee: 'Nominal', rule: 'Pedal boats optional', q: 'Kundala Lake Munnar' },
+        { id: 'p25', name: 'Top Station', loc: 'Munnar', cat: 'Hills & Viewpoints', day: 'D6', time: 'Hard exit 4:30 PM', fee: 'Nominal', rule: 'Leave before thick ghat fog', q: 'Top Station Munnar' },
+        { id: 'p26', name: 'Suryanelli Camp & Kolukkumalai 4×4', loc: 'Suryanelli & Kolukkumalai', cat: 'Hills & Viewpoints', day: 'D6/D7', time: '4:30 AM Jeep', fee: '₹8,200 pkg', rule: 'Heavy warm layers required', q: 'Kolukkumalai Tea Estate Sunrise Point' },
+        { id: 'p27', name: 'Eravikulam National Park', loc: 'Munnar', cat: 'Wildlife & Nature', day: 'D7', time: 'Morning slot', fee: '~₹1,000 group', rule: 'Original Photo ID; zero plastic/snacks', q: 'Eravikulam National Park Munnar' },
+        { id: 'p28', name: 'Adiyogi Shiva Statue (Isha Yoga)', loc: 'Coimbatore', cat: 'Temples', day: 'D7', time: 'Evening light show', fee: 'Free', rule: 'Modest attire; calm evening show', q: 'Adiyogi Isha Yoga Center Coimbatore' }
+      ];
+
+      var stays = [
+        { cat: 'Hotels & Camp', title: 'Madurai Hotel (Night 1 • Dec 24)', meta: '2 rooms w/ EcoSport parking', note: 'Late check-in ~9 PM after Srirangam; near Meenakshi Temple for 5 AM Day 2.', q: 'Hotels near Meenakshi Temple Madurai with parking' },
+        { cat: 'Hotels & Camp', title: 'Rameswaram Hotel (Night 2 • Dec 25)', meta: '2 rooms w/ EcoSport parking', note: 'Check out 6:00 AM on Day 3.', q: 'Hotels in Rameswaram with parking' },
+        { cat: 'Hotels & Camp', title: 'Trivandrum Hotel (Night 3 • Dec 26)', meta: 'KTDC Grand Chaithram / Ariya Nivaas', note: 'Leave electronics & car remote key in room for Padmanabhaswamy.', q: 'KTDC Grand Chaithram Thiruvananthapuram' },
+        { cat: 'Hotels & Camp', title: 'Alleppey Hotel (Night 4 • Dec 27)', meta: 'Near Punnamada Finishing Point', note: 'Quick jetty access for 5:00 PM Shikara.', q: 'Punnamada Finishing Point hotels Alleppey' },
+        { cat: 'Hotels & Camp', title: 'Thekkady Hotel (Night 5 • Dec 28)', meta: '2 rooms w/ EcoSport parking', note: 'Near Kumily & Anavachal parking.', q: 'Hotels in Thekkady Kumily with parking' },
+        { cat: 'Hotels & Camp', title: 'Suryanelli Alpine Camp (Night 6 • Dec 29)', meta: 'Tents + campfire + dinner + 4×4 jeep (~₹8,200)', note: '4:30 AM Kolukkumalai sunrise departure.', q: 'Suryanelli Campstay Munnar' },
+        { cat: 'Hotels & Camp', title: 'Coimbatore Hotel (Night 7 • Dec 30)', meta: '2 rooms w/ EcoSport parking', note: '5:00 AM exit onto NH544/NH44 on Dec 31.', q: 'Hotels in Coimbatore with parking' },
+        { cat: 'Food & Toddy Shops', title: 'Rajapuram Kayal Shaap (Kavalam)', meta: 'Free crossing boat • 9 AM–9 PM', note: 'Waterfront toddy parlour & karimeen specials. Non-alcoholic only for driver!', q: 'Rajapuram Kayal Shaap Kavalam', tel: '+919387737366' },
+        { cat: 'Food & Toddy Shops', title: 'Halais Restaurant (Alleppey)', meta: 'Day 4 Dinner', note: 'Karimeen Pollichathu, Appam & Duck Roast.', q: 'Halais Restaurant Alleppey' },
+        { cat: 'Food & Toddy Shops', title: 'Darjeeling Cafe / Abba (Varkala)', meta: 'Day 4 Lunch', note: 'Cliffside seafood overlooking Papanasam Beach.', q: 'Darjeeling Cafe Varkala' },
+        { cat: 'Highway Stops', title: 'Murugan Idli / Aryaas (TN Highways)', meta: 'Days 1–3 & 8', note: 'Clean restrooms, filter coffee & South Indian meals.', q: 'Hotel Aryaas Nagercoil' }
+      ];
+
+      var packItems = [
+        'Dry traditional clothes & towels in cabin bag (Rameswaram 22 theerthams)',
+        'Mundu / dhoti & sarees (Srirangam & Sree Padmanabhaswamy)',
+        'Original photo IDs (required for Eravikulam National Park)',
+        'Rain & fog warm layers + gloves (Top Station & Kolukkumalai 4:30 AM)',
+        'Waterproof phone pouch & quick-dry clothes (Pattaya Village kayaking)',
+        'Portable tyre inflator & puncture kit (Ford EcoSport)',
+        'Dashcam & dual USB fast charger',
+        'Spare cash change (₹20 checkpost, ₹25 theertham, temple lockers)',
+        'Power banks (20,000 mAh) for ghat stretches',
+        'Motion-sickness tablets & basic first-aid kit'
+      ];
+
+      function project(lat, lon) {
+        var x = 32 + ((lon - 75.0) / (80.5 - 75.0)) * (360 - 64);
+        var y = 24 + ((18.2 - lat) / (18.2 - 7.8)) * (310 - 48);
+        return { x: Math.max(14, Math.min(346, x)), y: Math.max(14, Math.min(296, y)) };
+      }
+
+      function haversine(aLat, aLon, bLat, bLon) {
+        var R = 6371, d = Math.PI / 180;
+        var dl = (bLat - aLat) * d, dn = (bLon - aLon) * d;
+        var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(aLat * d) * Math.cos(bLat * d) * Math.sin(dn / 2) * Math.sin(dn / 2);
+        return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      }
+
+      function renderMap() {
+        var pts = mapNodes.concat([mapNodes[0]]).map(function (n) {
+          var p = project(n.lat, n.lon);
+          return p.x.toFixed(1) + ',' + p.y.toFixed(1);
+        }).join(' ');
+        $('routeLine').setAttribute('points', pts);
+        $('mapNodes').innerHTML = mapNodes.map(function (n) {
+          var p = project(n.lat, n.lon);
+          var col = n.id === 'hyd' ? '#fbbf24' : '#34d399';
+          return '<g class="map-node" data-action="map-node" data-arg="' + n.loc + '">' +
+            '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="transparent"/>' +
+            '<circle class="core" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="' + col + '" stroke="#06281f" stroke-width="1.5"/>' +
+            '<text class="map-lbl" x="' + (p.x + n.dx).toFixed(1) + '" y="' + (p.y + n.dy).toFixed(1) + '" fill="#ecfdf5" font-size="8.4" font-weight="700" text-anchor="' + n.anchor + '">' + n.name + '</text></g>';
+        }).join('');
+        $('pinSel').innerHTML = '<option value="">Pin Current Spot...</option>' + mapNodes.map(function (n) {
+          return '<option value="' + n.id + '">' + n.name + ' (' + n.tag + ')</option>';
+        }).join('');
+      }
+
+      function showMarker(lat, lon, acc, spd, status, warn) {
+        var p = project(lat, lon);
+        $('youMarker').style.display = 'block';
+        $('youPulse').setAttribute('cx', p.x); $('youPulse').setAttribute('cy', p.y);
+        $('youDot').setAttribute('cx', p.x); $('youDot').setAttribute('cy', p.y);
+        var tx = Math.max(4, Math.min(302, p.x - 27)), ty = Math.max(4, Math.min(290, p.y - 24));
+        $('youBg').setAttribute('x', tx); $('youBg').setAttribute('y', ty);
+        $('youTxt').setAttribute('x', tx + 27); $('youTxt').setAttribute('y', ty + 11);
+
+        var best = mapNodes[0], bestD = Infinity;
+        mapNodes.forEach(function (n) {
+          var dist = haversine(lat, lon, n.lat, n.lon);
+          if (dist < bestD) { bestD = dist; best = n; }
+        });
+        $('hudStatus').textContent = status;
+        $('hudAcc').textContent = acc != null ? '±' + Math.round(acc) + ' m' : '--';
+        $('hudSpeed').textContent = Math.round(spd || 0) + ' km/h';
+        $('hudCoords').textContent = lat.toFixed(3) + ', ' + lon.toFixed(3);
+        $('hudNearest').textContent = best.name + ' (' + bestD.toFixed(1) + ' km)';
+        var w = $('hudWarn');
+        if (warn) { w.style.display = 'block'; w.textContent = warn; } else { w.style.display = 'none'; }
+      }
+
+      function stopDemo() {
+        if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+        $('demoBtn').classList.remove('active');
+        $('demoBtn').textContent = '▶ Demo Drive';
+        $('progressLine').setAttribute('points', '');
+      }
+      function stopGps() {
+        if (gpsWatch !== null && navigator.geolocation) {
+          try { navigator.geolocation.clearWatch(gpsWatch); } catch (e) {}
+          gpsWatch = null;
         }
-      }, 1000);
-    }
-    function pauseDriverTimer() {
-      if (driverTimerId) { clearInterval(driverTimerId); driverTimerId = null; }
-      document.getElementById("timerStatus").textContent = "Paused";
-    }
-    function resetDriverTimer() {
-      pauseDriverTimer();
-      driverSecondsLeft = 3 * 3600;
-      updateTimerDisplay();
-      document.getElementById("timerStatus").textContent = "Ready for 3-Hour Shift";
-    }
-
-    function saveDocs() {
-      appState.docs = {
-        reg: document.getElementById("docReg").value,
-        puc: document.getElementById("docPuc").value,
-        ins: document.getElementById("docIns").value,
-        blood: document.getElementById("docBlood").value
-      };
-      safeSaveState();
-    }
-    function saveVouchers() {
-      appState.vouchers = {
-        erav: document.getElementById("vErav").value,
-        periyar: document.getElementById("vPeriyar").value,
-        surya: document.getElementById("vSurya").value,
-        hotels: document.getElementById("vHotels").value
-      };
-      safeSaveState();
-    }
-    function loadDocsAndVouchers() {
-      const d = appState.docs || {}, v = appState.vouchers || {};
-      document.getElementById("docReg").value = d.reg || "";
-      document.getElementById("docPuc").value = d.puc || "";
-      document.getElementById("docIns").value = d.ins || "";
-      document.getElementById("docBlood").value = d.blood || "";
-      document.getElementById("vErav").value = v.erav || "";
-      document.getElementById("vPeriyar").value = v.periyar || "";
-      document.getElementById("vSurya").value = v.surya || "";
-      document.getElementById("vHotels").value = v.hotels || "";
-    }
-
-    function renderChecklist() {
-      const done = checklistMaster.filter(i => appState.checklist[i.id]).length;
-      document.getElementById("chkCounter").textContent = `${done} / ${checklistMaster.length} Done`;
-      document.getElementById("chkProgress").style.width = `${Math.round((done / checklistMaster.length) * 100)}%`;
-      document.getElementById("checklistItems").innerHTML = checklistMaster.map(i => {
-        const checked = !!appState.checklist[i.id];
-        return `
-          <label class="chk-item ${checked ? "done" : ""}">
-            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${i.id}')" />
-            <span>${i.text}</span>
-          </label>`;
-      }).join("");
-    }
-    function toggleCheck(id) {
-      appState.checklist[id] = !appState.checklist[id];
-      safeSaveState();
-      renderChecklist();
-    }
-
-    /* ==========================================================================
-       11. TABS, COUNTDOWN, SHARE & INIT
-       ========================================================================== */
-    function switchTab(name) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${name}`));
-    }
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = TRIP_START_MS - now;
-      const el = document.getElementById("countdownDisplay");
-      if (diff <= 0) {
-        el.textContent = "Trip Underway! Drive Safe 🚙";
-        return;
+        $('gpsBtn').classList.remove('active');
+        $('gpsBtn').textContent = '📍 Track Live GPS';
       }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      el.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
-    }
 
-    function shareWhatsApp() {
-      const msg = [
-        "🚙 *Tamilnadu and Kerala Trip*",
-        "Dec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | 8D / 7N | ~3,450 km",
-        "5 Adult Friends • Ford EcoSport Diesel (16 km/L)",
-        "Est. Budget: ₹1,06,632 total (~₹21,326/person)",
-        "Route: Hyderabad → Srirangam → Madurai → Rameswaram → Padmanabhaswamy & Aazhimala → Varkala & Pattaya Village → Alleppey → Thekkady → Munnar & Kolukkumalai → Coimbatore → Hyderabad",
-        "Open Live Trip Hub: " + window.location.href
-      ].join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    }
+      function toggleGps() {
+        stopDemo();
+        if (gpsWatch !== null) { stopGps(); $('hudStatus').textContent = 'Stopped'; return; }
+        if (!navigator.geolocation) {
+          showMarker(17.38, 78.48, null, 0, 'Unavailable', 'Browser lacks Geolocation. Use Demo Drive or Pin Spot.');
+          return;
+        }
+        $('gpsBtn').classList.add('active');
+        $('gpsBtn').textContent = '⏹ Stop GPS';
+        $('hudStatus').textContent = 'Locating...';
+        var ok = function (pos) {
+          var c = pos.coords;
+          showMarker(c.latitude, c.longitude, c.accuracy, c.speed ? c.speed * 3.6 : 0, 'Live GPS', '');
+        };
+        var fail = function () {
+          stopGps();
+          $('hudStatus').textContent = 'Blocked';
+          var w = $('hudWarn');
+          w.style.display = 'block';
+          w.textContent = 'Location blocked (preview iframe or file://). Open your https:// GitHub Pages link or use Demo Drive / Pin Spot.';
+        };
+        try {
+          navigator.geolocation.getCurrentPosition(ok, function () {}, { enableHighAccuracy: false, timeout: 5000 });
+          gpsWatch = navigator.geolocation.watchPosition(ok, fail, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+        } catch (e) { fail(); }
+      }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-      renderTelemetryMap();
-      renderDayPills();
-      renderItinerary();
-      renderPlaces();
-      renderStays();
-      recalcBudget();
-      renderTolls();
-      renderFriendsInputs();
-      renderExpenses();
-      loadDocsAndVouchers();
-      renderChecklist();
-      updateTimerDisplay();
-    });
+      function toggleDemo() {
+        stopGps();
+        if (demoTimer) { stopDemo(); return; }
+        $('demoBtn').classList.add('active');
+        $('demoBtn').textContent = '⏹ Stop Demo';
+        var path = mapNodes.concat([mapNodes[0]]);
+        var tick = function () {
+          var idx = demoStep % (path.length - 1);
+          var a = path[idx], b = path[idx + 1];
+          var prog = path.slice(0, idx + 2).map(function (n) { var p = project(n.lat, n.lon); return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+          $('progressLine').setAttribute('points', prog);
+          showMarker((a.lat + b.lat) / 2, (a.lon + b.lon) / 2, 10, 68, 'Demo Drive', a.name + ' → ' + b.name);
+          demoStep++;
+        };
+        tick();
+        demoTimer = setInterval(tick, 1800);
+      }
+
+      function shiftTimeStr(s, mins) {
+        if (!mins) return s;
+        return s.replace(/(\d{1,2}):(\d{2})\s*(AM|PM)/gi, function (m, hh, mm, ap) {
+          var h = parseInt(hh, 10) % 12 + (ap.toUpperCase() === 'PM' ? 12 : 0);
+          var tot = ((h * 60 + parseInt(mm, 10) + mins) % 1440 + 1440) % 1440;
+          var nh = Math.floor(tot / 60), nm = tot % 60;
+          return ((nh % 12) || 12) + ':' + String(nm).padStart(2, '0') + ' ' + (nh >= 12 ? 'PM' : 'AM');
+        });
+      }
+
+      function renderDays() {
+        $('dayPills').innerHTML = '<button class="pill ' + (dayFilter === 'all' ? 'active' : '') + '" data-action="day" data-arg="all">All Days</button>' +
+          itinerary.map(function (d) {
+            return '<button class="pill ' + (dayFilter === String(d.day) ? 'active' : '') + '" data-action="day" data-arg="' + d.day + '">' + d.pill + '</button>';
+          }).join('');
+        $('itinStat').textContent = dayFilter === 'all' ? 'Showing All 8 Days' : 'Showing Day ' + dayFilter;
+      }
+
+      function renderItin() {
+        var q = ($('itinSearch').value || '').trim().toLowerCase();
+        var list = dayFilter === 'all' ? itinerary : itinerary.filter(function (d) { return String(d.day) === dayFilter; });
+        var html = list.map(function (d) {
+          var st = d.stops.filter(function (s) { return !q || (s.name + ' ' + s.note + ' ' + s.t).toLowerCase().indexOf(q) !== -1; });
+          if (q && !st.length) return '';
+          var badges = d.cutoffs.map(function (c) { return '<span class="badge b-amber">⚠ ' + c + '</span>'; }).join('');
+          if (delayMins > 0 && d.cutoffs.length) badges += ' <span class="badge b-rose">⏱ +' + delayMins + 'm risk on cutoff!</span>';
+          return '<article class="card">' +
+            '<div class="day-head"><div><div class="day-kicker">Day ' + d.day + ' • ' + d.date + '</div><div class="day-title">' + d.title + '</div></div><div class="day-meta">' + d.meta + '</div></div>' +
+            (badges ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' + badges + '</div>' : '') +
+            '<div class="road-row">' +
+              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('diesel pump near me') + '">⛽ Diesel</a>' +
+              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('clean restroom highway restaurant near me') + '">🚻 Restroom</a>' +
+              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('tyre puncture shop near me') + '">🛞 Puncture</a>' +
+              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('24 hour pharmacy near me') + '">🏥 Pharmacy</a>' +
+            '</div>' +
+            '<div class="stops">' + st.map(function (s) {
+              var riskTag = (delayMins > 0 && s.risk) ? ' <span class="badge b-rose">Cutoff Risk</span>' : '';
+              return '<div class="stop"><div class="stop-time">' + shiftTimeStr(s.t, delayMins) + '</div><div><div class="stop-title">' + s.name + riskTag + '</div><div class="stop-note">' + s.note + '</div><a class="stop-link" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Navigate in Google Maps →</a></div></div>';
+            }).join('') + '</div></article>';
+        }).join('');
+        $('itinList').innerHTML = html || '<div class="card" style="text-align:center;color:var(--muted);">No matching stops.</div>';
+      }
+
+      var locs = ['All Locations', 'Srirangam', 'Madurai', 'Rameswaram', 'Trivandrum & Aazhimala', 'Varkala & Pattaya', 'Alleppey', 'Thekkady', 'Munnar', 'Suryanelli & Kolukkumalai', 'Coimbatore'];
+      var cats = ['All', 'Temples', 'Hills & Viewpoints', 'Beaches & Water', 'Wildlife & Nature', 'Culture & Food'];
+
+      function renderPlaces() {
+        $('placesTabCnt').textContent = places.length;
+        $('locPills').innerHTML = locs.map(function (l) {
+          var c = l === 'All Locations' ? places.length : places.filter(function (p) { return p.loc === l; }).length;
+          return '<button class="pill ' + (locFilter === l ? 'active' : '') + '" data-action="loc" data-arg="' + l + '">' + l + ' (' + c + ')</button>';
+        }).join('');
+        $('catPills').innerHTML = cats.map(function (c) {
+          return '<button class="pill cat ' + (catFilter === c ? 'active' : '') + '" data-action="cat" data-arg="' + c + '">' + c + '</button>';
+        }).join('');
+        var q = ($('placeSearch').value || '').trim().toLowerCase();
+        var filtered = places.filter(function (p) {
+          return (locFilter === 'All Locations' || p.loc === locFilter) &&
+                 (catFilter === 'All' || p.cat === catFilter) &&
+                 (!q || (p.name + p.loc + p.cat + p.time + p.fee + p.rule).toLowerCase().indexOf(q) !== -1);
+        });
+        var vis = places.filter(function (p) { return !!state.visited[p.id]; }).length;
+        $('visitedStat').textContent = 'Visited: ' + vis + ' / ' + places.length;
+        $('placesGrid').innerHTML = filtered.map(function (p) {
+          var d = !!state.visited[p.id];
+          return '<div class="item-card ' + (d ? 'done' : '') + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div><span class="badge b-cyan">' + p.day + ' • ' + p.loc + '</span><h3 style="font-size:0.95rem;margin-top:5px;">' + p.name + '</h3></div>' +
+              '<label class="chk-pill"><input type="checkbox" ' + (d ? 'checked' : '') + ' data-change="vis" data-arg="' + p.id + '" /> ' + (d ? 'Done' : 'Visit') + '</label>' +
+            '</div>' +
+            '<div style="font-size:0.8rem;color:var(--muted);line-height:1.45;">' +
+              '<div><strong>🕒</strong> ' + p.time + '</div><div><strong>🎟️</strong> ' + p.fee + '</div><div style="color:var(--amber);"><strong>⚠</strong> ' + p.rule + '</div>' +
+            '</div>' +
+            '<a class="maps-btn" target="_blank" rel="noopener" href="' + mapsUrl(p.q) + '">🧭 Open in Google Maps</a></div>';
+        }).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching places.</div>';
+      }
+
+      function renderStays() {
+        var scats = ['All', 'Hotels & Camp', 'Food & Toddy Shops', 'Highway Stops'];
+        $('stayPills').innerHTML = scats.map(function (c) {
+          return '<button class="pill ' + (stayFilter === c ? 'active' : '') + '" data-action="stay-cat" data-arg="' + c + '">' + c + '</button>';
+        }).join('');
+        $('staysStat').textContent = stayFilter === 'All' ? 'Showing All' : stayFilter;
+        var list = stayFilter === 'All' ? stays : stays.filter(function (s) { return s.cat === stayFilter; });
+        $('staysGrid').innerHTML = list.map(function (s) {
+          var callBtn = s.tel ? '<a class="btn-sec" style="display:inline-flex;align-items:center;justify-content:center;height:36px;" href="tel:' + s.tel + '">📞 Call ' + s.tel + '</a>' : '';
+          return '<div class="item-card"><span class="badge b-emerald" style="align-self:flex-start;">' + s.cat + '</span>' +
+            '<h3 style="font-size:0.95rem;">' + s.title + '</h3><div style="font-size:0.78rem;color:var(--cyan);font-weight:700;">' + s.meta + '</div>' +
+            '<p style="font-size:0.82rem;color:var(--muted);">' + s.note + '</p>' + callBtn +
+            '<a class="maps-btn" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Directions</a></div>';
+        }).join('');
+      }
+
+      function recalc() {
+        var dist = Math.max(1, parseFloat($('simDist').value) || 3475);
+        var mil = Math.max(1, parseFloat($('simMil').value) || 16);
+        var price = Math.max(1, parseFloat($('simDiesel').value) || 102);
+        var grp = Math.max(1, parseInt($('simGroup').value, 10) || 4);
+        var hot = Math.max(0, parseFloat($('simHotels').value) || 28800);
+        var lit = Math.round(dist / mil);
+        var fuel = Math.round(lit * price);
+        var camp = (grp * 1300) + 3000;
+        var food = grp * 4850;
+        var acts = 2400 + (grp * 800) + (grp * 500) + (grp * 250) + (grp === 4 ? 2350 : Math.round(grp * 587.5));
+        var rows = [
+          { n: 'Diesel (Ford EcoSport)', d: '~' + lit + ' L @ ' + mil + ' km/L × ₹' + price, a: fuel },
+          { n: 'Hotels (6 Nights)', d: '2 rooms/night w/ parking', a: hot },
+          { n: 'Suryanelli Camp + 4×4 Jeep', d: grp + ' adults @ ₹1,300/head + ₹3,000 private jeep', a: camp },
+          { n: 'Food & Refreshments', d: '7 days @ ₹650/head/day + Day 6 lunch ₹300/head', a: food },
+          { n: 'Activities, Boat & Temples', d: 'Alleppey ₹2,400 + Pattaya ' + inr(grp * 800) + ' + Periyar ' + inr(grp * 500) + ' + Eravikulam ' + inr(grp * 250) + ' + Temples/Parking ' + inr(grp === 4 ? 2350 : Math.round(grp * 587.5)), a: acts },
+          { n: 'FASTag Tolls & Buffer', d: '₹4,200 tolls + ₹5,000 emergency buffer', a: 9200 }
+        ];
+        var tot = rows.reduce(function (s, r) { return s + r.a; }, 0);
+        var ph = tot / grp;
+        $('kpiDist').textContent = '~' + dist.toLocaleString('en-IN') + ' km';
+        $('kpiFuel').textContent = '~' + lit + ' L (' + inr(fuel) + ')';
+        $('kpiTotal').textContent = inr(tot) + ' / ' + inr(ph);
+        $('simSummary').textContent = inr(tot) + ' / ' + inr(ph);
+        $('budgetBody').innerHTML = rows.map(function (r) {
+          return '<tr><td><strong>' + r.n + '</strong></td><td style="font-size:0.78rem;color:var(--muted);">' + r.d + '</td><td class="num">' + inr(r.a) + '</td><td class="num">' + inr(r.a / grp) + '</td></tr>';
+        }).join('') + '<tr class="total"><td>Grand Total</td><td>' + grp + ' Travelers</td><td class="num">' + inr(tot) + '</td><td class="num">' + inr(ph) + '</td></tr>';
+      }
+
+      function renderTolls() {
+        var used = state.tolls.reduce(function (s, t) { return s + t.amt; }, 0);
+        $('fastagBal').textContent = 'Remaining: ' + inr(FASTAG_INIT - used);
+        $('tollLog').innerHTML = state.tolls.length ? state.tolls.map(function (t) {
+          return '<span class="badge b-cyan">' + t.name + ': −' + inr(t.amt) + '</span>';
+        }).join('') : 'No tolls deducted yet.';
+      }
+
+      function renderFriends() {
+        $('friendInputs').innerHTML = state.friends.map(function (f, i) {
+          return '<input class="input" value="' + f + '" data-input="friend" data-arg="' + i + '" />';
+        }).join('');
+        $('expPayer').innerHTML = state.friends.map(function (f, i) {
+          return '<option value="' + i + '">' + f + '</option>';
+        }).join('');
+      }
+
+      function renderExpenses() {
+        var count = state.friends.length || 4;
+        var tot = state.expenses.reduce(function (s, e) { return s + e.amt; }, 0);
+        var share = tot / count;
+        var paid = state.friends.map(function () { return 0; });
+        state.expenses.forEach(function (e) { if (paid[e.payer] !== undefined) paid[e.payer] += e.amt; });
+        $('expSummary').innerHTML = '<strong>Total:</strong> ' + inr(tot) + ' | <strong>Share (÷' + count + '):</strong> ' + inr(share) +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' + state.friends.map(function (n, i) {
+            var b = paid[i] - share;
+            return '<span class="badge ' + (b >= 0 ? 'b-emerald' : 'b-rose') + '">' + n + ': ' + (b >= 0 ? 'gets ' : 'owes ') + inr(Math.abs(b)) + '</span>';
+          }).join('') + '</div>';
+        $('expList').innerHTML = state.expenses.map(function (e) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.82rem;">' +
+            '<span><strong>' + e.desc + '</strong> <span style="color:var(--muted);">(' + (e.cat || 'Trip') + ' • ' + (state.friends[e.payer] || 'Friend') + ')</span></span>' +
+            '<span style="display:flex;align-items:center;gap:8px;"><strong style="font-family:var(--mono);color:var(--emerald);">' + inr(e.amt) + '</strong>' +
+            '<button class="btn-del" data-action="del-exp" data-arg="' + e.id + '">✕</button></span></div>';
+        }).join('');
+      }
+
+      function renderChecklist() {
+        var done = packItems.filter(function (_, i) { return !!state.checks[i]; }).length;
+        $('chkStat').textContent = done + ' / ' + packItems.length + ' Done';
+        $('chkBar').style.width = Math.round((done / packItems.length) * 100) + '%';
+        $('chkList').innerHTML = packItems.map(function (txt, i) {
+          var ck = !!state.checks[i];
+          return '<label class="chk-row ' + (ck ? 'done' : '') + '"><input type="checkbox" ' + (ck ? 'checked' : '') + ' data-change="chk" data-arg="' + i + '" /><span>' + txt + '</span></label>';
+        }).join('');
+      }
+
+      function loadDocsVouchers() {
+        $('docReg').value = state.docs.reg || '';
+        $('docPuc').value = state.docs.puc || '';
+        $('docIns').value = state.docs.ins || '';
+        $('docBlood').value = state.docs.blood || '';
+        $('vErav').value = state.vouchers.erav || '';
+        $('vPeriyar').value = state.vouchers.periyar || '';
+        $('vSurya').value = state.vouchers.surya || '';
+        $('vHotels').value = state.vouchers.hotels || '';
+      }
+
+      function updateTimerUI() {
+        var h = Math.floor(drvLeft / 3600), m = Math.floor((drvLeft % 3600) / 60), s = drvLeft % 60;
+        $('timerVal').textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        $('timerBar').style.width = Math.max(0, (drvLeft / TIMER_TOTAL) * 100) + '%';
+      }
+
+      function beep() {
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          var o = ctx.createOscillator();
+          o.frequency.value = 880;
+          o.connect(ctx.destination);
+          o.start();
+          setTimeout(function () { o.stop(); ctx.close(); }, 500);
+        } catch (e) {}
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-arg') === tab); });
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
+      }
+
+      function applyTheme(t) {
+        var th = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', th);
+        state.theme = th;
+        $('themeBtn').textContent = th === 'light' ? '🌙 Dark' : '☀️ Light';
+      }
+
+      function updateCountdown() {
+        var diff = START_MS - Date.now();
+        if (diff <= 0) { $('countdownPill').textContent = 'Trip Live!'; return; }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        $('countdownPill').textContent = d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+      }
+
+      function copyText(txt, okMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          toast(okMsg);
+        } catch (e) {
+          toast('Copy not supported on this browser.');
+        }
+      }
+
+      function bindEvents() {
+        document.addEventListener('click', function (ev) {
+          var el = ev.target.closest('[data-action]');
+          if (!el) return;
+          var act = el.getAttribute('data-action');
+          var arg = el.getAttribute('data-arg');
+          if (act === 'tab') switchTab(arg);
+          else if (act === 'goto-sos') switchTab('checklist');
+          else if (act === 'toggle-theme') { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); saveState(); }
+          else if (act === 'copy-link') copyText(window.location.href, 'Trip link copied!');
+          else if (act === 'share-wa') {
+            var msg = '🚙 *Tamilnadu and Kerala Trip*\nDec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | ~3,475 km\nFord EcoSport Diesel • 4 Adults • Est. ' + $('kpiTotal').textContent + '\n' + window.location.href;
+            window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+          } else if (act === 'toggle-gps') toggleGps();
+          else if (act === 'toggle-demo') toggleDemo();
+          else if (act === 'map-node') { locFilter = arg; catFilter = 'All'; switchTab('places'); renderPlaces(); }
+          else if (act === 'day') { dayFilter = arg; renderDays(); renderItin(); }
+          else if (act === 'delay') {
+            delayMins = parseInt(arg, 10) || 0;
+            $('dly0').classList.toggle('active', delayMins === 0);
+            $('dly30').classList.toggle('active', delayMins === 30);
+            $('dly60').classList.toggle('active', delayMins === 60);
+            renderItin();
+          } else if (act === 'loc') { locFilter = arg; renderPlaces(); }
+          else if (act === 'cat') { catFilter = arg; renderPlaces(); }
+          else if (act === 'stay-cat') { stayFilter = arg; renderStays(); }
+          else if (act === 'add-toll') {
+            var tn = ($('tollName').value || 'Toll').trim();
+            var ta = parseFloat($('tollAmt').value);
+            if (ta > 0) { state.tolls.push({ name: tn, amt: ta }); $('tollName').value = ''; $('tollAmt').value = ''; saveState(); renderTolls(); }
+          } else if (act === 'reset-toll') { state.tolls = []; saveState(); renderTolls(); }
+          else if (act === 'add-exp') {
+            var ed = $('expDesc').value.trim(), ea = parseFloat($('expAmt').value), ec = $('expCat').value.trim(), ep = parseInt($('expPayer').value, 10) || 0;
+            if (ed && ea > 0) { state.expenses.push({ id: Date.now(), desc: ed, amt: ea, cat: ec, payer: ep }); $('expDesc').value = ''; $('expAmt').value = ''; $('expCat').value = ''; saveState(); renderExpenses(); toast('Expense added!'); }
+          } else if (act === 'del-exp') {
+            state.expenses = state.expenses.filter(function (e) { return String(e.id) !== arg; });
+            saveState(); renderExpenses();
+          } else if (act === 'copy-sync') {
+            try { copyText(btoa(unescape(encodeURIComponent(JSON.stringify(state)))), 'Sync code copied for WhatsApp!'); } catch (e) {}
+          } else if (act === 'import-sync') {
+            var code = window.prompt('Paste WhatsApp Sync Code:');
+            if (code) {
+              try {
+                var parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+                if (parsed && typeof parsed === 'object') {
+                  state = Object.assign(defaultState(), parsed);
+                  saveState();
+                  renderPlaces(); renderFriends(); renderExpenses(); renderTolls(); renderChecklist(); loadDocsVouchers();
+                  toast('Group state synced!');
+                }
+              } catch (e) { toast('Invalid sync code.'); }
+            }
+          } else if (act === 'tmr-start') {
+            if (!drvTimer) {
+              $('timerState').textContent = 'Shift Active';
+              drvTimer = setInterval(function () {
+                if (drvLeft > 0) { drvLeft--; updateTimerUI(); }
+                else { clearInterval(drvTimer); drvTimer = null; $('timerState').textContent = 'SWAP DRIVERS!'; beep(); toast('3 hours complete — swap drivers!'); }
+              }, 1000);
+            }
+          } else if (act === 'tmr-pause') {
+            if (drvTimer) { clearInterval(drvTimer); drvTimer = null; $('timerState').textContent = 'Paused'; }
+          } else if (act === 'tmr-reset') {
+            if (drvTimer) { clearInterval(drvTimer); drvTimer = null; }
+            drvLeft = TIMER_TOTAL; updateTimerUI(); $('timerState').textContent = 'Ready for Shift';
+          }
+        });
+
+        document.addEventListener('input', function (ev) {
+          var el = ev.target;
+          var act = el.getAttribute('data-input');
+          if (act === 'itin-search') renderItin();
+          else if (act === 'place-search') renderPlaces();
+          else if (act === 'recalc') recalc();
+          else if (act === 'friend') {
+            var idx = parseInt(el.getAttribute('data-arg'), 10);
+            state.friends[idx] = el.value.trim() || ('Friend ' + (idx + 1));
+            saveState();
+            if ($('expPayer').options[idx]) $('expPayer').options[idx].textContent = state.friends[idx];
+            renderExpenses();
+          } else if (act === 'save-docs') {
+            state.docs = { reg: $('docReg').value, puc: $('docPuc').value, ins: $('docIns').value, blood: $('docBlood').value };
+            saveState();
+          } else if (act === 'save-vouch') {
+            state.vouchers = { erav: $('vErav').value, periyar: $('vPeriyar').value, surya: $('vSurya').value, hotels: $('vHotels').value };
+            saveState();
+          }
+        });
+
+        document.addEventListener('change', function (ev) {
+          var el = ev.target;
+          var act = el.getAttribute('data-change');
+          if (act === 'pin-spot') {
+            var node = mapNodes.filter(function (n) { return n.id === el.value; })[0];
+            if (node) { stopDemo(); stopGps(); showMarker(node.lat, node.lon, null, 0, 'Pinned', 'Pinned at ' + node.name + ' (' + node.tag + ')'); }
+          } else if (act === 'vis') {
+            var id = el.getAttribute('data-arg');
+            state.visited[id] = el.checked; saveState(); renderPlaces();
+          } else if (act === 'chk') {
+            var ci = el.getAttribute('data-arg');
+            state.checks[ci] = el.checked; saveState(); renderChecklist();
+          }
+        });
+      }
+
+      function init() {
+        try {
+          state = loadState();
+          applyTheme(state.theme);
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+          renderMap();
+          renderDays();
+          renderItin();
+          renderPlaces();
+          renderStays();
+          recalc();
+          renderTolls();
+          renderFriends();
+          renderExpenses();
+          renderChecklist();
+          loadDocsVouchers();
+          updateTimerUI();
+          bindEvents();
+        } catch (err) {
+          var box = $('fatalError');
+          if (box) { box.style.display = 'block'; box.textContent = 'App failed to initialize: ' + (err && err.message ? err.message : String(err)); }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
   </script>
 </body>
 </html>
