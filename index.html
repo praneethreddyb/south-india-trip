@@ -17,7 +17,7 @@
       --muted: #94a3b8;
       --dim: #64748b;
       --emerald: #10b981;
-      --emerald-dk: #059669;
+      --emerald-dk: #047857;
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
@@ -42,6 +42,10 @@
       --text: #0f172a;
       --muted: #475569;
       --dim: #64748b;
+      --emerald: #047857;
+      --amber: #92400e;
+      --cyan: #0e7490;
+      --rose: #be123c;
       --emerald-soft: rgba(16, 185, 129, 0.12);
       --amber-soft: rgba(245, 158, 11, 0.14);
       --cyan-soft: rgba(6, 182, 212, 0.12);
@@ -156,7 +160,7 @@
       padding: 0 12px;
       border: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
+      background: linear-gradient(135deg, #047857, #065f46);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
@@ -240,7 +244,7 @@
     .btn-wa {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       height: 34px; padding: 0 13px; border: none; border-radius: 999px;
-      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff;
+      background: linear-gradient(135deg, #047857, #065f46); color: #fff;
       font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-util {
@@ -356,8 +360,6 @@
     }
     .hud .m { color: rgba(167, 243, 208, 0.65); }
     .hud-warn { grid-column: 1 / -1; font-family: var(--font); font-size: 0.72rem; color: #fde68a; }
-    @keyframes pulseRing { 0% { r: 6; opacity: 0.9; } 100% { r: 16; opacity: 0; } }
-    .pulse-ring { animation: pulseRing 1.5s ease-out infinite; }
 
     /* Tabs */
     .tabs-wrap {
@@ -545,6 +547,22 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .map-node:focus-visible .core { stroke: #fff; stroke-width: 2.5; }
+    #sosContacts, .tabs-wrap { scroll-margin-top: 130px; }
+    .tab-btn, .t-btn, .t-sel, .sos-card, .chk-row { min-height: 44px; }
+    .toast { max-width: calc(100vw - 24px); white-space: normal; border-radius: 12px; }
+    .demo-leg { stroke-dasharray: 1; }
+    .demo-leg.is-tracing { animation: traceLeg 420ms ease-out both; }
+    @keyframes traceLeg { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .panel-reveal { animation: panelReveal 200ms ease-out both; }
+    .chk-row.checked-feedback input { animation: checkedFeedback 180ms ease-out both; }
+    @keyframes panelReveal { from { opacity: 0.65; transform: translateY(5px); } }
+    @keyframes checkedFeedback { 50% { transform: scale(1.2); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
     footer {
       text-align: center; font-size: 0.78rem; color: var(--dim);
       padding: 18px 14px 32px; border-top: 1px solid var(--border); margin-top: 12px;
@@ -552,7 +570,7 @@
   </style>
 </head>
 <body>
-  <div id="fatalError" class="err-banner"></div>
+  <div id="fatalError" class="err-banner" role="alert"></div>
 
   <!-- Sticky Top Utility Bar -->
   <header class="topbar">
@@ -614,7 +632,7 @@
         <!-- Live Loop Telemetry -->
         <div class="telemetry">
           <div class="tel-head">
-            <span>LIVE LOOP TELEMETRY</span>
+            <span>TRIP MAP · SCHEMATIC</span>
             <span class="tel-badge">8D / 7N</span>
           </div>
           <div class="map-box">
@@ -626,9 +644,9 @@
               <line x1="0" y1="230" x2="360" y2="230" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
               <polyline id="routeLine" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round" />
               <polyline id="progressLine" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" />
+              <line id="demoLeg" class="demo-leg" pathLength="1" visibility="hidden" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
               <g id="mapNodes"></g>
               <g id="youMarker" style="display:none;">
-                <circle id="youPulse" class="pulse-ring" cx="0" cy="0" r="8" fill="#22d3ee" />
                 <circle id="youDot" cx="0" cy="0" r="5" fill="#22d3ee" stroke="#041016" stroke-width="2" />
                 <rect id="youBg" x="0" y="0" width="54" height="16" rx="8" fill="#0891b2" />
                 <text id="youTxt" x="0" y="0" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">🚙 YOU</text>
@@ -638,7 +656,7 @@
           <div class="tel-controls">
             <button class="t-btn" id="gpsBtn" data-action="toggle-gps">📍 Track Live GPS</button>
             <button class="t-btn" id="demoBtn" data-action="toggle-demo">▶ Demo Drive</button>
-            <select class="t-sel" id="pinSel" data-change="pin-spot">
+            <select class="t-sel" id="pinSel" aria-label="Pin a route stop" data-change="pin-spot">
               <option value="">Pin Current Spot...</option>
             </select>
           </div>
@@ -658,7 +676,7 @@
   <!-- Navigation Tabs -->
   <div class="tabs-wrap">
     <div class="container">
-      <nav class="tabs-bar" role="tablist">
+      <nav class="tabs-bar" aria-label="Trip sections">
         <button class="tab-btn active" data-action="tab" data-arg="itinerary">📅 Itinerary</button>
         <button class="tab-btn" data-action="tab" data-arg="places">📍 Places <span class="tab-count" id="placesTabCnt">0</span></button>
         <button class="tab-btn" data-action="tab" data-arg="stays">🏨 Stays &amp; Food</button>
@@ -755,8 +773,8 @@
           <span class="badge b-cyan" id="fastagBal">Remaining: ₹4,500</span>
         </div>
         <div class="form-grid" style="margin-bottom:10px;">
-          <input class="input" id="tollName" placeholder="Toll Plaza (e.g., Kurnool)" />
-          <input class="input" type="number" id="tollAmt" placeholder="Amount (₹)" />
+          <input class="input" id="tollName" maxlength="120" aria-label="Toll plaza" placeholder="Toll Plaza (e.g., Kurnool)" />
+          <input class="input" type="number" id="tollAmt" aria-label="Toll amount in rupees" step="0.01" min="0.01" placeholder="Amount (₹)" />
           <button class="btn-pri" data-action="add-toll">− Deduct Toll</button>
           <button class="btn-sec" data-action="reset-toll">Reset ₹4,500</button>
         </div>
@@ -771,12 +789,13 @@
             <button class="btn-sec" data-action="import-sync">📥 Import Sync Code</button>
           </div>
         </div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Sync codes replace shared trip data on import. Vehicle details and booking notes stay on this device. Share codes only with your trip group.</p>
         <div class="form-grid" style="margin-bottom:10px;" id="friendInputs"></div>
         <div class="form-grid" style="margin-bottom:10px;">
-          <input class="input" id="expDesc" placeholder="Description (e.g., Diesel @ Salem)" />
-          <input class="input" type="number" id="expAmt" placeholder="Amount (₹)" />
-          <input class="input" id="expCat" placeholder="Category (Fuel/Food/Stay)" />
-          <select class="input" id="expPayer"></select>
+          <input class="input" id="expDesc" maxlength="300" aria-label="Expense description" placeholder="Description (e.g., Diesel @ Salem)" />
+          <input class="input" type="number" id="expAmt" aria-label="Expense amount in rupees" step="0.01" min="0.01" placeholder="Amount (₹)" />
+          <input class="input" id="expCat" maxlength="120" aria-label="Expense category" placeholder="Category (Fuel/Food/Stay)" />
+          <select class="input" id="expPayer" aria-label="Paid by"></select>
           <button class="btn-pri" data-action="add-exp">+ Add Expense</button>
         </div>
         <div id="expSummary" style="padding:10px; border-radius:10px; background:var(--bg-elev); border:1px solid var(--border); margin-bottom:10px; font-size:0.83rem;"></div>
@@ -787,7 +806,7 @@
     <!-- TAB 5: CHECKLIST & SOS -->
     <section class="panel" id="panel-checklist">
       <div class="card">
-        <div class="filter-head"><span class="filter-lbl">One-Tap SOS &amp; Temple Contacts</span></div>
+        <div class="filter-head"><h2 class="filter-lbl" id="sosContacts" tabindex="-1">One-Tap SOS &amp; Temple Contacts</h2></div>
         <div class="sos-grid">
           <a class="sos-card" href="tel:1033"><span>🛣️ NHAI Highway Helpline</span><span class="sos-num">1033</span></a>
           <a class="sos-card" href="tel:112"><span>🆘 National Emergency</span><span class="sos-num">112</span></a>
@@ -802,7 +821,7 @@
       <div class="card">
         <div class="filter-head">
           <span class="filter-lbl">3-Hour Driver Rotation Timer</span>
-          <span class="badge b-amber" id="timerState">Ready for Shift</span>
+          <span class="badge b-amber" id="timerState" role="status">Ready for Shift</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div class="timer-val" id="timerVal">03:00:00</div>
@@ -813,6 +832,7 @@
           </div>
         </div>
         <div class="pbar"><div class="pfill" id="timerBar" style="width:100%;"></div></div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Keep this page open for the alert. Use a phone alarm as a backup if the browser is backgrounded, locked, or closed.</p>
       </div>
 
       <div class="card">
@@ -821,20 +841,20 @@
           <span class="badge b-cyan">Use DigiLocker / mParivahan</span>
         </div>
         <div class="form-grid">
-          <div><label class="lbl">EcoSport Reg No.</label><input class="input" id="docReg" placeholder="TS09..." data-input="save-docs" /></div>
-          <div><label class="lbl">PUC Expiry (≥ Dec 31, 2026)</label><input class="input" type="date" id="docPuc" data-input="save-docs" /></div>
-          <div><label class="lbl">Insurance Policy No.</label><input class="input" id="docIns" placeholder="Policy #" data-input="save-docs" /></div>
-          <div><label class="lbl">Blood Groups (4 Travelers)</label><input class="input" id="docBlood" placeholder="O+, B+, A+, O+" data-input="save-docs" /></div>
+          <div><label class="lbl" for="docReg">EcoSport Reg No.</label><input class="input" id="docReg" placeholder="TS09..." data-input="save-docs" /></div>
+          <div><label class="lbl" for="docPuc">PUC Expiry (≥ Dec 31, 2026)</label><input class="input" type="date" id="docPuc" data-input="save-docs" /></div>
+          <div><label class="lbl" for="docIns">Insurance Policy No.</label><input class="input" id="docIns" placeholder="Policy #" data-input="save-docs" /></div>
+          <div><label class="lbl" for="docBlood">Blood Groups (4 Travelers)</label><input class="input" id="docBlood" placeholder="O+, B+, A+, O+" data-input="save-docs" /></div>
         </div>
       </div>
 
       <div class="card">
         <div class="filter-head"><span class="filter-lbl">Offline Booking &amp; Voucher Locker</span></div>
         <div class="form-grid">
-          <div><label class="lbl">Eravikulam Slot</label><input class="input" id="vErav" placeholder="Booking ID / Time" data-input="save-vouch" /></div>
-          <div><label class="lbl">Periyar Boat Safari</label><input class="input" id="vPeriyar" placeholder="Booking ID / Slot" data-input="save-vouch" /></div>
-          <div><label class="lbl">Suryanelli Camp &amp; Jeep</label><input class="input" id="vSurya" placeholder="Operator / Phone" data-input="save-vouch" /></div>
-          <div><label class="lbl">Hotels Summary</label><input class="input" id="vHotels" placeholder="MDU / RMM / TVM / ALP..." data-input="save-vouch" /></div>
+          <div><label class="lbl" for="vErav">Eravikulam Slot</label><input class="input" id="vErav" placeholder="Booking ID / Time" data-input="save-vouch" /></div>
+          <div><label class="lbl" for="vPeriyar">Periyar Boat Safari</label><input class="input" id="vPeriyar" placeholder="Booking ID / Slot" data-input="save-vouch" /></div>
+          <div><label class="lbl" for="vSurya">Suryanelli Camp &amp; Jeep</label><input class="input" id="vSurya" placeholder="Operator / Phone" data-input="save-vouch" /></div>
+          <div><label class="lbl" for="vHotels">Hotels Summary</label><input class="input" id="vHotels" placeholder="MDU / RMM / TVM / ALP..." data-input="save-vouch" /></div>
         </div>
       </div>
 
@@ -850,24 +870,30 @@
   </main>
 
   <footer>Tamilnadu and Kerala Trip • Dec 24–31, 2026 • Ford EcoSport Diesel • Safe Travels!</footer>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
     (function () {
       'use strict';
 
       var STORE_KEY = 'tnkl_trip_v4';
+      var TIMER_KEY = STORE_KEY + '_timer';
+      var TRIP_END_MS = new Date('2026-12-31T20:00:00+05:30').getTime();
       var START_MS = new Date('2026-12-24T02:00:00+05:30').getTime();
       var FASTAG_INIT = 4500;
       var TIMER_TOTAL = 3 * 3600;
 
-      var memFallback = null;
       var state = defaultState();
       var gpsWatch = null;
+      var gpsGeneration = 0;
       var demoTimer = null;
       var demoStep = 0;
       var drvTimer = null;
       var drvLeft = TIMER_TOTAL;
+      var drvDeadline = null;
+      var audioContext;
+      var simDistance = 3475;
+      var simTravelers = 4;
       var dayFilter = 'all';
       var delayMins = 0;
       var locFilter = 'All Locations';
@@ -887,29 +913,127 @@
         };
       }
 
+      function record(value) {
+        return !!value && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function validAmount(value) {
+        return typeof value === 'number' && Number.isFinite(value) && value > 0 &&
+          value <= 1e9 && Math.round(value * 100) > 0;
+      }
+
+      function escapeHtml(value) {
+        var entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(value).replace(/[&<>"']/g, function (ch) { return entities[ch]; });
+      }
+
+      function normalizeState(value, strict) {
+        if (!record(value)) throw new Error('Invalid trip state');
+        var next = defaultState();
+        if (value.theme === 'light') next.theme = 'light';
+
+        function invalid() {
+          if (strict) throw new Error('Invalid trip state');
+        }
+        function normalizeRecords(key, mapper) {
+          var list = value[key];
+          if (!Array.isArray(list) || list.length > 2000) { invalid(); return; }
+          next[key] = list.map(function (entry) {
+            var normalized = record(entry) ? mapper(entry) : null;
+            if (!normalized) invalid();
+            return normalized;
+          }).filter(Boolean);
+        }
+
+        if (Array.isArray(value.friends) && value.friends.length === next.friends.length &&
+            value.friends.every(function (name) { return typeof name === 'string'; })) {
+          next.friends = value.friends.map(function (name, i) { return name.trim().slice(0, 120) || next.friends[i]; });
+        } else invalid();
+
+        ['visited', 'checks'].forEach(function (key) {
+          if (!record(value[key])) { invalid(); return; }
+          var keys = key === 'visited' ? places.map(function (place) { return place.id; }) :
+            packItems.map(function (_, i) { return i; });
+          keys.forEach(function (id) {
+            if (typeof value[key][id] === 'boolean') next[key][id] = value[key][id];
+          });
+        });
+
+        var ids = new Set();
+        normalizeRecords('expenses', function (entry) {
+          if (!(typeof entry.id === 'string' || Number.isSafeInteger(entry.id)) ||
+              String(entry.id).length === 0 || String(entry.id).length > 100 ||
+              typeof entry.desc !== 'string' || !entry.desc.trim() || !validAmount(entry.amt) ||
+              !Number.isInteger(entry.payer) || entry.payer < 0 || entry.payer >= next.friends.length) return null;
+          var id = String(entry.id);
+          if (ids.has(id)) {
+            // Keep both legacy records if the old millisecond IDs collided.
+            var suffix = 1;
+            while (ids.has(id + '-' + suffix)) suffix++;
+            id += '-' + suffix;
+          }
+          ids.add(id);
+          return { id: id, desc: entry.desc.slice(0, 300), amt: Math.round(entry.amt * 100) / 100,
+            payer: entry.payer, cat: typeof entry.cat === 'string' ? entry.cat.slice(0, 120) : '' };
+        });
+        normalizeRecords('tolls', function (entry) {
+          if (typeof entry.name !== 'string' || !validAmount(entry.amt)) return null;
+          return { name: entry.name.trim().slice(0, 120) || 'Toll', amt: Math.round(entry.amt * 100) / 100 };
+        });
+        if (!strict) {
+          ['docs', 'vouchers'].forEach(function (key) {
+            if (!record(value[key])) return;
+            Object.keys(next[key]).forEach(function (field) {
+              if (typeof value[key][field] === 'string') next[key][field] = value[key][field];
+            });
+          });
+        }
+        return next;
+      }
+
       function loadState() {
         try {
           var raw = window.localStorage.getItem(STORE_KEY);
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              return Object.assign(defaultState(), parsed);
-            }
-          }
-        } catch (e) {
-          if (memFallback) return memFallback;
-        }
+          if (raw) return normalizeState(JSON.parse(raw), false);
+        } catch (e) {}
         return defaultState();
       }
 
       function saveState() {
-        memFallback = state;
-        try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        try {
+          window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+          return true;
+        } catch (e) {
+          toast('Storage is unavailable. Changes are only kept on this page.');
+          return false;
+        }
+      }
+
+      function encodeSync() {
+        var snapshot = { version: 1, friends: state.friends, visited: state.visited,
+          checks: state.checks, expenses: state.expenses, tolls: state.tolls };
+        var bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+        var binary = '';
+        for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function decodeSync(code) {
+        if (code.length > 5_000_000) throw new Error('Sync code too large');
+        var bytes = Uint8Array.from(atob(code), function (ch) { return ch.charCodeAt(0); });
+        var parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        if (!record(parsed) || (parsed.version !== undefined && parsed.version !== 1)) throw new Error('Unsupported trip state');
+        var next = normalizeState(parsed, true);
+        next.theme = state.theme;
+        next.docs = state.docs;
+        next.vouchers = state.vouchers;
+        return next;
       }
 
       function $(id) { return document.getElementById(id); }
       function mapsUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
       function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+      function money(paise) { return '₹' + (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
 
       function toast(msg) {
         var el = $('toast');
@@ -1110,7 +1234,7 @@
         $('mapNodes').innerHTML = mapNodes.map(function (n) {
           var p = project(n.lat, n.lon);
           var col = n.id === 'hyd' ? '#fbbf24' : '#34d399';
-          return '<g class="map-node" data-action="map-node" data-arg="' + n.loc + '">' +
+          return '<g class="map-node" role="button" tabindex="0" aria-label="Show places: ' + escapeHtml(n.loc) + '" data-action="map-node" data-arg="' + n.loc + '">' +
             '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="transparent"/>' +
             '<circle class="core" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="' + col + '" stroke="#06281f" stroke-width="1.5"/>' +
             '<text class="map-lbl" x="' + (p.x + n.dx).toFixed(1) + '" y="' + (p.y + n.dy).toFixed(1) + '" fill="#ecfdf5" font-size="8.4" font-weight="700" text-anchor="' + n.anchor + '">' + n.name + '</text></g>';
@@ -1123,7 +1247,6 @@
       function showMarker(lat, lon, acc, spd, status, warn) {
         var p = project(lat, lon);
         $('youMarker').style.display = 'block';
-        $('youPulse').setAttribute('cx', p.x); $('youPulse').setAttribute('cy', p.y);
         $('youDot').setAttribute('cx', p.x); $('youDot').setAttribute('cy', p.y);
         var tx = Math.max(4, Math.min(302, p.x - 27)), ty = Math.max(4, Math.min(290, p.y - 24));
         $('youBg').setAttribute('x', tx); $('youBg').setAttribute('y', ty);
@@ -1148,8 +1271,10 @@
         $('demoBtn').classList.remove('active');
         $('demoBtn').textContent = '▶ Demo Drive';
         $('progressLine').setAttribute('points', '');
+        $('demoLeg').setAttribute('visibility', 'hidden');
       }
       function stopGps() {
+        gpsGeneration++;
         if (gpsWatch !== null && navigator.geolocation) {
           try { navigator.geolocation.clearWatch(gpsWatch); } catch (e) {}
           gpsWatch = null;
@@ -1168,19 +1293,24 @@
         $('gpsBtn').classList.add('active');
         $('gpsBtn').textContent = '⏹ Stop GPS';
         $('hudStatus').textContent = 'Locating...';
+        var generation = ++gpsGeneration;
         var ok = function (pos) {
+          if (generation !== gpsGeneration) return;
           var c = pos.coords;
           showMarker(c.latitude, c.longitude, c.accuracy, c.speed ? c.speed * 3.6 : 0, 'Live GPS', '');
         };
-        var fail = function () {
-          stopGps();
-          $('hudStatus').textContent = 'Blocked';
+        var fail = function (err) {
+          if (generation !== gpsGeneration) return;
+          var denied = err && err.code === 1;
+          if (denied || !err) stopGps();
+          $('hudStatus').textContent = denied ? 'Permission denied' : 'Location unavailable';
           var w = $('hudWarn');
           w.style.display = 'block';
-          w.textContent = 'Location blocked (preview iframe or file://). Open your https:// GitHub Pages link or use Demo Drive / Pin Spot.';
+          w.textContent = denied
+            ? 'Allow location for this HTTPS page, or use Demo Drive / Pin Spot.'
+            : 'No location fix yet. Try again outdoors, or use Demo Drive / Pin Spot.';
         };
         try {
-          navigator.geolocation.getCurrentPosition(ok, function () {}, { enableHighAccuracy: false, timeout: 5000 });
           gpsWatch = navigator.geolocation.watchPosition(ok, fail, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
         } catch (e) { fail(); }
       }
@@ -1194,8 +1324,17 @@
         var tick = function () {
           var idx = demoStep % (path.length - 1);
           var a = path[idx], b = path[idx + 1];
-          var prog = path.slice(0, idx + 2).map(function (n) { var p = project(n.lat, n.lon); return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+          var prog = path.slice(0, idx + 1).map(function (n) { var p = project(n.lat, n.lon); return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
           $('progressLine').setAttribute('points', prog);
+          var leg = $('demoLeg');
+          var from = project(a.lat, a.lon), to = project(b.lat, b.lon);
+          leg.setAttribute('x1', from.x); leg.setAttribute('y1', from.y);
+          leg.setAttribute('x2', to.x); leg.setAttribute('y2', to.y);
+          leg.setAttribute('visibility', 'visible');
+          leg.classList.remove('is-tracing');
+          // Restart the same short animation for each user-initiated demo segment.
+          leg.getBoundingClientRect();
+          leg.classList.add('is-tracing');
           showMarker((a.lat + b.lat) / 2, (a.lon + b.lon) / 2, 10, 68, 'Demo Drive', a.name + ' → ' + b.name);
           demoStep++;
         };
@@ -1262,7 +1401,7 @@
         var filtered = places.filter(function (p) {
           return (locFilter === 'All Locations' || p.loc === locFilter) &&
                  (catFilter === 'All' || p.cat === catFilter) &&
-                 (!q || (p.name + p.loc + p.cat + p.time + p.fee + p.rule).toLowerCase().indexOf(q) !== -1);
+                 (!q || [p.name, p.loc, p.cat, p.time, p.fee, p.rule].join(' ').toLowerCase().indexOf(q) !== -1);
         });
         var vis = places.filter(function (p) { return !!state.visited[p.id]; }).length;
         $('visitedStat').textContent = 'Visited: ' + vis + ' / ' + places.length;
@@ -1297,18 +1436,25 @@
       }
 
       function recalc() {
-        var dist = Math.max(1, parseFloat($('simDist').value) || 3475);
-        var mil = Math.max(1, parseFloat($('simMil').value) || 16);
-        var price = Math.max(1, parseFloat($('simDiesel').value) || 102);
-        var grp = Math.max(1, parseInt($('simGroup').value, 10) || 4);
-        var hot = Math.max(0, parseFloat($('simHotels').value) || 28800);
-        var lit = Math.round(dist / mil);
+        function numberInput(id, fallback, min, max) {
+          var value = $(id).valueAsNumber;
+          return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+        }
+        var dist = numberInput('simDist', 3475, 1, 1e6);
+        var mil = numberInput('simMil', 16, 0.1, 1e3);
+        var price = numberInput('simDiesel', 102, 1, 1e5);
+        var grp = Math.floor(numberInput('simGroup', 4, 1, 1000));
+        var hot = numberInput('simHotels', 28800, 0, 1e9);
+        var lit = dist / mil;
         var fuel = Math.round(lit * price);
+        var litersLabel = lit.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+        simDistance = dist;
+        simTravelers = grp;
         var camp = (grp * 1300) + 3000;
         var food = grp * 4850;
         var acts = 2400 + (grp * 800) + (grp * 500) + (grp * 250) + (grp === 4 ? 2350 : Math.round(grp * 587.5));
         var rows = [
-          { n: 'Diesel (Ford EcoSport)', d: '~' + lit + ' L @ ' + mil + ' km/L × ₹' + price, a: fuel },
+          { n: 'Diesel (Ford EcoSport)', d: '~' + litersLabel + ' L @ ' + mil + ' km/L × ₹' + price, a: fuel },
           { n: 'Hotels (6 Nights)', d: '2 rooms/night w/ parking', a: hot },
           { n: 'Suryanelli Camp + 4×4 Jeep', d: grp + ' adults @ ₹1,300/head + ₹3,000 private jeep', a: camp },
           { n: 'Food & Refreshments', d: '7 days @ ₹650/head/day + Day 6 lunch ₹300/head', a: food },
@@ -1318,7 +1464,7 @@
         var tot = rows.reduce(function (s, r) { return s + r.a; }, 0);
         var ph = tot / grp;
         $('kpiDist').textContent = '~' + dist.toLocaleString('en-IN') + ' km';
-        $('kpiFuel').textContent = '~' + lit + ' L (' + inr(fuel) + ')';
+        $('kpiFuel').textContent = '~' + litersLabel + ' L (' + inr(fuel) + ')';
         $('kpiTotal').textContent = inr(tot) + ' / ' + inr(ph);
         $('simSummary').textContent = inr(tot) + ' / ' + inr(ph);
         $('budgetBody').innerHTML = rows.map(function (r) {
@@ -1327,38 +1473,44 @@
       }
 
       function renderTolls() {
-        var used = state.tolls.reduce(function (s, t) { return s + t.amt; }, 0);
-        $('fastagBal').textContent = 'Remaining: ' + inr(FASTAG_INIT - used);
+        var used = state.tolls.reduce(function (s, t) { return s + Math.round(t.amt * 100); }, 0);
+        $('fastagBal').textContent = 'Remaining: ' + money(FASTAG_INIT * 100 - used);
         $('tollLog').innerHTML = state.tolls.length ? state.tolls.map(function (t) {
-          return '<span class="badge b-cyan">' + t.name + ': −' + inr(t.amt) + '</span>';
+          return '<span class="badge b-cyan">' + escapeHtml(t.name) + ': −' + money(Math.round(t.amt * 100)) + '</span>';
         }).join('') : 'No tolls deducted yet.';
       }
 
       function renderFriends() {
         $('friendInputs').innerHTML = state.friends.map(function (f, i) {
-          return '<input class="input" value="' + f + '" data-input="friend" data-arg="' + i + '" />';
+          return '<input class="input" aria-label="Traveler ' + (i + 1) + '" maxlength="120" value="' + escapeHtml(f) + '" data-input="friend" data-arg="' + i + '" />';
         }).join('');
         $('expPayer').innerHTML = state.friends.map(function (f, i) {
-          return '<option value="' + i + '">' + f + '</option>';
+          return '<option value="' + i + '">' + escapeHtml(f) + '</option>';
         }).join('');
       }
 
       function renderExpenses() {
-        var count = state.friends.length || 4;
-        var tot = state.expenses.reduce(function (s, e) { return s + e.amt; }, 0);
-        var share = tot / count;
+        var count = state.friends.length;
         var paid = state.friends.map(function () { return 0; });
-        state.expenses.forEach(function (e) { if (paid[e.payer] !== undefined) paid[e.payer] += e.amt; });
-        $('expSummary').innerHTML = '<strong>Total:</strong> ' + inr(tot) + ' | <strong>Share (÷' + count + '):</strong> ' + inr(share) +
+        var total = state.expenses.reduce(function (sum, expense) {
+          var paise = Math.round(expense.amt * 100);
+          paid[expense.payer] += paise;
+          return sum + paise;
+        }, 0);
+        var share = Math.floor(total / count);
+        var extra = total % count;
+        var shareLabel = money(share) + (extra ? '–' + money(share + 1) : '');
+        $('expSummary').innerHTML = '<strong>Total:</strong> ' + money(total) + ' | <strong>Share (÷' + count + '):</strong> ' + shareLabel +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' + state.friends.map(function (n, i) {
-            var b = paid[i] - share;
-            return '<span class="badge ' + (b >= 0 ? 'b-emerald' : 'b-rose') + '">' + n + ': ' + (b >= 0 ? 'gets ' : 'owes ') + inr(Math.abs(b)) + '</span>';
+            var b = paid[i] - share - (i < extra ? 1 : 0);
+            var balance = b === 0 ? 'settled' : (b > 0 ? 'gets ' : 'owes ') + money(Math.abs(b));
+            return '<span class="badge ' + (b >= 0 ? 'b-emerald' : 'b-rose') + '">' + escapeHtml(n) + ': ' + balance + '</span>';
           }).join('') + '</div>';
         $('expList').innerHTML = state.expenses.map(function (e) {
-          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.82rem;">' +
-            '<span><strong>' + e.desc + '</strong> <span style="color:var(--muted);">(' + (e.cat || 'Trip') + ' • ' + (state.friends[e.payer] || 'Friend') + ')</span></span>' +
-            '<span style="display:flex;align-items:center;gap:8px;"><strong style="font-family:var(--mono);color:var(--emerald);">' + inr(e.amt) + '</strong>' +
-            '<button class="btn-del" data-action="del-exp" data-arg="' + e.id + '">✕</button></span></div>';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.82rem;overflow-wrap:anywhere">' +
+            '<span><strong>' + escapeHtml(e.desc) + '</strong> <span style="color:var(--muted);">(' + escapeHtml(e.cat || 'Trip') + ' • ' + escapeHtml(state.friends[e.payer]) + ')</span></span>' +
+            '<span style="display:flex;align-items:center;gap:8px;"><strong style="font-family:var(--mono);color:var(--emerald);">' + money(Math.round(e.amt * 100)) + '</strong>' +
+            '<button class="btn-del" aria-label="Delete expense" data-action="del-exp" data-arg="' + escapeHtml(e.id) + '">✕</button></span></div>';
         }).join('');
       }
 
@@ -1389,20 +1541,93 @@
         $('timerBar').style.width = Math.max(0, (drvLeft / TIMER_TOTAL) * 100) + '%';
       }
 
-      function beep() {
+      function storeTimer() {
         try {
-          var ctx = new (window.AudioContext || window.webkitAudioContext)();
-          var o = ctx.createOscillator();
-          o.frequency.value = 880;
-          o.connect(ctx.destination);
-          o.start();
-          setTimeout(function () { o.stop(); ctx.close(); }, 500);
+          window.localStorage.setItem(TIMER_KEY, JSON.stringify({ deadline: drvDeadline, remaining: drvLeft }));
         } catch (e) {}
       }
 
-      function switchTab(tab) {
-        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-arg') === tab); });
-        document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
+      function setTimerLabel(label) {
+        if ($('timerState').textContent !== label) $('timerState').textContent = label;
+      }
+
+      function haltTimer() {
+        if (drvTimer !== null) clearInterval(drvTimer);
+        drvTimer = null;
+      }
+
+      function tickTimer(alert) {
+        if (drvDeadline === null) return;
+        drvLeft = Math.max(0, Math.ceil((drvDeadline - Date.now()) / 1000));
+        updateTimerUI();
+        if (drvLeft !== 0) return;
+        drvDeadline = null;
+        haltTimer();
+        storeTimer();
+        setTimerLabel('SWAP DRIVERS!');
+        if (alert) {
+          beep();
+          toast('3 hours complete. Swap drivers!');
+        }
+      }
+
+      function restoreTimer() {
+        try {
+          var stored = JSON.parse(window.localStorage.getItem(TIMER_KEY));
+          if (record(stored) && Number.isInteger(stored.remaining) && stored.remaining >= 0 && stored.remaining <= TIMER_TOTAL) {
+            drvLeft = stored.remaining;
+            if (Number.isSafeInteger(stored.deadline) && stored.deadline > 0 &&
+                stored.deadline <= Date.now() + TIMER_TOTAL * 1000) drvDeadline = stored.deadline;
+          }
+        } catch (e) {}
+        if (drvDeadline !== null) {
+          setTimerLabel('Shift Active');
+          tickTimer(false);
+          if (drvDeadline !== null) drvTimer = setInterval(tickTimer, 250, true);
+        } else {
+          setTimerLabel(drvLeft === 0 ? 'SWAP DRIVERS!' : drvLeft === TIMER_TOTAL ? 'Ready for Shift' : 'Paused');
+        }
+        updateTimerUI();
+      }
+
+      function prepareAudio() {
+        try {
+          var Context = window.AudioContext || window.webkitAudioContext;
+          if (!audioContext && Context) audioContext = new Context();
+          if (audioContext && audioContext.state !== 'running') audioContext.resume().catch(function () {});
+        } catch (e) {}
+      }
+
+      function beep() {
+        try {
+          if (!audioContext || audioContext.state !== 'running') return;
+          var o = audioContext.createOscillator();
+          o.frequency.value = 880;
+          o.connect(audioContext.destination);
+          o.start();
+          o.stop(audioContext.currentTime + 0.5);
+        } catch (e) {}
+      }
+
+      function switchTab(tab, reveal) {
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+          var active = b.getAttribute('data-arg') === tab;
+          b.classList.toggle('active', active);
+          if (active) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
+        document.querySelectorAll('.panel').forEach(function (p) {
+          var active = p.id === 'panel-' + tab;
+          var changed = active && !p.classList.contains('active');
+          p.classList.toggle('active', active);
+          if (!active) p.classList.remove('panel-reveal');
+          else if (changed) p.classList.add('panel-reveal');
+        });
+        if (reveal) {
+          var target = tab === 'checklist' ? $('sosContacts') : document.querySelector('.tab-btn.active');
+          target.focus({ preventScroll: true });
+          (tab === 'checklist' ? target : document.querySelector('.tabs-wrap')).scrollIntoView({ block: 'start' });
+        }
       }
 
       function applyTheme(t) {
@@ -1413,7 +1638,9 @@
       }
 
       function updateCountdown() {
-        var diff = START_MS - Date.now();
+        var now = Date.now();
+        var diff = START_MS - now;
+        if (now >= TRIP_END_MS) { $('countdownPill').textContent = 'Trip Ended'; return; }
         if (diff <= 0) { $('countdownPill').textContent = 'Trip Live!'; return; }
         var d = Math.floor(diff / 86400000);
         var h = Math.floor((diff % 86400000) / 3600000);
@@ -1422,36 +1649,50 @@
         $('countdownPill').textContent = d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
       }
 
-      function copyText(txt, okMsg) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          toast(okMsg);
-        } catch (e) {
-          toast('Copy not supported on this browser.');
+      async function copyText(txt, okMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(txt);
+            toast(okMsg);
+            return;
+          } catch (e) {}
         }
+        var current = document.activeElement;
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.readOnly = true;
+        ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+        document.body.appendChild(ta);
+        var copied = false;
+        try {
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          copied = document.execCommand('copy') === true;
+        } catch (e) {
+        } finally {
+          ta.remove();
+          if (current && typeof current.focus === 'function') current.focus({ preventScroll: true });
+        }
+        toast(copied ? okMsg : 'Clipboard unavailable. Nothing was copied.');
       }
 
       function bindEvents() {
+        var filterActions = new Set(['day', 'loc', 'cat', 'stay-cat']);
         document.addEventListener('click', function (ev) {
           var el = ev.target.closest('[data-action]');
           if (!el) return;
           var act = el.getAttribute('data-action');
           var arg = el.getAttribute('data-arg');
           if (act === 'tab') switchTab(arg);
-          else if (act === 'goto-sos') switchTab('checklist');
+          else if (act === 'goto-sos') switchTab('checklist', true);
           else if (act === 'toggle-theme') { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); saveState(); }
           else if (act === 'copy-link') copyText(window.location.href, 'Trip link copied!');
           else if (act === 'share-wa') {
-            var msg = '🚙 *Tamilnadu and Kerala Trip*\nDec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | ~3,475 km\nFord EcoSport Diesel • 4 Adults • Est. ' + $('kpiTotal').textContent + '\n' + window.location.href;
+            var msg = '🚙 *Tamilnadu and Kerala Trip*\nDec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | ~' + simDistance.toLocaleString('en-IN') + ' km\nFord EcoSport Diesel • ' + simTravelers + ' travelers • Est. ' + $('kpiTotal').textContent + '\n' + window.location.href;
             window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
           } else if (act === 'toggle-gps') toggleGps();
           else if (act === 'toggle-demo') toggleDemo();
-          else if (act === 'map-node') { locFilter = arg; catFilter = 'All'; switchTab('places'); renderPlaces(); }
+          else if (act === 'map-node') { locFilter = arg; catFilter = 'All'; $('placeSearch').value = ''; renderPlaces(); switchTab('places', true); }
           else if (act === 'day') { dayFilter = arg; renderDays(); renderItin(); }
           else if (act === 'delay') {
             delayMins = parseInt(arg, 10) || 0;
@@ -1463,44 +1704,93 @@
           else if (act === 'cat') { catFilter = arg; renderPlaces(); }
           else if (act === 'stay-cat') { stayFilter = arg; renderStays(); }
           else if (act === 'add-toll') {
-            var tn = ($('tollName').value || 'Toll').trim();
-            var ta = parseFloat($('tollAmt').value);
-            if (ta > 0) { state.tolls.push({ name: tn, amt: ta }); $('tollName').value = ''; $('tollAmt').value = ''; saveState(); renderTolls(); }
-          } else if (act === 'reset-toll') { state.tolls = []; saveState(); renderTolls(); }
-          else if (act === 'add-exp') {
-            var ed = $('expDesc').value.trim(), ea = parseFloat($('expAmt').value), ec = $('expCat').value.trim(), ep = parseInt($('expPayer').value, 10) || 0;
-            if (ed && ea > 0) { state.expenses.push({ id: Date.now(), desc: ed, amt: ea, cat: ec, payer: ep }); $('expDesc').value = ''; $('expAmt').value = ''; $('expCat').value = ''; saveState(); renderExpenses(); toast('Expense added!'); }
+            var tn = $('tollName').value.trim().slice(0, 120) || 'Toll';
+            var ta = $('tollAmt').valueAsNumber;
+            if (!validAmount(ta) || !$('tollAmt').validity.valid) { toast('Enter a valid toll amount in rupees (up to two decimal places).'); return; }
+            if (state.tolls.length >= 2000) { toast('The toll log is full.'); return; }
+            state.tolls.push({ name: tn, amt: Math.round(ta * 100) / 100 });
+            $('tollName').value = '';
+            $('tollAmt').value = '';
+            saveState();
+            renderTolls();
+          } else if (act === 'reset-toll') {
+            if (!state.tolls.length || !window.confirm('Clear all toll entries and reset the balance to ₹4,500?')) return;
+            state.tolls = []; saveState(); renderTolls();
+          } else if (act === 'add-exp') {
+            var ed = $('expDesc').value.trim().slice(0, 300), ea = $('expAmt').valueAsNumber;
+            var ec = $('expCat').value.trim().slice(0, 120), ep = Number($('expPayer').value);
+            if (!ed || !validAmount(ea) || !$('expAmt').validity.valid) { toast('Enter an expense description and a valid amount (up to two decimal places).'); return; }
+            if (!Number.isInteger(ep) || ep < 0 || ep >= state.friends.length) return;
+            if (state.expenses.length >= 2000) { toast('The expense list is full.'); return; }
+            var id = window.crypto && typeof window.crypto.randomUUID === 'function'
+              ? window.crypto.randomUUID() : 'expense-' + Date.now();
+            while (state.expenses.some(function (e) { return e.id === id; })) id += '-1';
+            state.expenses.push({ id: id, desc: ed, amt: Math.round(ea * 100) / 100, cat: ec, payer: ep });
+            $('expDesc').value = ''; $('expAmt').value = ''; $('expCat').value = '';
+            if (saveState()) toast('Expense added!');
+            renderExpenses();
           } else if (act === 'del-exp') {
-            state.expenses = state.expenses.filter(function (e) { return String(e.id) !== arg; });
+            state.expenses = state.expenses.filter(function (e) { return e.id !== arg; });
             saveState(); renderExpenses();
+            document.querySelector('[data-action="add-exp"]').focus({ preventScroll: true });
           } else if (act === 'copy-sync') {
-            try { copyText(btoa(unescape(encodeURIComponent(JSON.stringify(state)))), 'Sync code copied for WhatsApp!'); } catch (e) {}
+            copyText(encodeSync(), 'Trip sync code copied. Share it only with your group.');
           } else if (act === 'import-sync') {
-            var code = window.prompt('Paste WhatsApp Sync Code:');
-            if (code) {
-              try {
-                var parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-                if (parsed && typeof parsed === 'object') {
-                  state = Object.assign(defaultState(), parsed);
-                  saveState();
-                  renderPlaces(); renderFriends(); renderExpenses(); renderTolls(); renderChecklist(); loadDocsVouchers();
-                  toast('Group state synced!');
-                }
-              } catch (e) { toast('Invalid sync code.'); }
-            }
+            var code = window.prompt('Paste a trip sync code:');
+            if (!code || !code.trim()) return;
+            var incoming;
+            try { incoming = decodeSync(code.trim()); }
+            catch (e) { toast('Invalid or unsupported sync code. No changes made.'); return; }
+            if (!window.confirm('Replace your shared trip data with this snapshot? (' + incoming.expenses.length +
+                ' expenses, ' + incoming.tolls.length + ' tolls.) Your vehicle details and booking notes will stay unchanged.')) return;
+            state = incoming;
+            var saved = saveState();
+            renderPlaces(); renderFriends(); renderExpenses(); renderTolls(); renderChecklist();
+            if (saved) toast('Trip data imported!');
           } else if (act === 'tmr-start') {
-            if (!drvTimer) {
-              $('timerState').textContent = 'Shift Active';
-              drvTimer = setInterval(function () {
-                if (drvLeft > 0) { drvLeft--; updateTimerUI(); }
-                else { clearInterval(drvTimer); drvTimer = null; $('timerState').textContent = 'SWAP DRIVERS!'; beep(); toast('3 hours complete — swap drivers!'); }
-              }, 1000);
-            }
+            if (drvDeadline !== null) return;
+            if (drvLeft === 0) { toast('Reset the timer before starting another shift.'); return; }
+            prepareAudio();
+            drvDeadline = Date.now() + drvLeft * 1000;
+            storeTimer();
+            setTimerLabel('Shift Active');
+            drvTimer = setInterval(tickTimer, 250, true);
           } else if (act === 'tmr-pause') {
-            if (drvTimer) { clearInterval(drvTimer); drvTimer = null; $('timerState').textContent = 'Paused'; }
+            if (drvDeadline === null) return;
+            tickTimer(true);
+            if (drvDeadline === null) return;
+            drvDeadline = null;
+            haltTimer();
+            storeTimer();
+            setTimerLabel('Paused');
           } else if (act === 'tmr-reset') {
-            if (drvTimer) { clearInterval(drvTimer); drvTimer = null; }
-            drvLeft = TIMER_TOTAL; updateTimerUI(); $('timerState').textContent = 'Ready for Shift';
+            haltTimer();
+            drvDeadline = null;
+            drvLeft = TIMER_TOTAL;
+            storeTimer();
+            updateTimerUI();
+            setTimerLabel('Ready for Shift');
+          }
+          if (filterActions.has(act)) {
+            var control = Array.from(document.querySelectorAll('.pill[data-action="' + act + '"]')).find(function (button) {
+              return button.getAttribute('data-arg') === arg;
+            });
+            if (control) control.focus({ preventScroll: true });
+          }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) tickTimer(true);
+        });
+        document.addEventListener('keydown', function (ev) {
+          if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.map-node')) {
+            ev.preventDefault();
+            var location = ev.target.getAttribute('data-arg');
+            locFilter = location;
+            catFilter = 'All';
+            $('placeSearch').value = '';
+            renderPlaces();
+            switchTab('places', true);
           }
         });
 
@@ -1534,9 +1824,18 @@
           } else if (act === 'vis') {
             var id = el.getAttribute('data-arg');
             state.visited[id] = el.checked; saveState(); renderPlaces();
+            var placeControl = Array.from($('placesGrid').querySelectorAll('[data-change="vis"]')).find(function (input) {
+              return input.getAttribute('data-arg') === id;
+            });
+            if (placeControl) placeControl.focus({ preventScroll: true });
           } else if (act === 'chk') {
             var ci = el.getAttribute('data-arg');
             state.checks[ci] = el.checked; saveState(); renderChecklist();
+            var checkbox = $('chkList').querySelectorAll('input')[Number(ci)];
+            if (checkbox) {
+              checkbox.focus({ preventScroll: true });
+              if (checkbox.checked) checkbox.parentElement.classList.add('checked-feedback');
+            }
           }
         });
       }
@@ -1558,7 +1857,8 @@
           renderExpenses();
           renderChecklist();
           loadDocsVouchers();
-          updateTimerUI();
+          restoreTimer();
+          switchTab('itinerary');
           bindEvents();
         } catch (err) {
           var box = $('fatalError');
