@@ -50,6 +50,7 @@ test('mobile itinerary, keyboard map controls, SOS jump and motion preferences',
     assert.equal(await page.locator('#itinList article').count(), 1);
     await page.locator('#itinSearch').fill('no-such-place');
     assert.match(await page.locator('#itinList').textContent(), /No matching/);
+    await page.locator('#mapDrawer > summary').click();
     await page.locator('.map-node[data-arg="Madurai"]').evaluate(node => node.focus());
     await page.keyboard.press('Enter');
     assert.equal(await tab(page, 'places').getAttribute('aria-current'), 'true');
@@ -80,6 +81,7 @@ test('decimal expenses reconcile, inputs render as text, and zero hotel cost is 
     await page.locator('#simGroup').fill('5');
     await page.locator('#simDist').fill('3200');
     await page.evaluate(() => { window.open = href => { window.lastShare = href; }; });
+    await page.locator('#shareMenu > summary').click();
     await action(page, 'share-wa').click();
     const shareText = await page.evaluate(() => new URL(window.lastShare).searchParams.get('text'));
     assert.match(shareText, /3,200 km/);
@@ -160,6 +162,7 @@ test('failed clipboard write is reported instead of claiming success', async () 
       document.execCommand = () => false;
     });
     await page.goto(url);
+    await page.locator('#shareMenu > summary').click();
     await action(page, 'copy-link').click();
     await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Nothing was copied'));
   });
@@ -168,6 +171,7 @@ test('failed clipboard write is reported instead of claiming success', async () 
 test('GPS permission, stop and pin are reflected in the map', async () => {
   await withPage(async page => {
     await page.goto(url);
+    await page.locator('#mapDrawer > summary').click();
     await action(page, 'toggle-gps').click();
     await page.waitForFunction(() => document.querySelector('#hudStatus').textContent === 'Live GPS');
     await action(page, 'toggle-gps').click();
@@ -200,4 +204,64 @@ test('rotation timer uses elapsed time, survives a reload, pauses and resets', a
     await action(page, 'tmr-reset').click();
     assert.equal(await page.locator('#timerVal').textContent(), '03:00:00');
   });
+});
+
+
+test('co-pilot opens with the next planned stop in view and puts navigation in thumb reach', async () => {
+  await withPage(async page => {
+    await page.clock.install({ time: new Date('2026-12-23T23:30:00+05:30') });
+    await page.goto(url);
+    assert.match(await page.locator('#nextTitle').textContent(), /Rollout from Hyderabad/);
+    assert.match(await page.locator('#nextTime').textContent(), /2:00 AM IST/);
+    assert.match(await page.locator('#nextCutoffText').textContent(), /Srirangam 5:30 PM break/);
+    const cta = page.locator('#nextNavigate');
+    const box = await cta.boundingBox();
+    assert.ok(box.y + box.height < 844 && box.height >= 44);
+    assert.equal(new URL(await cta.getAttribute('href')).hostname, 'www.google.com');
+    const bottomBar = await page.locator('.tabs-wrap').boundingBox();
+    assert.ok(bottomBar.y + bottomBar.height >= 843);
+    assert.ok(bottomBar.y > box.y + box.height);
+    assert.equal(await page.locator('#mapDrawer').getAttribute('open'), null);
+    assert.equal(await page.locator('#roadsideDrawer').getAttribute('open'), null);
+    assert.equal(await page.locator('#itinList .road-row').count(), 0);
+
+    await page.locator('#roadsideDrawer > summary').click();
+    assert.equal(await page.locator('#roadLinks a:visible').count(), 4);
+    const link = page.getByRole('link', { name: /tyre repair/i });
+    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('query'), 'tyre puncture shop near me');
+    await page.locator('#roadsideDrawer > summary').click();
+    await action(page, 'next-day').click();
+    assert.equal(await page.locator('#dayPills .active').getAttribute('data-arg'), '1');
+    const sticky = await page.locator('#dayPicker').evaluate(node => getComputedStyle(node).position);
+    assert.equal(sticky, 'sticky');
+    await page.locator('#itinList article .stop').last().scrollIntoViewIfNeeded();
+    const stickyAt = await page.locator('#dayPicker').boundingBox();
+    assert.ok(stickyAt.y >= 0 && stickyAt.y < 110);
+  }, { ...mobile, timezoneId: 'America/Los_Angeles', reducedMotion: 'reduce' });
+});
+
+test('day previews, fixed cutoffs, delay scenario and selected route stay in sync', async () => {
+  await withPage(async page => {
+    await page.clock.install({ time: new Date('2026-12-25T08:00:00+05:30') });
+    await page.goto(url);
+    assert.match(await page.locator('#nextTitle').textContent(), /Kalam Memorial/);
+    await page.locator('#dayPills [data-arg="5"]').click();
+    assert.match(await page.locator('#nextKicker').textContent(), /Day 5 preview/);
+    assert.match(await page.locator('#nextTitle').textContent(), /Scenic Hill Drive/);
+    await page.locator('#dly30').click();
+    assert.match(await page.locator('#nextTime').textContent(), /9:00 AM IST.*\+30 min/);
+    assert.match(await page.locator('#nextCutoffText').textContent(), /report 1 hr prior/);
+    assert.equal(await page.locator('#dly30').getAttribute('aria-pressed'), 'true');
+    await page.locator('#mapDrawer > summary').click();
+    assert.equal(await page.locator('#selectedRoute').getAttribute('visibility'), 'visible');
+    assert.equal(await page.locator('#mapSelection').textContent(), 'Day 5 route');
+    assert.equal((await page.locator('#selectedRoute').getAttribute('points')).split(' ').length, 2);
+    assert.equal(await page.locator('#selectedRoute').evaluate(node => getComputedStyle(node).animationName), 'none');
+    await page.locator('#dayPills [data-arg="all"]').click();
+    assert.equal(await page.locator('#selectedRoute').getAttribute('visibility'), 'hidden');
+    assert.match(await page.locator('#nextKicker').textContent(), /Next stop/);
+    await page.clock.fastForward(8 * 24 * 3600_000);
+    assert.match(await page.locator('#nextTitle').textContent(), /No more scheduled stops/);
+    assert.equal(await page.locator('#nextNavigate').isVisible(), false);
+  }, { reducedMotion: 'reduce' });
 });

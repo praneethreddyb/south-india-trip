@@ -3,8 +3,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamilnadu and Kerala Trip</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tamil Nadu and Kerala Trip</title>
   <style>
     :root, [data-theme="dark"] {
       --bg: #08101c;
@@ -83,209 +83,6 @@
       padding: 8px 0;
     }
     [data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.94); }
-    .topbar-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
-    .topbar-row-1 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 8px;
-    }
-    .countdown-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex-shrink: 1;
-    }
-    .countdown-lbl {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--amber);
-      text-transform: uppercase;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .countdown-pill {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-hi);
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: var(--text);
-      white-space: nowrap;
-      flex-shrink: 1;
-    }
-    .btn-theme {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 9px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-hi);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .btn-theme:hover { border-color: var(--emerald); }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex: 1.35 1 auto;
-      height: 36px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #047857, #065f46);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-util {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 9px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-hi);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-util[data-action="copy-link"] { flex: 1 1 auto; }
-    .btn-util[data-action="goto-sos"] { flex: 0.72 1 auto; }
-    .btn-util:hover { border-color: var(--emerald); }
-
-    @media (max-width: 360px) {
-      .countdown-lbl { font-size: 0.65rem; }
-      .countdown-pill { font-size: 0.7rem; padding: 3px 8px; }
-      .btn-theme { padding: 0 8px; font-size: 11px; }
-      .btn-wa, .btn-util { padding: 0 8px; font-size: 11px; gap: 4px; }
-    }
-
-    @media (min-width: 720px) {
-      .topbar-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .topbar-row-1 {
-        display: contents;
-      }
-      .countdown-wrap {
-        order: 1;
-      }
-      .top-actions {
-        order: 2;
-        width: auto;
-        gap: 8px;
-        flex-shrink: 0;
-      }
-      .btn-wa, .btn-util, .btn-theme {
-        flex: 0 0 auto;
-        height: 36px;
-      }
-      .btn-theme {
-        order: 3;
-      }
-    }
-    .countdown-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .countdown-lbl {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--amber);
-      text-transform: uppercase;
-    }
-    .countdown-pill {
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--bg-elev);
-      border: 1px solid var(--border-hi);
-      padding: 4px 11px;
-      border-radius: 999px;
-      color: var(--text);
-    }
-    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .btn-wa {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 34px; padding: 0 13px; border: none; border-radius: 999px;
-      background: linear-gradient(135deg, #047857, #065f46); color: #fff;
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .btn-util {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      height: 34px; padding: 0 10px; border-radius: 9px;
-      background: var(--bg-elev); border: 1px solid var(--border-hi);
-      color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .btn-util:hover { border-color: var(--emerald); }
-
-    /* Hero Card */
-    .hero { padding: 14px 0; }
-    .hero-card {
-      background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #047857 100%);
-      border: 1px solid rgba(110, 231, 183, 0.28);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 16px 40px rgba(4, 120, 87, 0.28);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: center;
-      color: #f8fafc;
-    }
-    @media (max-width: 940px) { .hero-card { grid-template-columns: 1fr; padding: 16px; } }
-    .hero-badge {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      background: rgba(6, 40, 31, 0.48);
-      border: 1px solid rgba(167, 243, 208, 0.28);
-      color: #ecfdf5; padding: 6px 12px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 700; margin-bottom: 12px;
-    }
-    .hero h1 {
-      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
-      font-weight: 800; letter-spacing: -0.02em; line-height: 1.12;
-      color: #ffffff; margin-bottom: 8px;
-    }
-    .hero-route {
-      font-size: 0.86rem; line-height: 1.55;
-      color: rgba(236, 253, 245, 0.9); margin-bottom: 16px;
-    }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -549,7 +346,6 @@
 
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .map-node:focus-visible .core { stroke: #fff; stroke-width: 2.5; }
-    #sosContacts, .tabs-wrap { scroll-margin-top: 130px; }
     .tab-btn, .t-btn, .t-sel, .sos-card, .chk-row { min-height: 44px; }
     .toast { max-width: calc(100vw - 24px); white-space: normal; border-radius: 12px; }
     .demo-leg { stroke-dasharray: 1; }
@@ -563,6 +359,181 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
+    /* Roadbook: trip context stays compact; the next decision gets the strongest contrast. */
+    :root { --topbar-height: 62px; --road-accent: #9a5b12; --road-gold: #f5cca1; }
+    [data-theme="dark"] { --road-accent: #f8c98d; }
+    [hidden] { display: none !important; }
+    .ui-icon {
+      display: block; width: 19px; height: 19px; flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .roadbook-bar, .roadbook-mark, .roadbook-actions { display: flex; align-items: center; }
+    .roadbook-bar { justify-content: space-between; gap: 10px; }
+    .roadbook-mark { gap: 8px; font-size: 0.9rem; font-weight: 850; letter-spacing: -0.02em; }
+    .roadbook-mark .ui-icon {
+      width: 30px; height: 30px; padding: 5px; border-radius: 9px;
+      background: var(--emerald-dk); color: white;
+    }
+    .roadbook-actions { justify-content: end; gap: 5px; }
+    .top-control {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px;
+      padding: 0 10px; border: 1px solid transparent; border-radius: 10px;
+      background: transparent; color: var(--text); font-size: 0.78rem; font-weight: 750;
+      cursor: pointer; white-space: nowrap;
+    }
+    .top-control .ui-icon { width: 16px; height: 16px; }
+    .top-control:hover, .share-menu[open] > summary { background: var(--bg-elev); border-color: var(--border); }
+    .top-control.top-sos { border-color: var(--rose); color: var(--text); }
+    .top-sos .ui-icon { color: var(--rose); }
+    .share-menu { position: relative; }
+    .share-menu summary, .trip-disclosure > summary { list-style: none; }
+    .share-menu summary::-webkit-details-marker, .trip-disclosure > summary::-webkit-details-marker { display: none; }
+    .share-options {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 5;
+      display: grid; gap: 6px; min-width: 180px; padding: 8px;
+      background: var(--bg-card); border: 1px solid var(--border-hi); border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .btn-wa, .btn-util {
+      display: inline-flex; justify-content: center; align-items: center;
+      min-height: 44px; padding: 0 12px; border: 1px solid var(--border-hi); border-radius: 9px;
+      background: var(--bg-elev); color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-wa { background: #047857; color: white; border-color: #047857; }
+    .trip-start { padding-top: clamp(12px, 3vw, 28px); padding-bottom: 14px; }
+    .trip-hero { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+    .trip-intro {
+      position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      min-height: 174px; padding: 19px 18px; border: 1px solid #2b6955; border-radius: 22px;
+      background: radial-gradient(ellipse at 100% 94%, #1e6551, transparent 74%), linear-gradient(135deg,#0c251f,#194839);
+      color: #f4fbf6;
+    }
+    .trip-topography {
+      width: min(62%, 360px); position: absolute; right: -10px; bottom: -13px; z-index: -1;
+      color: #75b59b; stroke: currentColor; opacity: .42;
+    }
+    .trip-topography .topography-route { stroke: var(--road-gold); stroke-width: 2.5; stroke-dasharray: 3 4; }
+    .trip-topography circle { fill: var(--road-gold); stroke: none; }
+    .trip-eyebrow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      font-size: .62rem; font-weight: 850; letter-spacing: .14em; color: #f7d2a9;
+    }
+    .trip-divider { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+    .trip-intro h1 {
+      max-width: 24ch; margin: 7px 0 4px; font-size: clamp(1.95rem, 6.8vw, 4rem);
+      font-weight: 820; line-height: 1.01; letter-spacing: -.055em;
+    }
+    .trip-title-break { display: none; }
+    .trip-subtitle { font-size: .84rem; color: #d1e9db; font-weight: 620; }
+    .countdown-pill {
+      margin-top: 10px; padding: 4px 8px; border: 1px solid #477462; border-radius: 7px;
+      font-size: .72rem; font-variant-numeric: tabular-nums; font-weight: 740;
+      color: #ecfdf5; background: #112e25;
+    }
+    .next-stop {
+      padding: clamp(15px, 3.5vw, 29px); display: grid; align-content: center; justify-items: start; min-width: 0;
+      border: 1px solid var(--border-hi); background: var(--bg-card);
+      border-radius: 22px; box-shadow: var(--shadow);
+    }
+    .next-kicker {
+      display: inline-flex; align-items: center; gap: 7px; font-size: .7rem; font-weight: 850;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--emerald);
+    }
+    .next-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .next-stop h2 {
+      margin: 5px 0 4px; font-size: clamp(1.32rem, 3.7vw, 2.2rem);
+      line-height: 1.1; letter-spacing: -.035em; overflow-wrap: anywhere;
+    }
+    .next-time { color: var(--muted); font-weight: 700; font-size: .84rem; }
+    .next-cutoff {
+      width: 100%; display: flex; gap: 8px; margin-top: 10px; align-items: center;
+      padding: 7px 9px; border-radius: 9px; border: 1px solid var(--amber-soft);
+      background: var(--amber-soft); color: var(--road-accent); font-size: .76rem; line-height: 1.35;
+    }
+    .next-cutoff .ui-icon { width: 16px; height: 16px; }
+    .next-actions { display: flex; gap: 7px; flex-wrap: wrap; width: 100%; margin-top: 12px; }
+    .next-navigate, .next-plan {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px;
+      padding: 0 13px; border-radius: 11px; border: 1px solid var(--border-hi);
+      background: var(--bg-elev); color: var(--text); font-size: .82rem; font-weight: 800; cursor: pointer;
+    }
+    .next-navigate { flex: 1 0 auto; background: #047857; color: #fff; border-color: #047857; }
+    .next-navigate:hover, .btn-wa:hover { background: #065f46; }
+    .next-plan .ui-icon { width: 14px; height: 14px; }
+    .trip-drawers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 10px; align-items: start; }
+    .trip-disclosure {
+      min-width: 0; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--bg-card);
+    }
+    .trip-disclosure > summary {
+      display: flex; align-items: center; gap: 7px; min-height: 46px;
+      padding: 0 10px; border-radius: 13px; cursor: pointer; font-size: .79rem; font-weight: 780;
+    }
+    .trip-disclosure > summary .ui-icon { width: 16px; height: 16px; }
+    .trip-disclosure > summary .ui-icon:last-child { margin-left: auto; color: var(--muted); transition: transform 180ms ease-out; }
+    .trip-disclosure[open] > summary .ui-icon:last-child { transform: rotate(180deg); }
+    .drawer-content { padding: 0 8px 8px; }
+    .trip-disclosure[open] .drawer-content { animation: panelReveal 180ms ease-out both; }
+    .roadside-content { color: var(--muted); font-size: .81rem; padding-inline: 12px; }
+    .roadside-content .road-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-top: 8px; }
+    .roadside-content .road-btn { min-height: 44px; justify-content: center; border-radius: 9px; }
+    .map-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .76rem; color: #cffafe; }
+    .map-status #hudStatus { font-weight: 800; color: #ecfdf5; }
+    .map-debug summary { cursor: pointer; color: #cffafe; font-size: .75rem; min-height: 44px; align-content: center; }
+    #selectedRoute.is-tracing { stroke-dasharray: 1; animation: traceLeg 420ms ease-out both; }
+    .day-picker {
+      position: sticky; top: var(--topbar-height); z-index: 20;
+      padding: 10px 0 8px; background: var(--bg);
+      border-bottom: 1px solid var(--border); margin-bottom: 9px;
+      scroll-margin-top: var(--topbar-height);
+    }
+    .day-picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .day-picker h2 { font-size: 1.07rem; letter-spacing: -.024em; }
+    #dayPills { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 7px; scrollbar-width: thin; }
+    #dayPills .pill { flex: 0 0 auto; min-height: 44px; min-width: 57px; display: grid; place-content: center; line-height: 1.15; border-radius: 10px; }
+    .day-pill-date { display: block; font-size: .67rem; opacity: .88; font-weight: 650; }
+    .itinerary-controls { padding: 10px 12px; }
+    #sosContacts, #tripContent, #itineraryHeading { scroll-margin-top: calc(var(--topbar-height) + 7px); }
+    .budget-summary { margin-bottom: 12px; }
+    .budget-summary .kpi { background: var(--bg-card); border-color: var(--border); }
+    .budget-summary .kpi-lbl { color: var(--muted); }
+    .budget-summary .kpi .kpi-val { color: var(--text); }
+    .budget-summary .kpi.accent { border-color: var(--emerald); background: var(--emerald-soft); }
+    .trip-disclosure .telemetry { background: #0c3129; }
+    .tab-btn .ui-icon { width: 17px; height: 17px; }
+    .tab-btn { transition: background 160ms ease, color 160ms ease; }
+    @media (min-width: 720px) {
+      .trip-hero { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+      .trip-intro { min-height: 230px; padding: 26px; }
+      .trip-title-break { display: inline; }
+      .trip-drawers { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+      .next-navigate { flex: 0 0 auto; min-width: 132px; }
+      .tabs-wrap .tabs-bar { justify-content: center; }
+    }
+    @media (max-width: 719px) {
+      .trip-drawers:has(.trip-disclosure[open]) { grid-template-columns: minmax(0,1fr); }
+      .tabs-wrap {
+        position: fixed; inset: auto 0 0; border-bottom: 0; z-index: 50;
+        margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg-card);
+        box-shadow: 0 -3px 20px rgba(0,0,0,.13);
+      }
+      .tabs-wrap > .container { padding-inline: 5px; }
+      .tabs-wrap .tabs-bar { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px; padding: 4px 0; overflow: visible; }
+      .tabs-wrap .tab-btn {
+        flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        min-height: 50px; padding: 3px 0; border-radius: 10px; font-size: .65rem;
+      }
+      .tabs-wrap .tab-count { display: none; }
+      body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+      .toast { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (max-width: 360px) {
+      .roadbook-mark span { display: none; }
+      .top-control { padding-inline: 7px; }
+      .trip-intro { padding: 15px; min-height: 161px; }
+      .next-stop { padding: 12px; }
+    }
+
     footer {
       text-align: center; font-size: 0.78rem; color: var(--dim);
       padding: 18px 14px 32px; border-top: 1px solid var(--border); margin-top: 12px;
@@ -572,68 +543,58 @@
 <body>
   <div id="fatalError" class="err-banner" role="alert"></div>
 
-  <!-- Sticky Top Utility Bar -->
+
+  <svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-route" viewBox="0 0 24 24"><path d="M5 21 19 3M4 15h5m6-6h5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-9m18 9v-5a3 3 0 0 0-3-3h-7v6m-8 0h18"/><circle cx="7" cy="12" r="2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-6 5h3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="m20 4-7 16-2.8-6.2L4 11l16-7Z"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol><symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 7a5 5 0 0 0-6-4l3 3-3 3-3-3a5 5 0 0 0 4 6l9 9 3-3-9-9"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M8 17V9a4 4 0 0 1 8 0v8M5 20h14v-3H5v3Zm-2-8H2m20 0h-1M4 5l2 2m14-2-2 2"/></symbol></svg>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-row-1">
-        <div class="countdown-wrap">
-          <span class="countdown-lbl">T-MINUS:</span>
-          <span class="countdown-pill" id="countdownPill">Calculating...</span>
-        </div>
-        <button class="btn-theme" id="themeBtn" data-action="toggle-theme">☀️ Light</button>
-      </div>
-      <div class="top-actions">
-        <button class="btn-wa" data-action="share-wa">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-1.6-.5-3.2-1.6-4.4-3.1-.5-.6-1.1-1.5-1.1-2.5 0-1 .5-1.6.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4.1.5.4l.7 1.8c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.7.8c.2.1.4.2.4.4.1.2.1.8-.1 1.3z"/></svg>
-          Share WhatsApp
-        </button>
-        <button class="btn-util" data-action="copy-link">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          Copy Link
-        </button>
-        <button class="btn-util" data-action="goto-sos">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg>
-          SOS
-        </button>
+    <div class="container roadbook-bar">
+      <div class="roadbook-mark"><svg class="ui-icon" aria-hidden="true"><use href="#i-route"></use></svg><span>Roadbook</span></div>
+      <div class="roadbook-actions">
+        <details id="shareMenu" class="share-menu">
+          <summary class="top-control"><svg class="ui-icon" aria-hidden="true"><use href="#i-share"></use></svg><span>Share</span></summary>
+          <div class="share-options">
+            <button class="btn-wa" data-action="share-wa">Share on WhatsApp</button>
+            <button class="btn-util" data-action="copy-link">Copy trip link</button>
+          </div>
+        </details>
+        <button class="top-control" id="themeBtn" data-action="toggle-theme">☀️ Light</button>
+        <button class="top-control top-sos" data-action="goto-sos"><svg class="ui-icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>SOS</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-card">
-        <div>
-          <div class="hero-badge">🚙 Ford EcoSport Diesel • 4 Adult Friends • Dec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026</div>
-          <h1>Tamilnadu and Kerala Trip</h1>
-          <p class="hero-route">
-            Hyderabad → Srirangam → Madurai → Rameswaram &amp; Dhanushkodi → Trivandrum &amp; Aazhimala → Varkala &amp; Pattaya Village → Alleppey → Thekkady → Munnar &amp; Suryanelli/Kolukkumalai → Coimbatore → Hyderabad
-          </p>
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="kpi-lbl">Circuit Distance</div>
-              <div class="kpi-val" id="kpiDist">~3,475 km</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-lbl">Stay &amp; Camp</div>
-              <div class="kpi-val">6 Hotels + 1 Camp (2 Rooms/night)</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-lbl">Fuel @ 16 km/L</div>
-              <div class="kpi-val" id="kpiFuel">~217 L (₹22,134)</div>
-            </div>
-            <div class="kpi accent">
-              <div class="kpi-lbl">Est. Group / Head</div>
-              <div class="kpi-val" id="kpiTotal">₹99,284 / ₹24,821</div>
-            </div>
-          </div>
+  <section class="trip-start container" aria-label="Trip overview">
+    <div class="trip-hero">
+      <div class="trip-intro">
+        <div class="trip-eyebrow"><span>THE SOUTH LOOP</span><span class="trip-divider"></span>24–31 DEC 2026</div>
+        <h1>Tamil Nadu<br class="trip-title-break" /> &amp; Kerala</h1>
+        <p class="trip-subtitle">8 days · Hyderabad round trip</p>
+        <span class="countdown-pill" id="countdownPill">Calculating…</span>
+        <svg class="trip-topography" viewBox="0 0 270 150" fill="none" aria-hidden="true">
+          <path d="M-30 115Q35 2 113 41T268 27M-25 129Q35 14 112 53T280 34M-20 143Q35 28 111 65T292 41M-15 157Q35 42 110 77T304 48M-10 171Q35 56 109 89T316 55M-5 185Q35 70 108 101T328 62"/>
+          <path class="topography-route" d="M12 113Q48 65 84 63T152 94T238 37"/>
+          <circle cx="12" cy="113" r="4"/><circle cx="238" cy="37" r="4"/>
+        </svg>
+      </div>
+      <article class="next-stop" aria-labelledby="nextTitle">
+        <div class="next-kicker"><span class="next-dot"></span><span id="nextKicker">Next stop</span></div>
+        <h2 id="nextTitle">Loading itinerary…</h2>
+        <p class="next-time" id="nextTime"></p>
+        <div class="next-cutoff" id="nextCutoff" hidden>
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-alert"></use></svg><p><strong>Day cutoff</strong><br /><span id="nextCutoffText"></span></p>
         </div>
-
-        <!-- Live Loop Telemetry -->
-        <div class="telemetry">
+        <div class="next-actions" id="nextActions" hidden>
+          <a class="next-navigate" id="nextNavigate" href="#" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="#i-compass"></use></svg> Navigate</a>
+          <button class="next-plan" data-action="next-day">Day plan <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </div>
+      </article>
+    </div>
+    <div class="trip-drawers">
+      <details class="trip-disclosure" id="mapDrawer">
+        <summary><svg class="ui-icon" aria-hidden="true"><use href="#i-map"></use></svg> <span>Trip map</span> <svg class="ui-icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+        <div class="drawer-content">        <div class="telemetry">
           <div class="tel-head">
-            <span>TRIP MAP · SCHEMATIC</span>
-            <span class="tel-badge">8D / 7N</span>
+            <span id="mapSelection">Full trip route</span>
+            <span class="tel-badge">Schematic · not for navigation</span>
           </div>
           <div class="map-box">
             <svg id="routeSvg" viewBox="0 0 360 310" aria-label="South India Route Map">
@@ -643,6 +604,7 @@
               <line x1="0" y1="155" x2="360" y2="155" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
               <line x1="0" y1="230" x2="360" y2="230" stroke="rgba(167,243,208,0.08)" stroke-dasharray="3,4" />
               <polyline id="routeLine" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round" />
+              <polyline id="selectedRoute" pathLength="1" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" visibility="hidden" />
               <polyline id="progressLine" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" />
               <line id="demoLeg" class="demo-leg" pathLength="1" visibility="hidden" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
               <g id="mapNodes"></g>
@@ -660,50 +622,61 @@
               <option value="">Pin Current Spot...</option>
             </select>
           </div>
-          <div class="hud">
-            <div><span class="m">STATUS:</span> <span id="hudStatus">Standby</span></div>
+          <div class="map-status"><span id="hudStatus" role="status">Standby</span><span id="hudNearest">Choose a stop or turn on GPS.</span></div>
+          <p class="hud-warn" id="hudWarn" style="display:none;"></p>
+          <details class="map-debug">
+            <summary>GPS details</summary>
+            <div class="hud">
             <div><span class="m">ACC:</span> <span id="hudAcc">--</span></div>
             <div><span class="m">SPEED:</span> <span id="hudSpeed">0 km/h</span></div>
             <div><span class="m">COORDS:</span> <span id="hudCoords">--, --</span></div>
-            <div style="grid-column:1/-1;"><span class="m">NEAREST:</span> <span id="hudNearest">Hyderabad (D1/D8)</span></div>
-            <div class="hud-warn" id="hudWarn" style="display:none;"></div>
-          </div>
+            </div>
+          </details>
         </div>
-      </div>
+        </div>
+      </details>
+      <details class="trip-disclosure" id="roadsideDrawer">
+        <summary><svg class="ui-icon" aria-hidden="true"><use href="#i-tools"></use></svg> <span>Roadside tools</span> <svg class="ui-icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+        <div class="drawer-content roadside-content">
+          <p>Find essentials nearby in Google Maps.</p>
+          <div class="road-row" id="roadLinks"></div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- Navigation Tabs -->
   <div class="tabs-wrap">
     <div class="container">
       <nav class="tabs-bar" aria-label="Trip sections">
-        <button class="tab-btn active" data-action="tab" data-arg="itinerary">📅 Itinerary</button>
-        <button class="tab-btn" data-action="tab" data-arg="places">📍 Places <span class="tab-count" id="placesTabCnt">0</span></button>
-        <button class="tab-btn" data-action="tab" data-arg="stays">🏨 Stays &amp; Food</button>
-        <button class="tab-btn" data-action="tab" data-arg="budget">💰 Budget</button>
-        <button class="tab-btn" data-action="tab" data-arg="checklist">✅ Checklist &amp; SOS</button>
+        <button class="tab-btn active" data-action="tab" data-arg="itinerary" aria-controls="panel-itinerary"><svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Itinerary</span></button>
+        <button class="tab-btn" data-action="tab" data-arg="places" aria-controls="panel-places"><svg class="ui-icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Places</span> <span class="tab-count" id="placesTabCnt" aria-hidden="true">0</span></button>
+        <button class="tab-btn" data-action="tab" data-arg="stays" aria-controls="panel-stays"><svg class="ui-icon" aria-hidden="true"><use href="#i-bed"></use></svg><span>Stays</span></button>
+        <button class="tab-btn" data-action="tab" data-arg="budget" aria-controls="panel-budget"><svg class="ui-icon" aria-hidden="true"><use href="#i-wallet"></use></svg><span>Budget</span></button>
+        <button class="tab-btn" data-action="tab" data-arg="checklist" aria-controls="panel-checklist"><svg class="ui-icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Checklist</span></button>
       </nav>
     </div>
   </div>
 
-  <main class="container">
+  <main class="container" id="tripContent">
     <!-- TAB 1: ITINERARY -->
     <section class="panel active" id="panel-itinerary">
-      <div class="card">
-        <div class="filter-head">
-          <span class="filter-lbl">Filter by Day (Dec 24 – Dec 31, 2026)</span>
-          <span class="filter-stat" id="itinStat">Showing All 8 Days</span>
+      <div class="day-picker" id="dayPicker" aria-label="Filter the itinerary by day">
+        <div class="day-picker-heading">
+          <h2 id="itineraryHeading" tabindex="-1">Itinerary</h2>
+          <span class="filter-stat" id="itinStat">Showing all 8 days</span>
         </div>
-        <div class="pill-row" id="dayPills"></div>
+        <div class="pill-row" id="dayPills" role="group" aria-label="Itinerary days"></div>
+      </div>
+      <div class="card itinerary-controls">
         <div class="search-row">
           <div class="search-wrap">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" class="input" id="itinSearch" placeholder="Search stop, temple, dress code, timing..." data-input="itin-search" />
+            <input type="search" class="input" id="itinSearch" aria-label="Search itinerary stops" placeholder="Search stop, temple, dress code, timing..." data-input="itin-search" />
           </div>
-          <div class="pill-row" style="width:auto;">
-            <button class="pill active" id="dly0" data-action="delay" data-arg="0">On Time</button>
-            <button class="pill" id="dly30" data-action="delay" data-arg="30">+30m Late</button>
-            <button class="pill" id="dly60" data-action="delay" data-arg="60">+1h Late</button>
+          <div class="pill-row" role="group" aria-label="Simulated delay">
+            <button class="pill active" aria-pressed="true" id="dly0" data-action="delay" data-arg="0">On Time</button>
+            <button class="pill" aria-pressed="false" id="dly30" data-action="delay" data-arg="30">+30m Late</button>
+            <button class="pill" aria-pressed="false" id="dly60" data-action="delay" data-arg="60">+1h Late</button>
           </div>
         </div>
       </div>
@@ -711,7 +684,7 @@
     </section>
 
     <!-- TAB 2: PLACES -->
-    <section class="panel" id="panel-places">
+    <section class="panel" id="panel-places" tabindex="-1">
       <div class="card">
         <div class="filter-head">
           <span class="filter-lbl">Select Location to View Planned Places</span>
@@ -730,7 +703,7 @@
     </section>
 
     <!-- TAB 3: STAYS & FOOD -->
-    <section class="panel" id="panel-stays">
+    <section class="panel" id="panel-stays" tabindex="-1">
       <div class="card">
         <div class="filter-head">
           <span class="filter-lbl">Stays, Food &amp; Highway Stops</span>
@@ -742,7 +715,26 @@
     </section>
 
     <!-- TAB 4: BUDGET -->
-    <section class="panel" id="panel-budget">
+    <section class="panel" id="panel-budget" tabindex="-1">
+      <div class="budget-summary">          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-lbl">Circuit Distance</div>
+              <div class="kpi-val" id="kpiDist">~3,475 km</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Stay &amp; Camp</div>
+              <div class="kpi-val">6 Hotels + 1 Camp (2 Rooms/night)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Estimated fuel</div>
+              <div class="kpi-val" id="kpiFuel">~217 L (₹22,134)</div>
+            </div>
+            <div class="kpi accent">
+              <div class="kpi-lbl">Est. Group / Head</div>
+              <div class="kpi-val" id="kpiTotal">₹99,284 / ₹24,821</div>
+            </div>
+          </div>
+      </div>
       <div class="card">
         <div class="filter-head">
           <span class="filter-lbl">EcoSport Diesel &amp; Budget Simulator</span>
@@ -804,7 +796,7 @@
     </section>
 
     <!-- TAB 5: CHECKLIST & SOS -->
-    <section class="panel" id="panel-checklist">
+    <section class="panel" id="panel-checklist" tabindex="-1">
       <div class="card">
         <div class="filter-head"><h2 class="filter-lbl" id="sosContacts" tabindex="-1">One-Tap SOS &amp; Temple Contacts</h2></div>
         <div class="sos-grid">
@@ -869,7 +861,7 @@
     </section>
   </main>
 
-  <footer>Tamilnadu and Kerala Trip • Dec 24–31, 2026 • Ford EcoSport Diesel • Safe Travels!</footer>
+  <footer>Tamil Nadu and Kerala Trip • Dec 24–31, 2026 • Ford EcoSport Diesel • Safe Travels!</footer>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -879,7 +871,13 @@
       var STORE_KEY = 'tnkl_trip_v4';
       var TIMER_KEY = STORE_KEY + '_timer';
       var TRIP_END_MS = new Date('2026-12-31T20:00:00+05:30').getTime();
+      var FIRST_DAY_MS = new Date('2026-12-24T00:00:00+05:30').getTime();
       var START_MS = new Date('2026-12-24T02:00:00+05:30').getTime();
+      var DAY_MS = 86400000;
+      var TRIP_ZONE = 'Asia/Kolkata';
+      var shortDate = new Intl.DateTimeFormat('en-IN', { timeZone: TRIP_ZONE, weekday: 'short', day: 'numeric', month: 'short' });
+      var dayDate = new Intl.DateTimeFormat('en-IN', { timeZone: TRIP_ZONE, day: 'numeric', month: 'short' });
+      var clockTime = new Intl.DateTimeFormat('en-IN', { timeZone: TRIP_ZONE, hour: 'numeric', minute: '2-digit', hour12: true });
       var FASTAG_INIT = 4500;
       var TIMER_TOTAL = 3 * 3600;
 
@@ -895,6 +893,12 @@
       var simDistance = 3475;
       var simTravelers = 4;
       var dayFilter = 'all';
+      var nextViewKey = '';
+      var nextDay = null;
+      var routeDays = [
+        ['hyd','srg','mdu'], ['mdu','rmm'], ['rmm','tvm'], ['tvm','vrk','alp'],
+        ['alp','thk'], ['thk','mun','sur'], ['sur','mun','cbe'], ['cbe','hyd']
+      ];
       var delayMins = 0;
       var locFilter = 'All Locations';
       var catFilter = 'All';
@@ -1272,6 +1276,7 @@
         $('demoBtn').textContent = '▶ Demo Drive';
         $('progressLine').setAttribute('points', '');
         $('demoLeg').setAttribute('visibility', 'hidden');
+        renderSelectedRoute(false);
       }
       function stopGps() {
         gpsGeneration++;
@@ -1340,6 +1345,7 @@
         };
         tick();
         demoTimer = setInterval(tick, 1800);
+        renderSelectedRoute(false);
       }
 
       function shiftTimeStr(s, mins) {
@@ -1352,12 +1358,104 @@
         });
       }
 
+      function stopTime(day, stop) {
+        var match = stop.t.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (!match) return NaN;
+        var hours = Number(match[1]) % 12 + (match[3].toUpperCase() === 'PM' ? 12 : 0);
+        return FIRST_DAY_MS + (day.day - 1) * DAY_MS + (hours * 60 + Number(match[2]) + delayMins) * 60000;
+      }
+
+      function renderNext(now) {
+        var preview = dayFilter !== 'all';
+        var days = preview ? itinerary.filter(function (day) { return String(day.day) === dayFilter; }) : itinerary;
+        var selected = null;
+        days.some(function (day) {
+          return day.stops.some(function (stop) {
+            var time = stopTime(day, stop);
+            if (!Number.isFinite(time) || (!preview && time < now)) return false;
+            selected = { day: day, stop: stop, time: time };
+            return true;
+          });
+        });
+        var key = selected ? [dayFilter, selected.day.day, selected.time, selected.stop.name].join('|') : 'finished';
+        if (key === nextViewKey) return;
+        nextViewKey = key;
+        nextDay = selected && selected.day.day;
+        $('nextActions').hidden = !selected;
+        $('nextCutoff').hidden = !selected || !selected.day.cutoffs.length;
+        if (!selected) {
+          $('nextKicker').textContent = 'The South Loop';
+          $('nextTitle').textContent = 'No more scheduled stops';
+          $('nextTime').textContent = 'Browse any day below to revisit the plan.';
+          $('nextNavigate').removeAttribute('href');
+          return;
+        }
+        $('nextKicker').textContent = (preview ? 'Day ' + nextDay + ' preview' : 'Next stop · Day ' + nextDay);
+        $('nextTitle').textContent = selected.stop.name;
+        $('nextTime').textContent = shortDate.format(selected.time) + ' · ' + clockTime.format(selected.time).toUpperCase() +
+          ' IST' + (delayMins ? ' · +' + delayMins + ' min scenario' : ' · Planned');
+        $('nextCutoffText').textContent = selected.day.cutoffs.join(' · ');
+        $('nextNavigate').href = mapsUrl(selected.stop.q);
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && $('nextTitle').animate) {
+          $('nextTitle').animate([{ opacity: 0.65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 180, easing: 'ease-out' });
+        }
+      }
+
+      function renderSelectedRoute(animate) {
+        var selected = routeDays[Number(dayFilter) - 1];
+        var route = $('selectedRoute');
+        route.classList.remove('is-tracing');
+        route.setAttribute('visibility', selected && !demoTimer ? 'visible' : 'hidden');
+        $('mapSelection').textContent = demoTimer ? 'Drive demo' : selected ? 'Day ' + dayFilter + ' route' : 'Full trip route';
+        route.setAttribute('points', (selected || []).map(function (id) {
+          var node = mapNodes.find(function (n) { return n.id === id; });
+          var point = project(node.lat, node.lon);
+          return point.x + ',' + point.y;
+        }).join(' '));
+        if (selected && animate && !demoTimer && $('mapDrawer').open) {
+          route.getBoundingClientRect();
+          route.classList.add('is-tracing');
+        }
+      }
+
+      function renderRoadLinks() {
+        var roadside = [
+          ['⛽ Diesel', 'diesel pump near me'],
+          ['🚻 Restroom', 'clean restroom highway restaurant near me'],
+          ['🛞 Tyre repair', 'tyre puncture shop near me'],
+          ['🏥 Pharmacy', '24 hour pharmacy near me']
+        ];
+        $('roadLinks').innerHTML = roadside.map(function (item) {
+          return '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl(item[1]) + '">' + item[0] + '</a>';
+        }).join('');
+      }
+
       function renderDays() {
-        $('dayPills').innerHTML = '<button class="pill ' + (dayFilter === 'all' ? 'active' : '') + '" data-action="day" data-arg="all">All Days</button>' +
-          itinerary.map(function (d) {
-            return '<button class="pill ' + (dayFilter === String(d.day) ? 'active' : '') + '" data-action="day" data-arg="' + d.day + '">' + d.pill + '</button>';
-          }).join('');
-        $('itinStat').textContent = dayFilter === 'all' ? 'Showing All 8 Days' : 'Showing Day ' + dayFilter;
+        var strip = $('dayPills');
+        var oldScroll = strip.scrollLeft;
+        function pill(value, label, date) {
+          var active = dayFilter === value;
+          return '<button class="pill ' + (active ? 'active' : '') + '" aria-pressed="' + active + '" data-action="day" data-arg="' +
+            value + '">' + label + (date ? '<span class="day-pill-date">' + date + '</span>' : '') + '</button>';
+        }
+        strip.innerHTML = pill('all', 'All days', '') + itinerary.map(function (day) {
+          return pill(String(day.day), 'Day ' + day.day, dayDate.format(FIRST_DAY_MS + (day.day - 1) * DAY_MS));
+        }).join('');
+        strip.scrollLeft = oldScroll;
+        var selected = strip.querySelector('.active');
+        var bounds = strip.getBoundingClientRect(), target = selected.getBoundingClientRect();
+        if (target.right > bounds.right) strip.scrollLeft += target.right - bounds.right + 4;
+        if (target.left < bounds.left) strip.scrollLeft -= bounds.left - target.left + 4;
+        $('itinStat').textContent = dayFilter === 'all' ? 'All ' + itinerary.length + ' days' : 'Day ' + dayFilter + ' of ' + itinerary.length;
+      }
+
+      function setDay(value) {
+        dayFilter = value;
+        renderDays();
+        renderItin();
+        renderNext(Date.now());
+        renderSelectedRoute(true);
       }
 
       function renderItin() {
@@ -1371,12 +1469,6 @@
           return '<article class="card">' +
             '<div class="day-head"><div><div class="day-kicker">Day ' + d.day + ' • ' + d.date + '</div><div class="day-title">' + d.title + '</div></div><div class="day-meta">' + d.meta + '</div></div>' +
             (badges ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' + badges + '</div>' : '') +
-            '<div class="road-row">' +
-              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('diesel pump near me') + '">⛽ Diesel</a>' +
-              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('clean restroom highway restaurant near me') + '">🚻 Restroom</a>' +
-              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('tyre puncture shop near me') + '">🛞 Puncture</a>' +
-              '<a class="road-btn" target="_blank" rel="noopener" href="' + mapsUrl('24 hour pharmacy near me') + '">🏥 Pharmacy</a>' +
-            '</div>' +
             '<div class="stops">' + st.map(function (s) {
               var riskTag = (delayMins > 0 && s.risk) ? ' <span class="badge b-rose">Cutoff Risk</span>' : '';
               return '<div class="stop"><div class="stop-time">' + shiftTimeStr(s.t, delayMins) + '</div><div><div class="stop-title">' + s.name + riskTag + '</div><div class="stop-note">' + s.note + '</div><a class="stop-link" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Navigate in Google Maps →</a></div></div>';
@@ -1624,9 +1716,10 @@
           else if (changed) p.classList.add('panel-reveal');
         });
         if (reveal) {
-          var target = tab === 'checklist' ? $('sosContacts') : document.querySelector('.tab-btn.active');
+          var target = reveal === 'sos' ? $('sosContacts') : tab === 'itinerary' ? $('itineraryHeading') : $('panel-' + tab);
           target.focus({ preventScroll: true });
-          (tab === 'checklist' ? target : document.querySelector('.tabs-wrap')).scrollIntoView({ block: 'start' });
+          var scrollTarget = reveal === 'sos' ? target : tab === 'itinerary' ? $('dayPicker') : $('tripContent');
+          scrollTarget.scrollIntoView({ block: 'start' });
         }
       }
 
@@ -1639,14 +1732,17 @@
 
       function updateCountdown() {
         var now = Date.now();
+        renderNext(now);
         var diff = START_MS - now;
-        if (now >= TRIP_END_MS) { $('countdownPill').textContent = 'Trip Ended'; return; }
-        if (diff <= 0) { $('countdownPill').textContent = 'Trip Live!'; return; }
-        var d = Math.floor(diff / 86400000);
-        var h = Math.floor((diff % 86400000) / 3600000);
-        var m = Math.floor((diff % 3600000) / 60000);
-        var s = Math.floor((diff % 60000) / 1000);
-        $('countdownPill').textContent = d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+        if (now >= TRIP_END_MS) { $('countdownPill').textContent = 'Planned trip window ended'; return; }
+        if (diff <= 0) {
+          $('countdownPill').textContent = 'Trip day ' + (1 + Math.floor((now - FIRST_DAY_MS) / DAY_MS)) + ' of ' + itinerary.length;
+          return;
+        }
+        var minutes = Math.ceil(diff / 60000);
+        var d = Math.floor(minutes / 1440), h = Math.floor((minutes % 1440) / 60), m = minutes % 60;
+        var label = 'Starts in ' + (d ? d + 'd ' : '') + (h ? h + 'h ' : '') + m + 'm';
+        if ($('countdownPill').textContent !== label) $('countdownPill').textContent = label;
       }
 
       async function copyText(txt, okMsg) {
@@ -1678,28 +1774,55 @@
 
       function bindEvents() {
         var filterActions = new Set(['day', 'loc', 'cat', 'stay-cat']);
+        var shareMenu = $('shareMenu');
+        function closeShare(restoreFocus) {
+          if (!shareMenu.open) return;
+          shareMenu.open = false;
+          if (restoreFocus) shareMenu.querySelector('summary').focus({ preventScroll: true });
+        }
+        $('mapDrawer').addEventListener('toggle', function () {
+          renderSelectedRoute(this.open);
+          if (!this.open && demoTimer) stopDemo();
+        });
         document.addEventListener('click', function (ev) {
+          if (!shareMenu.contains(ev.target)) closeShare(false);
           var el = ev.target.closest('[data-action]');
           if (!el) return;
           var act = el.getAttribute('data-action');
           var arg = el.getAttribute('data-arg');
-          if (act === 'tab') switchTab(arg);
-          else if (act === 'goto-sos') switchTab('checklist', true);
+          if (act === 'tab') {
+            if (!el.classList.contains('active')) switchTab(arg, true);
+            else if (arg === 'itinerary') $('dayPicker').scrollIntoView({ block: 'start' });
+          }
+          else if (act === 'goto-sos') switchTab('checklist', 'sos');
+          else if (act === 'next-day' && nextDay) {
+            switchTab('itinerary');
+            $('itinSearch').value = '';
+            setDay(String(nextDay));
+            switchTab('itinerary', true);
+          }
           else if (act === 'toggle-theme') { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); saveState(); }
-          else if (act === 'copy-link') copyText(window.location.href, 'Trip link copied!');
+          else if (act === 'copy-link') {
+            closeShare(true);
+            copyText(window.location.href, 'Trip link copied!');
+          }
           else if (act === 'share-wa') {
-            var msg = '🚙 *Tamilnadu and Kerala Trip*\nDec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | ~' + simDistance.toLocaleString('en-IN') + ' km\nFord EcoSport Diesel • ' + simTravelers + ' travelers • Est. ' + $('kpiTotal').textContent + '\n' + window.location.href;
+            var msg = '🚙 *Tamil Nadu and Kerala Trip*\nDec 24 (2:00 AM) → Dec 31 (8:00 PM), 2026 | ~' + simDistance.toLocaleString('en-IN') + ' km\nFord EcoSport Diesel • ' + simTravelers + ' travelers • Est. ' + $('kpiTotal').textContent + '\n' + window.location.href;
+            closeShare(true);
             window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
           } else if (act === 'toggle-gps') toggleGps();
           else if (act === 'toggle-demo') toggleDemo();
           else if (act === 'map-node') { locFilter = arg; catFilter = 'All'; $('placeSearch').value = ''; renderPlaces(); switchTab('places', true); }
-          else if (act === 'day') { dayFilter = arg; renderDays(); renderItin(); }
+          else if (act === 'day') setDay(arg);
           else if (act === 'delay') {
             delayMins = parseInt(arg, 10) || 0;
-            $('dly0').classList.toggle('active', delayMins === 0);
-            $('dly30').classList.toggle('active', delayMins === 30);
-            $('dly60').classList.toggle('active', delayMins === 60);
+            document.querySelectorAll('[data-action="delay"]').forEach(function (button) {
+              var on = Number(button.getAttribute('data-arg')) === delayMins;
+              button.classList.toggle('active', on);
+              button.setAttribute('aria-pressed', String(on));
+            });
             renderItin();
+            renderNext(Date.now());
           } else if (act === 'loc') { locFilter = arg; renderPlaces(); }
           else if (act === 'cat') { catFilter = arg; renderPlaces(); }
           else if (act === 'stay-cat') { stayFilter = arg; renderStays(); }
@@ -1783,6 +1906,7 @@
           if (!document.hidden) tickTimer(true);
         });
         document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && shareMenu.open) closeShare(true);
           if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.map-node')) {
             ev.preventDefault();
             var location = ev.target.getAttribute('data-arg');
@@ -1847,7 +1971,14 @@
           updateCountdown();
           setInterval(updateCountdown, 1000);
           renderMap();
+          renderRoadLinks();
           renderDays();
+          var bar = document.querySelector('.topbar');
+          var sizeBar = function () {
+            document.documentElement.style.setProperty('--topbar-height', bar.getBoundingClientRect().height + 'px');
+          };
+          sizeBar();
+          if (window.ResizeObserver) new ResizeObserver(sizeBar).observe(bar);
           renderItin();
           renderPlaces();
           renderStays();
