@@ -5,14 +5,28 @@ import { after, before, test } from 'node:test';
 import { chromium, devices } from 'playwright';
 
 const html = await readFile(new URL('../index.html', import.meta.url));
-const server = createServer((_request, response) => {
-  response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  response.end(html);
+const worker = await readFile(new URL('../sw.js', import.meta.url));
+const mount = '/south-india-trip/';
+let cutConnection = false;
+const server = createServer((request, response) => {
+  if (cutConnection) { response.destroy(); return; }
+  const path = new URL(request.url, 'http://localhost').pathname;
+  const headers = { 'Cache-Control': 'no-store' };
+  if (path === mount + 'sw.js') {
+    response.writeHead(200, { ...headers, 'Content-Type': 'text/javascript; charset=utf-8' });
+    response.end(worker);
+  } else if (path === mount || path === mount + 'index.html') {
+    response.writeHead(200, { ...headers, 'Content-Type': 'text/html; charset=utf-8' });
+    response.end(html);
+  } else {
+    response.writeHead(404, headers);
+    response.end('Not part of the roadbook');
+  }
 });
 let url, browser;
 before(async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  url = 'http://127.0.0.1:' + server.address().port;
+  url = 'http://127.0.0.1:' + server.address().port + mount;
   const executablePath = process.env.CHROMIUM_PATH;
   browser = await chromium.launch(executablePath ? { executablePath } : {});
 });
@@ -22,13 +36,13 @@ after(async () => {
 });
 
 async function withPage(run, options = {}) {
-  const context = await browser.newContext(options);
+  const context = await browser.newContext({ serviceWorkers: 'block', ...options });
   try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await run(page, context);
-    assert.equal(await page.locator('#fatalError').textContent(), '');
+    if (!page.isClosed()) assert.equal(await page.locator('#fatalError').textContent(), '');
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
@@ -264,4 +278,96 @@ test('day previews, fixed cutoffs, delay scenario and selected route stay in syn
     assert.match(await page.locator('#nextTitle').textContent(), /No more scheduled stops/);
     assert.equal(await page.locator('#nextNavigate').isVisible(), false);
   }, { reducedMotion: 'reduce' });
+});
+
+
+test('saves the scoped roadbook and reopens in a new tab with the browser and server offline', async () => {
+  await withPage(async (page, context) => {
+    await page.goto(url);
+    await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent === 'Available offline');
+    assert.equal(await page.evaluate(() => navigator.serviceWorker.controller.scriptURL), url + 'sw.js');
+
+    await tab(page, 'stays').click();
+    const lodging = page.locator('#stayAddress0');
+    await lodging.fill('42 Sample Road, Madurai');
+    assert.match(decodeURIComponent(await page.locator('[data-stay-link="0"]').getAttribute('href')), /42 Sample Road/);
+    await page.close();
+    cutConnection = true;
+    try {
+      await context.setOffline(true);
+      const reopened = await context.newPage();
+      const reopenedErrors = [];
+      reopened.on('pageerror', error => reopenedErrors.push(error.message));
+      const response = await reopened.goto(url + '?saved=1');
+      assert.equal(response.fromServiceWorker(), true);
+      assert.match(await reopened.locator('h1').textContent(), /Tamil Nadu/);
+      await reopened.waitForFunction(() => document.querySelector('#offlineStatus').dataset.ready === 'true');
+      assert.equal(await reopened.locator('#offlineStatus').textContent(), 'Offline · saved copy');
+      assert.equal(await reopened.locator('#itinList article').count(), 8);
+      await tab(reopened, 'stays').click();
+      assert.equal(await reopened.locator('#stayAddress0').inputValue(), '42 Sample Road, Madurai');
+      await action(reopened, 'goto-sos').click();
+      assert.equal(await reopened.locator('a[href="tel:112"]').isVisible(), true);
+      const explicit = await reopened.goto(url + 'index.html');
+      assert.equal(explicit.fromServiceWorker(), true);
+      assert.equal(await reopened.locator('#fatalError').textContent(), '');
+      assert.deepEqual(reopenedErrors, []);
+      await assert.rejects(reopened.goto(new URL('/unrelated.html', url).href));
+    } finally {
+      cutConnection = false;
+      await context.setOffline(false);
+    }
+  }, { ...mobile, serviceWorkers: 'allow' });
+});
+
+test('Passenger mode is uncluttered, keeps SOS one tap away, and restores persisted trip progress', async () => {
+  await withPage(async page => {
+    await page.clock.install({ time: new Date('2026-12-23T12:00:00+05:30') });
+    await page.goto(url);
+    const title = page.locator('#nextTitle');
+    await action(page, 'passenger').click();
+    assert.equal(await action(page, 'passenger').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.tabs-wrap').isVisible(), false);
+    assert.equal(await page.locator('#roadsideDrawer').isVisible(), false);
+    assert.equal(await page.locator('#nextNavigate').isVisible(), true);
+
+    assert.match(await title.textContent(), /Rollout from Hyderabad/);
+    await action(page, 'stop-done').click();
+    assert.match(await title.textContent(), /Highway Breakfast Break/);
+    await action(page, 'stop-skip').click();
+    assert.match(await title.textContent(), /Lunch near Salem/);
+    await page.reload();
+    assert.equal(await action(page, 'passenger').getAttribute('aria-pressed'), 'true');
+    assert.match(await title.textContent(), /Lunch near Salem/);
+    assert.match(await page.locator('#progressSummary').textContent(), /1 done · 1 skipped/);
+    await action(page, 'undo-progress').click();
+    assert.match(await title.textContent(), /Highway Breakfast Break/);
+    assert.match(await page.locator('#progressSummary').textContent(), /1 done · 0 skipped/);
+
+    await action(page, 'goto-sos').click();
+    assert.equal(await page.locator('a[href="tel:112"]').isVisible(), true);
+    assert.equal(await page.locator('#timerVal').isVisible(), false);
+    await action(page, 'passenger-back').click();
+    assert.equal(await title.isVisible(), true);
+    await action(page, 'passenger').click();
+    assert.equal(await page.locator('.tabs-wrap').isVisible(), true);
+    assert.equal(await page.locator('#itinList article .stop').first().getByText('Done', { exact: true }).isVisible(), true);
+  }, { ...mobile, reducedMotion: 'reduce' });
+});
+
+test('choose an earlier stop rather than following the schedule; cutoffs remain fixed', async () => {
+  await withPage(async page => {
+    await page.clock.install({ time: new Date('2026-12-24T12:00:00+05:30') });
+    await page.goto(url);
+    assert.match(await page.locator('#nextTitle').textContent(), /Lunch near Salem/);
+    await page.getByRole('button', { name: 'Set as next: Highway Breakfast Break' }).click();
+    assert.match(await page.locator('#nextTitle').textContent(), /Highway Breakfast Break/);
+    assert.match(await page.locator('#nextCutoffText').textContent(), /Srirangam 5:30 PM break/);
+    await page.clock.fastForward(3600_000);
+    assert.match(await page.locator('#nextTitle').textContent(), /Highway Breakfast Break/);
+    await action(page, 'follow-schedule').click();
+    assert.match(await page.locator('#nextTitle').textContent(), /Namakkal/);
+    await action(page, 'undo-progress').click();
+    assert.match(await page.locator('#nextTitle').textContent(), /Highway Breakfast Break/);
+  });
 });

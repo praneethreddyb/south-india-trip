@@ -3,6 +3,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="roadbook-app" content="south-india-trip">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tamil Nadu and Kerala Trip</title>
   <style>
@@ -534,6 +535,52 @@
       .next-stop { padding: 12px; }
     }
 
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .passenger-toggle { border-color: var(--border-hi); background: var(--bg-card); }
+    .trip-progress { width: 100%; }
+    .progress-summary { margin-top: 8px; font-size: .73rem; color: var(--muted); }
+    .progress-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; }
+    .progress-actions .next-plan { min-height: 44px; padding-inline: 11px; flex: 0 0 auto; }
+    .progress-actions .progress-done { background: var(--emerald-soft); border-color: var(--emerald); }
+    .progress-actions .progress-secondary { border-color: transparent; background: transparent; color: var(--muted); }
+    .stop-progress { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .stop-progress .next-plan { min-height: 44px; padding: 0 9px; font-size: .73rem; }
+    .stop-progress .badge { align-self: center; }
+    .offline-card {
+      margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; background: var(--bg-card);
+    }
+    #offlineStatus { font-size: .81rem; font-weight: 800; color: var(--text); }
+    #offlineStatus[data-ready="true"] { color: var(--emerald); }
+    #offlineHelp { font-size: .73rem; color: var(--muted); line-height: 1.35; }
+    #offlineSave { flex-shrink: 0; min-height: 44px; }
+    #offlineSave:disabled { opacity: .68; cursor: default; }
+    .passenger-back { display: none; margin-bottom: 13px; }
+    .passenger-mode { padding-bottom: 0; }
+    .passenger-mode .trip-intro, .passenger-mode .trip-drawers, .passenger-mode .tabs-wrap,
+    .passenger-mode footer, .passenger-mode .share-menu, .passenger-mode #themeBtn,
+    .passenger-mode #tripContent, .passenger-mode .next-actions .next-plan { display: none; }
+    .passenger-mode .trip-start { max-width: 670px; }
+    .passenger-mode .trip-hero { display: block; }
+    .passenger-mode .next-stop { padding: clamp(15px, 4vw, 29px); border-color: var(--emerald); }
+    .passenger-mode .next-stop h2 { font-size: clamp(1.65rem, 6vw, 3rem); }
+    .passenger-mode .next-time, .passenger-mode .next-cutoff { font-size: .92rem; }
+    .passenger-mode .next-navigate { min-height: 56px; font-size: 1rem; flex: 1; }
+    .passenger-mode .progress-done, .passenger-mode #markSkip { flex: 1; min-height: 48px; }
+    .passenger-mode .toast { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .passenger-mode.passenger-sos .trip-start { display: none; }
+    .passenger-mode.passenger-sos #tripContent { display: block; padding-top: 14px; max-width: 670px; }
+    .passenger-mode.passenger-sos #panel-checklist > :not(.sos-section) { display: none; }
+    .passenger-mode.passenger-sos #panel-checklist { animation: none; }
+    .passenger-mode.passenger-sos .passenger-back { display: inline-flex; }
+    @media (max-width: 440px) {
+      .roadbook-mark span { display: none; }
+      .top-control { padding-inline: 7px; }
+    }
+
     footer {
       text-align: center; font-size: 0.78rem; color: var(--dim);
       padding: 18px 14px 32px; border-top: 1px solid var(--border); margin-top: 12px;
@@ -556,6 +603,7 @@
             <button class="btn-util" data-action="copy-link">Copy trip link</button>
           </div>
         </details>
+        <button class="top-control passenger-toggle" id="passengerToggle" data-action="passenger" aria-label="Passenger mode" aria-pressed="false">Passenger</button>
         <button class="top-control" id="themeBtn" data-action="toggle-theme">☀️ Light</button>
         <button class="top-control top-sos" data-action="goto-sos"><svg class="ui-icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>SOS</span></button>
       </div>
@@ -577,7 +625,7 @@
       </div>
       <article class="next-stop" aria-labelledby="nextTitle">
         <div class="next-kicker"><span class="next-dot"></span><span id="nextKicker">Next stop</span></div>
-        <h2 id="nextTitle">Loading itinerary…</h2>
+        <h2 id="nextTitle" tabindex="-1">Loading itinerary…</h2>
         <p class="next-time" id="nextTime"></p>
         <div class="next-cutoff" id="nextCutoff" hidden>
           <svg class="ui-icon" aria-hidden="true"><use href="#i-alert"></use></svg><p><strong>Day cutoff</strong><br /><span id="nextCutoffText"></span></p>
@@ -586,8 +634,26 @@
           <a class="next-navigate" id="nextNavigate" href="#" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="#i-compass"></use></svg> Navigate</a>
           <button class="next-plan" data-action="next-day">Day plan <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
         </div>
+        <div class="trip-progress" id="tripProgress" aria-label="Trip progress">
+          <p class="progress-summary" id="progressSummary"></p>
+          <div class="progress-actions">
+            <button class="next-plan progress-done" data-action="stop-done" id="markDone" hidden>✓ Done</button>
+            <button class="next-plan" data-action="stop-skip" id="markSkip" hidden>Skip stop</button>
+            <button class="next-plan" data-action="pin-preview" id="pinPreview" hidden>Set as next</button>
+            <button class="next-plan progress-secondary" data-action="undo-progress" id="progressUndo" hidden>Undo</button>
+            <button class="next-plan progress-secondary" data-action="follow-schedule" id="followSchedule" hidden>Follow schedule</button>
+          </div>
+          <p id="progressFeedback" class="sr-only" role="status"></p>
+        </div>
       </article>
     </div>
+    <section class="offline-card" aria-label="Offline access">
+      <div>
+        <p id="offlineStatus" role="status">Checking offline access…</p>
+        <p id="offlineHelp">Save this roadbook for use when data drops. Download driving maps separately.</p>
+      </div>
+      <button class="next-plan" id="offlineSave" data-action="save-offline" type="button">Save offline</button>
+    </section>
     <div class="trip-drawers">
       <details class="trip-disclosure" id="mapDrawer">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#i-map"></use></svg> <span>Trip map</span> <svg class="ui-icon" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
@@ -797,7 +863,8 @@
 
     <!-- TAB 5: CHECKLIST & SOS -->
     <section class="panel" id="panel-checklist" tabindex="-1">
-      <div class="card">
+      <div class="card sos-section">
+        <button class="next-plan passenger-back" data-action="passenger-back" type="button">← Back to next stop</button>
         <div class="filter-head"><h2 class="filter-lbl" id="sosContacts" tabindex="-1">One-Tap SOS &amp; Temple Contacts</h2></div>
         <div class="sos-grid">
           <a class="sos-card" href="tel:1033"><span>🛣️ NHAI Highway Helpline</span><span class="sos-num">1033</span></a>
@@ -895,6 +962,9 @@
       var dayFilter = 'all';
       var nextViewKey = '';
       var nextDay = null;
+      var nextEntry = null;
+      var offlineReady = false;
+      var offlineTask = null;
       var routeDays = [
         ['hyd','srg','mdu'], ['mdu','rmm'], ['rmm','tvm'], ['tvm','vrk','alp'],
         ['alp','thk'], ['thk','mun','sur'], ['sur','mun','cbe'], ['cbe','hyd']
@@ -907,6 +977,9 @@
       function defaultState() {
         return {
           theme: 'dark',
+          passenger: false,
+          progress: { anchor: null, marks: {}, undo: null },
+          lodging: {},
           visited: {},
           checks: {},
           friends: ['Friend 1', 'Friend 2', 'Friend 3', 'Friend 4'],
@@ -985,6 +1058,11 @@
           return { name: entry.name.trim().slice(0, 120) || 'Toll', amt: Math.round(entry.amt * 100) / 100 };
         });
         if (!strict) {
+          next.passenger = value.passenger === true;
+          next.progress = normalizeProgress(value.progress);
+          if (record(value.lodging)) stays.forEach(function (stay, i) {
+            if (stay.cat === 'Hotels & Camp' && typeof value.lodging[i] === 'string') next.lodging[i] = value.lodging[i].slice(0, 500);
+          });
           ['docs', 'vouchers'].forEach(function (key) {
             if (!record(value[key])) return;
             Object.keys(next[key]).forEach(function (field) {
@@ -1029,6 +1107,9 @@
         if (!record(parsed) || (parsed.version !== undefined && parsed.version !== 1)) throw new Error('Unsupported trip state');
         var next = normalizeState(parsed, true);
         next.theme = state.theme;
+        next.passenger = state.passenger;
+        next.progress = state.progress;
+        next.lodging = state.lodging;
         next.docs = state.docs;
         next.vouchers = state.vouchers;
         return next;
@@ -1203,6 +1284,10 @@
         { cat: 'Highway Stops', title: 'Murugan Idli / Aryaas (TN Highways)', meta: 'Days 1–3 & 8', note: 'Clean restrooms, filter coffee & South Indian meals.', q: 'Hotel Aryaas Nagercoil' }
       ];
 
+      var tripEntries = itinerary.flatMap(function (day) {
+        return day.stops.map(function (stop) { return { day: day, stop: stop }; });
+      });
+
       var packItems = [
         'Dry traditional clothes & towels in cabin bag (Rameswaram 22 theerthams)',
         'Mundu / dhoti & sarees (Srirangam & Sree Padmanabhaswamy)',
@@ -1365,41 +1450,237 @@
         return FIRST_DAY_MS + (day.day - 1) * DAY_MS + (hours * 60 + Number(match[2]) + delayMins) * 60000;
       }
 
-      function renderNext(now) {
-        var preview = dayFilter !== 'all';
-        var days = preview ? itinerary.filter(function (day) { return String(day.day) === dayFilter; }) : itinerary;
-        var selected = null;
-        days.some(function (day) {
-          return day.stops.some(function (stop) {
-            var time = stopTime(day, stop);
-            if (!Number.isFinite(time) || (!preview && time < now)) return false;
-            selected = { day: day, stop: stop, time: time };
-            return true;
+      function validStopIndex(index) {
+        return Number.isInteger(index) && index >= 0 && index < tripEntries.length;
+      }
+
+      function normalizeProgress(value) {
+        var next = { anchor: null, marks: {}, undo: null };
+        if (!record(value)) return next;
+        next.anchor = validStopIndex(value.anchor) ? value.anchor : null;
+        if (record(value.marks)) {
+          tripEntries.forEach(function (_, i) {
+            if (value.marks[i] === 'done' || value.marks[i] === 'skipped') next.marks[i] = value.marks[i];
           });
+        }
+        var before = value.undo;
+        if (record(before) && (before.index === null || validStopIndex(before.index)) &&
+            (before.anchor === null || validStopIndex(before.anchor)) &&
+            (before.previous === null || before.previous === 'done' || before.previous === 'skipped')) {
+          next.undo = { index: before.index, anchor: before.anchor, previous: before.previous };
+        }
+        return next;
+      }
+
+      function progressChanged(message, showJourney) {
+        saveState();
+        if (showJourney) {
+          dayFilter = 'all';
+          renderDays();
+          renderSelectedRoute(false);
+        }
+        renderNext(Date.now());
+        renderItin();
+        $('progressFeedback').textContent = message;
+      }
+
+      function setProgressAnchor(index) {
+        if (index !== null && (!validStopIndex(index) || state.progress.marks[index])) return;
+        if (index === state.progress.anchor) return;
+        state.progress.undo = { index: null, previous: null, anchor: state.progress.anchor };
+        state.progress.anchor = index;
+        progressChanged(index === null ? 'Following the planned schedule.' : 'Next stop set to ' + tripEntries[index].stop.name + '.', true);
+      }
+
+      function markStop(index, status) {
+        if (!validStopIndex(index) || state.progress.marks[index]) return;
+        state.progress.undo = { index: index, previous: null, anchor: state.progress.anchor };
+        state.progress.marks[index] = status;
+        state.progress.anchor = index;
+        progressChanged(tripEntries[index].stop.name + (status === 'done' ? ' marked done.' : ' skipped.'), true);
+      }
+
+      function undoStopChange() {
+        var before = state.progress.undo;
+        if (!before) return;
+        if (before.index !== null) {
+          if (before.previous === null) delete state.progress.marks[before.index];
+          else state.progress.marks[before.index] = before.previous;
+        }
+        state.progress.anchor = before.anchor;
+        state.progress.undo = null;
+        progressChanged('Trip progress change undone.', true);
+        $('nextTitle').focus({ preventScroll: true });
+      }
+
+      function renderProgress(preview, selected) {
+        var marks = Object.values(state.progress.marks);
+        var done = marks.filter(function (status) { return status === 'done'; }).length;
+        var skipped = marks.length - done;
+        var manual = state.progress.anchor !== null;
+        var label = done + ' done · ' + skipped + ' skipped';
+        var mode = manual ? 'Following your progress' : 'Following the planned clock';
+        if ($('progressSummary').textContent !== label + ' · ' + mode) $('progressSummary').textContent = label + ' · ' + mode;
+        $('markDone').hidden = preview || !selected;
+        $('markSkip').hidden = preview || !selected;
+        $('pinPreview').hidden = !preview || !selected;
+        $('progressUndo').hidden = !state.progress.undo;
+        $('followSchedule').hidden = !manual;
+      }
+
+      function renderNext(now) {
+        var preview = !state.passenger && dayFilter !== 'all';
+        var tracking = !preview && state.progress.anchor !== null;
+        var selected = null;
+        var index = tripEntries.findIndex(function (entry, i) {
+          if (state.progress.marks[i]) return false;
+          if (preview) return String(entry.day.day) === dayFilter;
+          if (tracking) return i >= state.progress.anchor;
+          return stopTime(entry.day, entry.stop) >= now;
         });
-        var key = selected ? [dayFilter, selected.day.day, selected.time, selected.stop.name].join('|') : 'finished';
-        if (key === nextViewKey) return;
-        nextViewKey = key;
+        if (index >= 0) selected = tripEntries[index];
+        nextEntry = selected ? index : null;
         nextDay = selected && selected.day.day;
-        $('nextActions').hidden = !selected;
-        $('nextCutoff').hidden = !selected || !selected.day.cutoffs.length;
-        if (!selected) {
-          $('nextKicker').textContent = 'The South Loop';
-          $('nextTitle').textContent = 'No more scheduled stops';
-          $('nextTime').textContent = 'Browse any day below to revisit the plan.';
-          $('nextNavigate').removeAttribute('href');
-          return;
+        var time = selected && stopTime(selected.day, selected.stop);
+        var key = [preview ? dayFilter : 'journey', Number(state.passenger), tracking, index, time].join('|');
+        if (key !== nextViewKey) {
+          nextViewKey = key;
+          $('nextActions').hidden = !selected;
+          $('nextCutoff').hidden = !selected || !selected.day.cutoffs.length;
+          if (!selected) {
+            $('nextKicker').textContent = preview ? 'Day ' + dayFilter + ' preview' : 'The South Loop';
+            $('nextTitle').textContent = preview ? 'No remaining stops for this day' : 'No more scheduled stops';
+            $('nextTime').textContent = state.passenger ? 'Exit Passenger mode to browse the full plan.' : 'Browse any day below to revisit the plan.';
+            $('nextNavigate').removeAttribute('href');
+          } else {
+            $('nextKicker').textContent = preview ? 'Day ' + nextDay + ' preview' : 'Next stop · Day ' + nextDay;
+            $('nextTitle').textContent = selected.stop.name;
+            $('nextTime').textContent = Number.isFinite(time) ? shortDate.format(time) + ' · ' + clockTime.format(time).toUpperCase() +
+              ' IST' + (delayMins ? ' · +' + delayMins + ' min scenario' : ' · Planned') : 'See the day plan for timing.';
+            $('nextCutoffText').textContent = selected.day.cutoffs.join(' · ');
+            $('nextNavigate').href = mapsUrl(selected.stop.q);
+            if (!state.passenger && window.matchMedia('(prefers-reduced-motion: no-preference)').matches && $('nextTitle').animate) {
+              $('nextTitle').animate([{ opacity: 0.65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                { duration: 180, easing: 'ease-out' });
+            }
+          }
         }
-        $('nextKicker').textContent = (preview ? 'Day ' + nextDay + ' preview' : 'Next stop · Day ' + nextDay);
-        $('nextTitle').textContent = selected.stop.name;
-        $('nextTime').textContent = shortDate.format(selected.time) + ' · ' + clockTime.format(selected.time).toUpperCase() +
-          ' IST' + (delayMins ? ' · +' + delayMins + ' min scenario' : ' · Planned');
-        $('nextCutoffText').textContent = selected.day.cutoffs.join(' · ');
-        $('nextNavigate').href = mapsUrl(selected.stop.q);
-        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && $('nextTitle').animate) {
-          $('nextTitle').animate([{ opacity: 0.65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
-            { duration: 180, easing: 'ease-out' });
+        renderProgress(preview, Boolean(selected));
+      }
+
+      function applyPassenger(enabled, moveFocus) {
+        state.passenger = enabled;
+        document.body.classList.toggle('passenger-mode', enabled);
+        document.body.classList.remove('passenger-sos');
+        $('passengerToggle').textContent = enabled ? 'Exit Passenger' : 'Passenger';
+        $('passengerToggle').setAttribute('aria-pressed', String(enabled));
+        $('passengerToggle').setAttribute('aria-label', enabled ? 'Exit Passenger mode' : 'Passenger mode');
+        if (enabled) {
+          stopDemo();
+          stopGps();
+        } else if (moveFocus) switchTab('itinerary');
+        renderNext(Date.now());
+        if (moveFocus) {
+          saveState();
+          window.scrollTo(0, 0);
+          (enabled ? $('nextTitle') : $('passengerToggle')).focus({ preventScroll: true });
         }
+      }
+
+      function offlineSupported() {
+        return window.isSecureContext && (location.protocol === 'https:' || location.protocol === 'http:') &&
+          'serviceWorker' in navigator && 'MessageChannel' in window;
+      }
+
+      function offlinePanel(busy) {
+        var supported = offlineSupported();
+        var disconnected = !navigator.onLine;
+        $('offlineStatus').dataset.ready = String(offlineReady);
+        var label = offlineReady ? (disconnected ? 'Offline · saved copy' : 'Available offline')
+          : !supported ? 'Offline saving is unavailable here'
+          : busy ? 'Saving the roadbook…' : 'Not saved for offline';
+        if ($('offlineStatus').textContent !== label) $('offlineStatus').textContent = label;
+        $('offlineSave').hidden = !supported;
+        $('offlineSave').disabled = busy;
+        $('offlineSave').textContent = offlineReady ? 'Check copy' : 'Save offline';
+        $('offlineHelp').textContent = !supported
+          ? 'Open the hosted HTTPS link in a regular browser to save a copy.'
+          : offlineReady
+            ? 'Reopen this same link in this browser. Download driving maps separately.'
+            : 'Connect once to save the itinerary, stays, and SOS contacts. Driving maps are separate.';
+      }
+
+      function ownWorker(script) {
+        var worker = navigator.serviceWorker.controller;
+        return worker && worker.scriptURL === script ? worker : null;
+      }
+
+      function waitForWorker(script) {
+        return new Promise(function (resolve, reject) {
+          var container = navigator.serviceWorker;
+          var timer = setTimeout(function () {
+            container.removeEventListener('controllerchange', check);
+            reject(new Error('No active roadbook worker'));
+          }, 9500);
+          function check() {
+            var worker = ownWorker(script);
+            if (!worker) return;
+            clearTimeout(timer);
+            container.removeEventListener('controllerchange', check);
+            resolve(worker);
+          }
+          container.addEventListener('controllerchange', check);
+          check();
+        });
+      }
+
+      function checkOfflineCache(worker, type) {
+        return new Promise(function (resolve, reject) {
+          var channel = new MessageChannel();
+          var timer = setTimeout(function () {
+            channel.port1.close();
+            reject(new Error('No cache status response'));
+          }, 9500);
+          channel.port1.onmessage = function (event) {
+            clearTimeout(timer);
+            channel.port1.close();
+            resolve(event.data && event.data.ready === true);
+          };
+          try {
+            worker.postMessage({ type: type }, [channel.port2]);
+          } catch (e) {
+            clearTimeout(timer);
+            channel.port1.close();
+            channel.port2.close();
+            reject(e);
+          }
+        });
+      }
+
+      function checkOffline(manual) {
+        if (!offlineSupported()) { offlinePanel(false); return; }
+        if (offlineTask) return offlineTask;
+        var script = new URL('./sw.js', window.location.href).href;
+        offlinePanel(true);
+        offlineTask = (async function () {
+          try {
+            var worker = ownWorker(script);
+            if (!worker) {
+              await navigator.serviceWorker.register(script);
+              worker = await waitForWorker(script);
+            }
+            offlineReady = await checkOfflineCache(worker, 'ROADBOOK_OFFLINE_STATUS');
+            if (!offlineReady && navigator.onLine) offlineReady = await checkOfflineCache(worker, 'ROADBOOK_OFFLINE_SAVE');
+          } catch (e) {
+            // Never claim the app can reopen offline without verification from its controlling worker.
+            offlineReady = false;
+          } finally {
+            offlineTask = null;
+            offlinePanel(false);
+          }
+          if (manual) toast(offlineReady ? 'Offline copy is ready in this browser.' : 'Could not verify an offline copy. Connect and try again.');
+        })();
+        return offlineTask;
       }
 
       function renderSelectedRoute(animate) {
@@ -1470,8 +1751,13 @@
             '<div class="day-head"><div><div class="day-kicker">Day ' + d.day + ' • ' + d.date + '</div><div class="day-title">' + d.title + '</div></div><div class="day-meta">' + d.meta + '</div></div>' +
             (badges ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' + badges + '</div>' : '') +
             '<div class="stops">' + st.map(function (s) {
+              var index = tripEntries.findIndex(function (entry) { return entry.stop === s; });
+              var mark = state.progress.marks[index];
+              var control = mark
+                ? '<span class="badge ' + (mark === 'done' ? 'b-emerald">Done' : 'b-amber">Skipped') + '</span>'
+                : '<button class="next-plan" data-action="set-next" data-arg="' + index + '" aria-label="Set as next: ' + escapeHtml(s.name) + '">Set as next</button>';
               var riskTag = (delayMins > 0 && s.risk) ? ' <span class="badge b-rose">Cutoff Risk</span>' : '';
-              return '<div class="stop"><div class="stop-time">' + shiftTimeStr(s.t, delayMins) + '</div><div><div class="stop-title">' + s.name + riskTag + '</div><div class="stop-note">' + s.note + '</div><a class="stop-link" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Navigate in Google Maps →</a></div></div>';
+              return '<div class="stop"><div class="stop-time">' + shiftTimeStr(s.t, delayMins) + '</div><div><div class="stop-title">' + s.name + riskTag + '</div><div class="stop-note">' + s.note + '</div><a class="stop-link" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Navigate in Google Maps →</a><div class="stop-progress">' + control + '</div></div></div>';
             }).join('') + '</div></article>';
         }).join('');
         $('itinList').innerHTML = html || '<div class="card" style="text-align:center;color:var(--muted);">No matching stops.</div>';
@@ -1519,11 +1805,18 @@
         $('staysStat').textContent = stayFilter === 'All' ? 'Showing All' : stayFilter;
         var list = stayFilter === 'All' ? stays : stays.filter(function (s) { return s.cat === stayFilter; });
         $('staysGrid').innerHTML = list.map(function (s) {
+          var index = stays.indexOf(s);
+          var hotel = s.cat === 'Hotels & Camp';
+          var address = hotel ? state.lodging[index] || '' : '';
+          var details = hotel ? '<label class="lbl" for="stayAddress' + index + '">Booked stay or address</label>' +
+            '<input class="input" id="stayAddress' + index + '" maxlength="500" value="' + escapeHtml(address) +
+            '" data-input="stay-address" data-arg="' + index + '" placeholder="Add exact address for offline use" />' : '';
           var callBtn = s.tel ? '<a class="btn-sec" style="display:inline-flex;align-items:center;justify-content:center;height:36px;" href="tel:' + s.tel + '">📞 Call ' + s.tel + '</a>' : '';
           return '<div class="item-card"><span class="badge b-emerald" style="align-self:flex-start;">' + s.cat + '</span>' +
             '<h3 style="font-size:0.95rem;">' + s.title + '</h3><div style="font-size:0.78rem;color:var(--cyan);font-weight:700;">' + s.meta + '</div>' +
             '<p style="font-size:0.82rem;color:var(--muted);">' + s.note + '</p>' + callBtn +
-            '<a class="maps-btn" target="_blank" rel="noopener" href="' + mapsUrl(s.q) + '">🧭 Directions</a></div>';
+            details + '<a class="maps-btn" data-stay-link="' + index + '" target="_blank" rel="noopener" href="' +
+            mapsUrl(address.trim() || s.q) + '">🧭 Directions</a></div>';
         }).join('');
       }
 
@@ -1794,7 +2087,31 @@
             if (!el.classList.contains('active')) switchTab(arg, true);
             else if (arg === 'itinerary') $('dayPicker').scrollIntoView({ block: 'start' });
           }
-          else if (act === 'goto-sos') switchTab('checklist', 'sos');
+          else if (act === 'goto-sos') {
+            if (state.passenger) document.body.classList.add('passenger-sos');
+            switchTab('checklist', 'sos');
+          }
+          else if (act === 'passenger-back') {
+            document.body.classList.remove('passenger-sos');
+            window.scrollTo(0, 0);
+            $('nextTitle').focus({ preventScroll: true });
+          }
+          else if (act === 'passenger') applyPassenger(!state.passenger, true);
+          else if (act === 'save-offline') checkOffline(true);
+          else if (act === 'stop-done' || act === 'stop-skip') {
+            markStop(nextEntry, act === 'stop-done' ? 'done' : 'skipped');
+            if (el.hidden) $('nextTitle').focus({ preventScroll: true });
+          }
+          else if (act === 'undo-progress') undoStopChange();
+          else if (act === 'follow-schedule') {
+            setProgressAnchor(null);
+            $('nextTitle').focus({ preventScroll: true });
+          }
+          else if (act === 'pin-preview' || act === 'set-next') {
+            setProgressAnchor(act === 'pin-preview' ? nextEntry : Number(arg));
+            window.scrollTo(0, 0);
+            $('nextTitle').focus({ preventScroll: true });
+          }
           else if (act === 'next-day' && nextDay) {
             switchTab('itinerary');
             $('itinSearch').value = '';
@@ -1868,7 +2185,7 @@
                 ' expenses, ' + incoming.tolls.length + ' tolls.) Your vehicle details and booking notes will stay unchanged.')) return;
             state = incoming;
             var saved = saveState();
-            renderPlaces(); renderFriends(); renderExpenses(); renderTolls(); renderChecklist();
+            renderPlaces(); renderFriends(); renderExpenses(); renderTolls(); renderChecklist(); renderNext(Date.now());
             if (saved) toast('Trip data imported!');
           } else if (act === 'tmr-start') {
             if (drvDeadline !== null) return;
@@ -1903,8 +2220,13 @@
         });
 
         document.addEventListener('visibilitychange', function () {
-          if (!document.hidden) tickTimer(true);
+          if (!document.hidden) {
+            tickTimer(true);
+            checkOffline(false);
+          }
         });
+        window.addEventListener('online', function () { checkOffline(false); });
+        window.addEventListener('offline', function () { checkOffline(false); });
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape' && shareMenu.open) closeShare(true);
           if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.map-node')) {
@@ -1930,6 +2252,13 @@
             saveState();
             if ($('expPayer').options[idx]) $('expPayer').options[idx].textContent = state.friends[idx];
             renderExpenses();
+          } else if (act === 'stay-address') {
+            var stayIndex = Number(el.getAttribute('data-arg'));
+            if (!stays[stayIndex] || stays[stayIndex].cat !== 'Hotels & Camp') return;
+            state.lodging[stayIndex] = el.value.slice(0, 500);
+            saveState();
+            var link = $('staysGrid').querySelector('[data-stay-link="' + stayIndex + '"]');
+            if (link) link.href = mapsUrl(state.lodging[stayIndex].trim() || stays[stayIndex].q);
           } else if (act === 'save-docs') {
             state.docs = { reg: $('docReg').value, puc: $('docPuc').value, ins: $('docIns').value, blood: $('docBlood').value };
             saveState();
@@ -1990,7 +2319,9 @@
           loadDocsVouchers();
           restoreTimer();
           switchTab('itinerary');
+          applyPassenger(state.passenger, false);
           bindEvents();
+          checkOffline(false);
         } catch (err) {
           var box = $('fatalError');
           if (box) { box.style.display = 'block'; box.textContent = 'App failed to initialize: ' + (err && err.message ? err.message : String(err)); }
