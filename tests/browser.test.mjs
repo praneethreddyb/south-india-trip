@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { after, before, test } from 'node:test';
+import { chromium, devices } from 'playwright';
+
+const html = await readFile(new URL('../index.html', import.meta.url));
+const server = createServer((_request, response) => {
+  response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  response.end(html);
+});
+let url, browser;
+before(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  url = 'http://127.0.0.1:' + server.address().port;
+  const executablePath = process.env.CHROMIUM_PATH;
+  browser = await chromium.launch(executablePath ? { executablePath } : {});
+});
+after(async () => {
+  await browser?.close();
+  server.close();
+});
+
+async function withPage(run, options = {}) {
+  const context = await browser.newContext(options);
+  try {
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await run(page, context);
+    assert.equal(await page.locator('#fatalError').textContent(), '');
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+}
+
+const mobile = { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } };
+const action = (page, name) => page.locator('[data-action="' + name + '"]');
+const tab = (page, name) => page.locator('.tab-btn[data-arg="' + name + '"]');
+const code = state => Buffer.from(JSON.stringify(state)).toString('base64');
+
+test('mobile itinerary, keyboard map controls, SOS jump and motion preferences', async () => {
+  await withPage(async page => {
+    await page.goto(url);
+    assert.equal(await page.locator('#itinList article').count(), 8);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const day = page.locator('[data-action="day"][data-arg="2"]');
+    await day.click();
+    assert.equal(await page.locator('#itinList article').count(), 1);
+    await page.locator('#itinSearch').fill('no-such-place');
+    assert.match(await page.locator('#itinList').textContent(), /No matching/);
+    await page.locator('.map-node[data-arg="Madurai"]').evaluate(node => node.focus());
+    await page.keyboard.press('Enter');
+    assert.equal(await tab(page, 'places').getAttribute('aria-current'), 'true');
+    assert.match(await page.locator('#locPills .active').textContent(), /Madurai/);
+    await action(page, 'toggle-demo').click();
+    assert.equal(await page.locator('#demoLeg').getAttribute('visibility'), 'visible');
+    assert.equal(await page.locator('#demoLeg').evaluate(node => getComputedStyle(node).animationName), 'none');
+    await action(page, 'toggle-demo').click();
+    assert.equal(await page.locator('#demoLeg').getAttribute('visibility'), 'hidden');
+    await action(page, 'goto-sos').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'sosContacts');
+    assert.ok(await page.locator('#sosContacts').isVisible());
+    const check = page.locator('#chkList input').first();
+    await check.check();
+    assert.match(await page.locator('#chkStat').textContent(), /^1 \/ /);
+    await page.reload();
+    await tab(page, 'checklist').click();
+    assert.ok(await check.isChecked());
+  }, { ...mobile, reducedMotion: 'reduce' });
+});
+
+test('decimal expenses reconcile, inputs render as text, and zero hotel cost is respected', async () => {
+  await withPage(async page => {
+    await page.goto(url);
+    await tab(page, 'budget').click();
+    await page.locator('#simHotels').fill('0');
+    assert.match(await page.locator('#budgetBody tr').nth(1).textContent(), /₹0₹0$/);
+    await page.locator('#simGroup').fill('5');
+    await page.locator('#simDist').fill('3200');
+    await page.evaluate(() => { window.open = href => { window.lastShare = href; }; });
+    await action(page, 'share-wa').click();
+    const shareText = await page.evaluate(() => new URL(window.lastShare).searchParams.get('text'));
+    assert.match(shareText, /3,200 km/);
+    assert.match(shareText, /5 travelers/);
+
+    await page.getByLabel('Traveler 1', { exact: true }).fill('Jo "K" & Co');
+    await page.locator('#expDesc').fill('Tea <b>for all</b>');
+    await page.locator('#expAmt').fill('100.01');
+    await action(page, 'add-exp').click();
+    const summary = await page.locator('#expSummary').textContent();
+    assert.match(summary, /₹100\.01/);
+    assert.match(summary, /Jo "K" & Co: gets ₹75/);
+    assert.match(summary, /Friend 2: owes ₹25/);
+    assert.equal(await page.locator('#expList b').count(), 0);
+    await page.locator('#tollName').fill('Plaza <b>South</b>');
+    await page.locator('#tollAmt').fill('80.50');
+    await action(page, 'add-toll').click();
+    assert.match(await page.locator('#fastagBal').textContent(), /₹4,419\.5/);
+    assert.equal(await page.locator('#tollLog b').count(), 0);
+
+    await page.reload();
+    await tab(page, 'budget').click();
+    assert.equal(await page.getByLabel('Traveler 1', { exact: true }).inputValue(), 'Jo "K" & Co');
+    assert.match(await page.locator('#expList').textContent(), /Tea <b>for all<\/b>/);
+    await action(page, 'del-exp').click();
+    assert.equal(await page.locator('#expList').textContent(), '');
+  });
+});
+
+test('sync rejects bad data, asks before replacing and preserves local-only trip details', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true,
+        value: { writeText: async text => { window.copied = text; } }
+      });
+      window.prompt = () => window.incomingCode;
+      window.confirm = () => window.approved;
+    });
+    await page.goto(url);
+    await action(page, 'toggle-theme').click();
+    await tab(page, 'checklist').click();
+    await page.locator('#docIns').fill('local-policy');
+    await page.locator('#vErav').fill('local-ticket');
+    await tab(page, 'budget').click();
+
+    const trip = { friends: ['లత', 'B', 'C', 'D'], expenses: [], tolls: [], visited: {}, checks: {},
+      theme: 'dark', docs: { ins: 'foreign-policy' }, vouchers: { erav: 'foreign-ticket' } };
+    await page.evaluate(value => { window.incomingCode = value; window.approved = true; }, code({ ...trip, expenses: null }));
+    await action(page, 'import-sync').click();
+    assert.match(await page.locator('#toast').textContent(), /No changes made/);
+    assert.equal(await page.getByLabel('Traveler 1', { exact: true }).inputValue(), 'Friend 1');
+
+    await page.evaluate(value => { window.incomingCode = value; window.approved = false; }, code(trip));
+    await action(page, 'import-sync').click();
+    assert.equal(await page.getByLabel('Traveler 1', { exact: true }).inputValue(), 'Friend 1');
+    await page.evaluate(() => { window.approved = true; });
+    await action(page, 'import-sync').click();
+    assert.equal(await page.getByLabel('Traveler 1', { exact: true }).inputValue(), 'లత');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    await action(page, 'copy-sync').click();
+    await page.waitForFunction(() => typeof window.copied === 'string');
+    const snapshot = JSON.parse(Buffer.from(await page.evaluate(() => window.copied), 'base64').toString());
+    assert.equal(snapshot.friends[0], 'లత');
+    assert.ok(!('docs' in snapshot) && !('vouchers' in snapshot));
+    await page.reload();
+    await tab(page, 'checklist').click();
+    assert.equal(await page.locator('#docIns').inputValue(), 'local-policy');
+    assert.equal(await page.locator('#vErav').inputValue(), 'local-ticket');
+  });
+});
+
+test('failed clipboard write is reported instead of claiming success', async () => {
+  await withPage(async page => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true, value: { writeText: () => Promise.reject(new Error('denied')) }
+      });
+      document.execCommand = () => false;
+    });
+    await page.goto(url);
+    await action(page, 'copy-link').click();
+    await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Nothing was copied'));
+  });
+});
+
+test('GPS permission, stop and pin are reflected in the map', async () => {
+  await withPage(async page => {
+    await page.goto(url);
+    await action(page, 'toggle-gps').click();
+    await page.waitForFunction(() => document.querySelector('#hudStatus').textContent === 'Live GPS');
+    await action(page, 'toggle-gps').click();
+    assert.equal(await page.locator('#hudStatus').textContent(), 'Stopped');
+    await page.locator('#pinSel').selectOption('mdu');
+    assert.equal(await page.locator('#hudStatus').textContent(), 'Pinned');
+    assert.match(await page.locator('#hudNearest').textContent(), /Madurai/);
+  }, { permissions: ['geolocation'], geolocation: { latitude: 9.92, longitude: 78.12 } });
+});
+
+test('rotation timer uses elapsed time, survives a reload, pauses and resets', async () => {
+  await withPage(async page => {
+    await page.clock.install({ time: new Date('2026-12-24T03:00:00+05:30') });
+    await page.goto(url);
+    await action(page, 'goto-sos').click();
+    await action(page, 'tmr-start').click();
+    await page.clock.fastForward(60_000);
+    await page.reload();
+    await action(page, 'goto-sos').click();
+    assert.equal(await page.locator('#timerState').textContent(), 'Shift Active');
+    assert.match(await page.locator('#timerVal').textContent(), /^02:(59:00|58:59)$/);
+    await action(page, 'tmr-pause').click();
+    const paused = await page.locator('#timerVal').textContent();
+    await page.clock.fastForward(60_000);
+    assert.equal(await page.locator('#timerVal').textContent(), paused);
+    await action(page, 'tmr-start').click();
+    await page.clock.fastForward(3 * 3600_000);
+    assert.equal(await page.locator('#timerState').textContent(), 'SWAP DRIVERS!');
+    assert.equal(await page.locator('#timerVal').textContent(), '00:00:00');
+    await action(page, 'tmr-reset').click();
+    assert.equal(await page.locator('#timerVal').textContent(), '03:00:00');
+  });
+});

@@ -1,0 +1,11 @@
+{
+  "name": "south-india-trip",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/browser.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
